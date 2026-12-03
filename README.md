@@ -17,6 +17,16 @@
 
 两条线的共同点不是技术栈，是**结论必须能被别人独立复核**。
 
+### 按需求直接看
+
+| 对方关心什么 | 直接给哪个证据 |
+|---|---|
+| 评测集 / 出题 / Rubric 设计 | [rag-retrieval-benchmark-demo](https://github.com/1ouxilisi/rag-retrieval-benchmark-demo)：同一批查询、同一套标注，vector / BM25 / hybrid RRF 三路比 Recall@3、MRR@3 |
+| 企业级交付与验收文档 | [private-rag-knowledge-base](https://github.com/1ouxilisi/private-rag-knowledge-base)：部署脚本、健康检查、部署手册、SOW、交接清单五件套 |
+| 工程软件 · 系统仿真与物理验证 | [sha256-openlane-tapeout](https://github.com/1ouxilisi/sha256-openlane-tapeout)：218 类 DRC 全 0、LVS 34,289 实例 / 94 端口、GDS XOR `TOTAL_DIFF=0` |
+| Agent / MCP 工具链路 | [ev-diagnosis-mcp](https://github.com/1ouxilisi/ev-diagnosis-mcp)：故障码查询、结构化诊断、经验检索，出错能定位到工具与参数 |
+| 内容风控与拒答口径 | [livestream-compliance-guard](https://github.com/1ouxilisi/livestream-compliance-guard)：232 项回归 + 95 条评测集，双侧达标才放行 |
+
 ---
 
 ## 二、芯片线：SHA-256 加速器（RTL → GDS 全开源流程）
@@ -68,6 +78,13 @@ SkyWater sky130A 工艺、OpenLane 1.1.1，单 die 周期 18 ns。同一份 GDS�
 - **Qwen2.5-0.5B 健康问答 LoRA**：训练、权重合并、本地 OpenAI 兼容推理，附评测集　<https://github.com/1ouxilisi/health-qa-lora-demo>
 - **分镜工作台**：粘贴一段小说，10 秒切成场次和镜头（景别 / 运镜 / 时长 / 画面描述 / 中文提示词 / 台词），导出 CSV 喂给出图模型，纯规则引擎、单文件 HTML、不联网、不上传　<https://github.com/1ouxilisi/storyboard-toolkit>
 - **ComfyUI-Storyboard**：同一套规则做成 ComfyUI 节点，纯标准库零依赖　<https://github.com/1ouxilisi/comfyui-storyboard>
+
+### 5. 垂直行业知识库落地样例
+
+同一套 RAG 骨架换成行业语料就能用，区别在口径约束和拒答边界：
+
+- **销售接待与异议处理话术助手**：接待流程、报价规范、异议应对入库，价格类与承诺类问题强制转人工，11 道知识题 + 4 道拒答题实测全对　<https://github.com/1ouxilisi/sales-script-rag-demo>
+- **新能源汽车问答助手（LoRA + RAG）**：基座 LoRA 对齐语气与术语，RAG 供知识，车型实体校验 + 意图关键词 + 相似度阈值三重兜底；52 次提交，A10 24G 实测跑通　<https://gitee.com/beyond-invincibility/ev-car-rag-bot>
 
 ---
 
