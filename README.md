@@ -4,7 +4,7 @@
 
 6 年经验，只做远程（UTC+8，可长期稳定投入）。一句话概括：**把大模型放进有规则的行业，再用可复跑的评测证明它真的有效。**
 
-邮箱 1401360873@qq.com｜作品集 <https://1ouxilisi.github.io/sha256-openlane-tapeout/portfolio.pdf>
+邮箱 1401360873@qq.com｜作品集 <https://1ouxilisi.github.io/sha256-openlane-tapeout/portfolio.pdf>｜简历 <https://1ouxilisi.github.io/sha256-openlane-tapeout/resume.pdf>
 
 ---
 
@@ -13,7 +13,7 @@
 ### 1. [livestream-compliance-guard](https://github.com/1ouxilisi/livestream-compliance-guard)
 **直播电商实时合规引擎（MCP 服务）** — 广告法红线、虚假宣传、诱导性话术的实时拦截。
 
-`17` 个职责分离模块（规则层 / LLM 层 / 管线 / 聚合 / 审计 / 租户骨架）｜`232` 项 pytest｜`6` 类降级路径｜规则层零依赖，LLM 层可整体关闭
+`17` 个职责分离模块（规则层 / LLM 层 / 管线 / 聚合 / 审计 / 租户骨架）｜`232` 项回归（pytest）｜`95` 条评测集（良性 40 / 对抗 55）｜`6` 类降级路径｜规则层零依赖，LLM 层可整体关闭
 高危检出 100%、干净文本误报 0；P95 9.89 ms、145 句/秒
 
 > 看这个能判断：业务规则、模型输出、审计留痕能不能同时管住，且模型挂了服务不挂。
