@@ -1,3 +1,14 @@
+**Hongxin Zhang — AI Application Engineer (LLM · RAG · Agents)** · Yunnan, China (UTC+8) · six years, remote-only
+
+- **livestream-compliance-guard** — real-time compliance engine for China livestream commerce: 17 modules, 232 tests, 95-case eval, 100% high-risk detection, 0 false positives, P95 9.89 ms
+- **rag-retrieval-benchmark-demo** — vector vs BM25 vs hybrid on 30 questions: fusion lifts Recall@3 from 90% to 100% but dilutes paraphrase MRR to 0.833, reported as-is
+- **sha256-openlane-tapeout** — SHA-256 accelerator on SkyWater sky130A: 0.4096 mm², 55.56 MHz, 11,475 cells, 218 DRC rules clean
+
+Every number is traceable to logs and verification JSON in the repo. Issues welcome.
+
+中文详细版见下。
+
+---
 # 张鸿鑫 · 欧西
 
 **AI 应用工程｜RAG / Agent 落地｜评测与效果量化**
