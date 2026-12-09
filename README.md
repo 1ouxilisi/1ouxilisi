@@ -17,7 +17,7 @@ Every number is traceable to logs and verification JSON in the repo. Issues welc
 
 6 年经验，只做远程（UTC+8，可长期稳定投入）。一句话概括：**把大模型放进有规则的行业，再用可复跑的评测证明它真的有效。**
 
-作品集 → https://1ouxilisi.github.io/ ｜ 作品集 PDF → https://1ouxilisi.github.io/portfolio.pdf ｜ 邮箱 1401360873@qq.com
+作品集 → https://1ouxilisi.github.io/ ｜ 作品集 PDF → https://1ouxilisi.github.io/portfolio.pdf ｜ 简历 → https://1ouxilisi.github.io/resume.pdf
 
 ---
 
@@ -123,4 +123,4 @@ SkyWater sky130A 工艺、OpenLane 1.1.1，单 die 周期 18 ns。同一份 GDS�
 
 发现对不上的地方，直接开 issue，我会改。
 
-联系方式：GitHub Issues 优先，或邮件 1401360873@qq.com
+联系方式：GitHub Issues 优先，或 1401360873@qq.com（简历 PDF 首页也有微信）
