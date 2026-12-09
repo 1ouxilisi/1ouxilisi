@@ -1,5 +1,7 @@
 **Hongxin Zhang — AI Application Engineer (LLM · RAG · Agents)** · Yunnan, China (UTC+8) · six years, remote-only
 
+Portfolio (evidence, screenshots, and stated limits) → **https://1ouxilisi.github.io/**
+
 - **livestream-compliance-guard** — real-time compliance engine for China livestream commerce: 17 modules, 232 tests, 95-case eval, 100% high-risk detection, 0 false positives, P95 9.89 ms
 - **rag-retrieval-benchmark-demo** — vector vs BM25 vs hybrid on 30 questions: fusion lifts Recall@3 from 90% to 100% but dilutes paraphrase MRR to 0.833, reported as-is
 - **sha256-openlane-tapeout** — SHA-256 accelerator on SkyWater sky130A: 0.4096 mm², 55.56 MHz, 11,475 cells, 218 DRC rules clean
@@ -15,7 +17,7 @@ Every number is traceable to logs and verification JSON in the repo. Issues welc
 
 6 年经验，只做远程（UTC+8，可长期稳定投入）。一句话概括：**把大模型放进有规则的行业，再用可复跑的评测证明它真的有效。**
 
-邮箱 1401360873@qq.com｜作品集 <https://1ouxilisi.github.io/sha256-openlane-tapeout/portfolio.pdf>｜简历 <https://1ouxilisi.github.io/sha256-openlane-tapeout/resume.pdf>
+**作品集 <https://1ouxilisi.github.io/>**｜作品集 PDF <https://1ouxilisi.github.io/portfolio.pdf>｜邮箱 1401360873@qq.com
 
 ---
 
@@ -42,6 +44,11 @@ Every number is traceable to logs and verification JSON in the repo. Issues welc
 `218` 类 DRC 全 0，**每次 DRC 都带正对照**（同 deck 故意违规立刻报 1 条，证明不是空跑）｜21 个制造层双路径 GDS XOR 全 0｜LVS `Circuits match uniquely`
 
 > 看这个能判断：一个数字要能被别人复核到什么程度，以及"没做成的部分"（v1–v4 时序未收敛，−40 °C 需 19.46 ns）会不会老实写在页面上。
+
+---
+
+### 附：AI 安全测试
+[ai-security-agent-platform](https://github.com/1ouxilisi/ai-security-agent-platform) — LLM / 移动端 / 智能合约安全测试平台，按 OWASP LLM Top 10 组织用例；对 Qwen2.5-7B 实测 3 Critical / 7 High / 15 Low，截图在作品集里。
 
 ---
 
