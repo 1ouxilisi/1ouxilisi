@@ -2,6 +2,8 @@
 
 Portfolio (evidence, screenshots, and stated limits) → **https://1ouxilisi.github.io/**
 
+What I take on, how long, how much, how it gets accepted → **https://1ouxilisi.github.io/services.html**
+
 - **livestream-compliance-guard** — real-time compliance engine for China livestream commerce: 17 modules, 232 tests, 95-case eval, 100% high-risk detection, 0 false positives, P95 9.89 ms
 - **rag-retrieval-benchmark-demo** — vector vs BM25 vs hybrid on 30 questions: fusion lifts Recall@3 from 90% to 100% but dilutes paraphrase MRR to 0.833, reported as-is
 - **sha256-openlane-tapeout** — SHA-256 accelerator on SkyWater sky130A: 0.4096 mm², 55.56 MHz, 11,475 cells, 218 DRC rules clean
@@ -17,7 +19,7 @@ Every number is traceable to logs and verification JSON in the repo. Issues welc
 
 6 年经验，只做远程（UTC+8，可长期稳定投入）。一句话概括：**把大模型放进有规则的行业，再用可复跑的评测证明它真的有效。**
 
-作品集 → https://1ouxilisi.github.io/ ｜ 作品集 PDF → https://1ouxilisi.github.io/portfolio.pdf ｜ 简历 → https://1ouxilisi.github.io/resume.pdf
+作品集 → https://1ouxilisi.github.io/ ｜ 作品集 PDF → https://1ouxilisi.github.io/portfolio.pdf ｜ 简历 → https://1ouxilisi.github.io/resume.pdf ｜ 服务与报价 → https://1ouxilisi.github.io/services.html
 
 ---
 
