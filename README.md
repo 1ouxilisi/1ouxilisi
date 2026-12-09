@@ -17,7 +17,7 @@ Every number is traceable to logs and verification JSON in the repo. Issues welc
 
 6 年经验，只做远程（UTC+8，可长期稳定投入）。一句话概括：**把大模型放进有规则的行业，再用可复跑的评测证明它真的有效。**
 
-**作品集 <https://1ouxilisi.github.io/>**｜作品集 PDF <https://1ouxilisi.github.io/portfolio.pdf>｜邮箱 1401360873@qq.com
+作品集 → https://1ouxilisi.github.io/ ｜ 作品集 PDF → https://1ouxilisi.github.io/portfolio.pdf ｜ 邮箱 1401360873@qq.com
 
 ---
 
