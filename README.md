@@ -7,6 +7,7 @@ What I take on, how long, how much, how it gets accepted → **https://1ouxilisi
 - **livestream-compliance-guard** — real-time compliance engine for China livestream commerce: 17 modules, 232 tests, 95-case eval, 100% high-risk detection, 0 false positives, P95 9.89 ms
 - **rag-retrieval-benchmark-demo** — vector vs BM25 vs hybrid on 30 questions: fusion lifts Recall@3 from 90% to 100% but dilutes paraphrase MRR to 0.833, reported as-is
 - **sha256-openlane-tapeout** — SHA-256 accelerator on SkyWater sky130A: 0.4096 mm², 55.56 MHz, 11,475 cells, 218 DRC rules clean
+- **citygrid** — urban grid planning as code: 20 GB/DL clauses with article references (19 apply per case), 329 tests, four signable deliverables. Every verdict traces to the clause it came from, and the failures are handed over on purpose
 
 Every number is traceable to logs and verification JSON in the repo. Issues welcome.
 
