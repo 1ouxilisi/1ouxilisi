@@ -49,6 +49,20 @@ Every number is traceable to logs and verification JSON in the repo. Issues welc
 
 ---
 
+### 最大的一个：[citygrid](https://github.com/1ouxilisi/citygrid)（不在 AI 线上，工程密度最高）
+
+**城市配电网规划的规范校核** — 20 条 GB/DL 条文写成代码（单算例适用 19 条），`329` 项测试，输出四份可签字的交付物。给一个新区参数：用地面积、分区负荷密度、主变配置 → 出 220/110kV 站数容量、10kV 回数、短路与容载比校核、投资估算与图纸。
+
+每条结论带条文号；不合规就报偏差、给整改路径，并按**站址级 / 设备级 / 参数级**分代价排序——这个排序不是技术分类，是审批路径，客户拿去开会的顺序就是它。
+
+最近两版补的是证据不是功能：20 个真实城市的公开数据合规基线（结论是**公开数据在「主变容量」这步断掉**，覆盖率只有 15–30%）；规则变更检测（算例指纹 = 参数 + 规则库摘要 + 代码版本，规则一收紧，直接报出哪条结论从通过翻成不通过）。
+
+> 看这个能判断：一条规范从条文到可审计判定，中间那几步会不会走完；不合格的敢不敢主动列成一张表交给客户。
+
+一页说明：[中文](https://github.com/1ouxilisi/citygrid/blob/main/docs/one-pager-zh.md) · [English](https://github.com/1ouxilisi/citygrid/blob/main/docs/one-pager-en.md)
+
+---
+
 ### 附：AI 安全测试
 [ai-security-agent-platform](https://github.com/1ouxilisi/ai-security-agent-platform) — LLM / 移动端 / 智能合约安全测试平台，按 OWASP LLM Top 10 组织用例；对 Qwen2.5-7B 实测 3 Critical / 7 High / 15 Low，截图在作品集里。
 
