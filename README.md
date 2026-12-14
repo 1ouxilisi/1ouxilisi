@@ -4,10 +4,10 @@ Portfolio (evidence, screenshots, and stated limits) → **https://1ouxilisi.git
 
 What I take on, how long, how much, how it gets accepted → **https://1ouxilisi.github.io/services.html**
 
-- **livestream-compliance-guard** — real-time compliance engine for China livestream commerce: 17 modules, 232 tests, 95-case eval, 100% high-risk detection, 0 false positives, P95 9.89 ms
+- **livestream-compliance-guard** — real-time compliance engine for China livestream commerce: 17 modules, 274 tests, 95-case eval, 100% high-risk detection, 0 false positives, P95 9.89 ms
 - **rag-retrieval-benchmark-demo** — vector vs BM25 vs hybrid on 30 questions: fusion lifts Recall@3 from 90% to 100% but dilutes paraphrase MRR to 0.833, reported as-is
 - **sha256-openlane-tapeout** — SHA-256 accelerator on SkyWater sky130A: 0.4096 mm², 55.56 MHz, 11,475 cells, 218 DRC rules clean
-- **citygrid** — urban grid planning as code: 20 GB/DL clauses with article references (19 apply per case), 329 tests, four signable deliverables. Every verdict traces to the clause it came from, and the failures are handed over on purpose
+- **citygrid** — urban grid planning as code: 20 GB/DL clauses with article references (19 apply per case), 333 tests, four signable deliverables. Every verdict traces to the clause it came from, and the failures are handed over on purpose
 
 Every number is traceable to logs and verification JSON in the repo. Issues welcome.
 
@@ -20,7 +20,7 @@ Every number is traceable to logs and verification JSON in the repo. Issues welc
 
 6 年经验，只做远程（UTC+8，可长期稳定投入）。一句话概括：**把大模型放进有规则的行业，再用可复跑的评测证明它真的有效。**
 
-作品集 → https://1ouxilisi.github.io/ ｜ 作品集 PDF → https://1ouxilisi.github.io/portfolio.pdf ｜ 简历 → https://1ouxilisi.github.io/resume.pdf ｜ 服务与报价 → https://1ouxilisi.github.io/services.html
+作品集 → https://1ouxilisi.github.io/ ｜ 作品集 PDF → https://1ouxilisi.github.io/portfolio-2026-12.pdf ｜ 简历 → https://1ouxilisi.github.io/resume.pdf ｜ 服务与报价 → https://1ouxilisi.github.io/services.html
 
 ---
 
@@ -29,7 +29,7 @@ Every number is traceable to logs and verification JSON in the repo. Issues welc
 ### 1. [livestream-compliance-guard](https://github.com/1ouxilisi/livestream-compliance-guard)
 **直播电商实时合规引擎（MCP 服务）** — 广告法红线、虚假宣传、诱导性话术的实时拦截。
 
-`17` 个职责分离模块（规则层 / LLM 层 / 管线 / 聚合 / 审计 / 租户骨架）｜`232` 项回归（pytest）｜`95` 条评测集（良性 40 / 对抗 55）｜`6` 类降级路径｜规则层零依赖，LLM 层可整体关闭
+`17` 个职责分离模块（规则层 / LLM 层 / 管线 / 聚合 / 审计 / 租户骨架）｜`274` 项回归（pytest）｜`95` 条评测集（良性 40 / 对抗 55）｜`6` 类降级路径｜规则层零依赖，LLM 层可整体关闭
 高危检出 100%、干净文本误报 0；P95 9.89 ms、145 句/秒
 
 > 看这个能判断：业务规则、模型输出、审计留痕能不能同时管住，且模型挂了服务不挂。
@@ -57,7 +57,7 @@ Every number is traceable to logs and verification JSON in the repo. Issues welc
 
 ## 最大的一个：[citygrid](https://github.com/1ouxilisi/citygrid)（不在 AI 线上，工程密度最高）
 
-**城市配电网规划的规范校核** — 20 条 GB/DL 条文写成代码（单算例适用 19 条），`329` 项测试，输出四份可签字的交付物。给一个新区参数：用地面积、分区负荷密度、主变配置 → 出 220/110kV 站数容量、10kV 回数、短路与容载比校核、投资估算与图纸。
+**城市配电网规划的规范校核** — 20 条 GB/DL 条文写成代码（单算例适用 19 条），`333` 项测试，输出四份可签字的交付物。给一个新区参数：用地面积、分区负荷密度、主变配置 → 出 220/110kV 站数容量、10kV 回数、短路与容载比校核、投资估算与图纸。
 
 每条结论带条文号；不合规就报偏差、给整改路径，并按**站址级 / 设备级 / 参数级**分代价排序——这个排序不是技术分类，是审批路径，客户拿去开会的顺序就是它。
 
@@ -105,7 +105,7 @@ SkyWater sky130A 工艺、OpenLane 1.1.1，单 die 周期 18 ns。同一份 GDS�
 
 ### AI 应用线细节
 
-**内容风险审核引擎**：规则层 20 条规则 / 31 组替换，可组合、可扩展，词表以插件包接入，不改代码就能新增领域；评测层 232 项回归 + 95 条评测集（良性 40 判"不该误报"、对抗 55 判"必须抓到"），分层 rubric，两侧同时达标才放行；交付 6 个 MCP 工具，输出风险等级、命中词高亮、改写建议与复检结果。
+**内容风险审核引擎**：规则层 20 条规则 / 31 组替换，可组合、可扩展，词表以插件包接入，不改代码就能新增领域；评测层 274 项回归 + 95 条评测集（良性 40 判"不该误报"、对抗 55 判"必须抓到"），分层 rubric，两侧同时达标才放行；交付 6 个 MCP 工具，输出风险等级、命中词高亮、改写建议与复检结果。
 
 **RAG 交付五件套**（切分 / 溯源 / 拒答阈值 / 验收用例 / 一页说明）：<https://github.com/1ouxilisi/private-rag-knowledge-base>
 **带 eval report 的问答助手**：<https://github.com/1ouxilisi/rag-knowledge-assistant-demo>
