@@ -8,6 +8,7 @@ What I take on, how long, how much, how it gets accepted → **https://1ouxilisi
 - **rag-retrieval-benchmark-demo** — vector vs BM25 vs hybrid on 30 questions: fusion lifts Recall@3 from 90% to 100% but dilutes paraphrase MRR to 0.833, reported as-is
 - **sha256-openlane-tapeout** — SHA-256 accelerator on SkyWater sky130A: 0.4096 mm², 55.56 MHz, 11,475 cells, 218 DRC rules clean
 - **citygrid** — urban grid planning as code: 20 GB/DL clauses with article references (19 apply per case), 333 tests, four signable deliverables. Every verdict traces to the clause it came from, and the failures are handed over on purpose
+- **app-privacy-checker** — static privacy self-check for Android APK / iOS IPA: 119 rules, 7 report formats, 973 tests, every finding traceable to evidence, and "could not read" kept distinct from "not present"
 
 Every number is traceable to logs and verification JSON in the repo. Issues welcome.
 
@@ -24,7 +25,7 @@ Every number is traceable to logs and verification JSON in the repo. Issues welc
 
 ---
 
-## 三个项目，30 秒能看完
+## 四个项目，30 秒能看完
 
 ### 1. [livestream-compliance-guard](https://github.com/1ouxilisi/livestream-compliance-guard)
 **直播电商实时合规引擎（MCP 服务）** — 广告法红线、虚假宣传、诱导性话术的实时拦截。
@@ -47,6 +48,14 @@ Every number is traceable to logs and verification JSON in the repo. Issues welc
 `218` 类 DRC 全 0，**每次 DRC 都带正对照**（同 deck 故意违规立刻报 1 条，证明不是空跑）｜21 个制造层双路径 GDS XOR 全 0｜LVS `Circuits match uniquely`
 
 > 看这个能判断：一个数字要能被别人复核到什么程度，以及"没做成的部分"（v1–v4 时序未收敛，−40 °C 需 19.46 ns）会不会老实写在页面上。
+
+### 4. [app-privacy-checker](https://github.com/1ouxilisi/app-privacy-checker)
+
+**Android APK / iOS IPA 的隐私合规静态自查** — 119 条规则、7 种报告格式、973 项测试，每条结论都能定位到证据所在文件。
+
+迭代了 32 个版本。做这个的过程中最重要的一个判断是：**"读不到"和"不存在"必须分开写**。App Store 分发的 IPA 带 FairPlay 加密（Mach-O 头 `LC_ENCRYPTION_INFO` 的 `cryptid = 1`，`__TEXT` 段是密文），直接 strings / grep 出来的全是随机字节。很多工具在这里会报"没有 SDK""没有隐私政策链接"，实际是读不到。所以字符串类规则全部标"需解密包"，结论降级，而不是报缺失。
+
+> 看这个能判断：静态分析里最容易犯的那个错——把工具扫不到当成目标不存在——有没有被当成工程上的一等公民处理，而不是写在文档角落里。
 
 ---
 
