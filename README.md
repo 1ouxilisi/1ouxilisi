@@ -4,7 +4,7 @@ Portfolio (evidence, screenshots, and stated limits) → **https://1ouxilisi.git
 
 What I take on, how long, how much, how it gets accepted → **https://1ouxilisi.github.io/services.html**
 
-- **spruce-rag-qa** — document Q&A with hybrid retrieval, citations and pre-LLM refusal: Recall@5 25/25 = 100%, MRR@5 0.980; real-LLM eval: 24/25 answerable questions correct, 5/5 refusals; 5 tests passed
+- **spruce-rag-qa** — document Q&A with hybrid retrieval, citations and pre-LLM refusal: Recall@5 25/25 = 100%, MRR@5 0.980; real-LLM eval: 25/25 answerable questions correct on two consecutive runs, 5/5 refusals; 5 tests passed
 - **taskpilot-langgraph-agent** — LangGraph agent with approval gate and SQLite checkpoints: 10/10 tasks and 10/10 approval gate on real-LLM eval; 11 tests passed
 - **leadflow-ai-automation** — inbound email → validated lead → CRM with confidence routing, idempotency and dead-letter replay: 10/10 routing accuracy, idempotency PASS, replay PASS; 10 tests passed
 - **livestream-compliance-guard** — real-time compliance engine for China livestream commerce: 17 modules, 274 tests, 95-case eval, 100% high-risk detection, 0 false positives, P95 9.89 ms
@@ -26,7 +26,7 @@ Three end-to-end projects with real-LLM evaluation, tests, GitHub Actions, and S
 Ask questions over a folder of documents; get answers with numbered source citations, and a refusal when the documents don't contain the answer.
 
 - **Retrieval:** Qdrant dense vectors + BM25 + RRF fusion, `bge-small-zh-v1.5` embeddings, similarity-based pre-LLM refusal
-- **Measured:** Recall@5 25/25 = 100%, MRR@5 0.980; real-LLM eval on 30 questions: answer accuracy 24/25, refusal 5/5; `pytest` 5 passed
+- **Measured:** Recall@5 25/25 = 100%, MRR@5 0.980; real-LLM eval on 30 questions: answer accuracy 25/25, refusal 5/5; `pytest` 5 passed
 - **Stack:** Python · Qdrant · BM25 · FastAPI · Streamlit
 - [Code](https://github.com/1ouxilisi/spruce-rag-qa)
 
