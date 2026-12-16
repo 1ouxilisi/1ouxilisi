@@ -4,6 +4,9 @@ Portfolio (evidence, screenshots, and stated limits) → **https://1ouxilisi.git
 
 What I take on, how long, how much, how it gets accepted → **https://1ouxilisi.github.io/services.html**
 
+- **spruce-rag-qa** — document Q&A with hybrid retrieval, citations and pre-LLM refusal: Recall@5 25/25 = 100%, MRR@5 0.980; real-LLM eval: 24/25 answerable questions correct, 5/5 refusals; 5 tests passed
+- **taskpilot-langgraph-agent** — LangGraph agent with approval gate and SQLite checkpoints: 10/10 tasks and 10/10 approval gate on real-LLM eval; 11 tests passed
+- **leadflow-ai-automation** — inbound email → validated lead → CRM with confidence routing, idempotency and dead-letter replay: 10/10 routing accuracy, idempotency PASS, replay PASS; 10 tests passed
 - **livestream-compliance-guard** — real-time compliance engine for China livestream commerce: 17 modules, 274 tests, 95-case eval, 100% high-risk detection, 0 false positives, P95 9.89 ms
 - **rag-retrieval-benchmark-demo** — vector vs BM25 vs hybrid on 30 questions: fusion lifts Recall@3 from 90% to 100% but dilutes paraphrase MRR to 0.833, reported as-is
 - **sha256-openlane-tapeout** — SHA-256 accelerator on SkyWater sky130A: 0.4096 mm², 55.56 MHz, 11,475 cells, 218 DRC rules clean
@@ -12,6 +15,46 @@ What I take on, how long, how much, how it gets accepted → **https://1ouxilisi
 
 Every number is traceable to logs and verification JSON in the repo. Issues welcome.
 
+## New runnable LLM projects (Dec 2026)
+
+Three end-to-end projects with real-LLM evaluation, tests, GitHub Actions, and Streamlit UI screenshots.
+
+### 1. Spruce RAG Q&A — document answers with citations
+
+![Spruce RAG UI](assets/spruce-rag.png)
+
+Ask questions over a folder of documents; get answers with numbered source citations, and a refusal when the documents don't contain the answer.
+
+- **Retrieval:** Qdrant dense vectors + BM25 + RRF fusion, `bge-small-zh-v1.5` embeddings, similarity-based pre-LLM refusal
+- **Measured:** Recall@5 25/25 = 100%, MRR@5 0.980; real-LLM eval on 30 questions: answer accuracy 24/25, refusal 5/5; `pytest` 5 passed
+- **Stack:** Python · Qdrant · BM25 · FastAPI · Streamlit
+- [Code](https://github.com/1ouxilisi/spruce-rag-qa)
+
+### 2. TaskPilot — LangGraph agent with human approval
+
+![TaskPilot UI](assets/taskpilot-agent.png)
+
+Give it a one-line task; it plans, calls tools (doc search, read-only SQL, email), and **pauses for human approval before any write action**.
+
+- **Guardrails:** LangGraph `interrupt()` approval gate, read-only SQL guard, step cap, retry + full tool trace
+- **Persistence:** SQLite checkpoints — a pending approval survives an API/UI process restart
+- **Measured:** 10/10 tasks on the real-LLM eval set; approval gate 10/10, expected facts 10/10; `pytest` 11 passed
+- **Stack:** Python · LangGraph · FastAPI · SQLite · Streamlit
+- [Code](https://github.com/1ouxilisi/taskpilot-langgraph-agent)
+
+### 3. LeadFlow — inbound email → validated lead → CRM
+
+![LeadFlow UI](assets/leadflow.png)
+
+Inbound lead emails hit a webhook; an LLM extracts validated JSON, high-confidence leads sync automatically, low-confidence ones go to human review, failures go to a dead-letter queue with replay.
+
+- **Reliability:** Pydantic validation, confidence routing, SQLite idempotency (duplicate emails never create duplicate leads), dead-letter replay
+- **Security & integrations:** optional webhook secret and API token, Lark/Slack/generic notification webhooks, importable n8n workflow
+- **Measured:** 10/10 routing accuracy on real-LLM eval; idempotency PASS; dead-letter replay PASS; `pytest` 10 passed
+- **Stack:** Python · FastAPI · Pydantic · SQLite · Streamlit · n8n
+- [Code](https://github.com/1ouxilisi/leadflow-ai-automation)
+
+---
 中文详细版见下。
 
 ---
