@@ -1,24 +1,23 @@
-**Hongxin Zhang — AI Application Engineer (LLM · RAG · Agents)** · Yunnan, China (UTC+8) · six years, remote-only
+**Hongxin Zhang — AI Application Engineer (LLM · RAG · Agents)** · Yunnan, China (UTC+8) · remote-only
 
 Portfolio (evidence, screenshots, and stated limits) → **https://1ouxilisi.github.io/**
 
 What I take on, how long, how much, how it gets accepted → **https://1ouxilisi.github.io/services.html**
 
-- **spruce-rag-qa** — document Q&A with hybrid retrieval, citations and pre-LLM refusal: Recall@5 25/25 = 100%, MRR@5 0.980; real-LLM eval: 25/25 answerable questions correct on two consecutive runs, 5/5 refusals; 13 tests passed (incl. API auth/limits)
-- **taskpilot-langgraph-agent** — LangGraph agent with approval gate and SQLite checkpoints: 10/10 tasks and 10/10 approval gate on real-LLM eval; API token + per-thread resume token, atomic resume lock; 18 tests passed
-- **leadflow-ai-automation** — inbound email → validated lead → CRM with confidence routing, idempotency and dead-letter replay: 10/10 routing accuracy, idempotency PASS, replay PASS; required secrets, WAL + atomic claims; 18 tests passed
+## Featured projects (AI application engineering)
+
+- **spruce-rag-qa** — document Q&A with hybrid retrieval, citations and pre-LLM refusal: Recall@5 25/25 = 100%, MRR@5 0.980; real-LLM eval: 25/25 answerable questions correct, 5/5 refusals; 13 tests passed (API auth/bounds/rate limit/timeout)
+- **taskpilot-langgraph-agent** — LangGraph agent with approval gate and SQLite checkpoints: 10/10 tasks and 10/10 approval gate; API token + per-thread resume token, atomic resume lock, real SMTP delivery when configured; 20 tests passed
+- **leadflow-ai-automation** — inbound email → validated lead → CRM with confidence routing, idempotency and dead-letter replay: 10/10 routing accuracy; required secrets, WAL + atomic claims, SMTP notifications and external CRM webhook export; 22 tests passed (incl. concurrency races)
 - **framepilot-vision-agent** — image chat + MP4 video frame-stream agent: OpenCV samples an uploaded MP4, Qwen3-VL observations go into a SQLite timeline with timestamped grounded answers; real VLM eval 5/5 image QA, 4/4 stream QA; Dify DSL + Coze blueprint; 12 tests passed
-- **livestream-compliance-guard** — real-time compliance engine for China livestream commerce: 17 modules, 274 tests, 95-case eval, 100% high-risk detection, 0 false positives, P95 9.89 ms
-- **rag-retrieval-benchmark-demo** — vector vs BM25 vs hybrid on 30 questions: fusion lifts Recall@3 from 90% to 100% but dilutes paraphrase MRR to 0.833, reported as-is
-- **sha256-openlane-tapeout** — SHA-256 accelerator on SkyWater sky130A: 0.4096 mm², 55.56 MHz, 11,475 cells, 218 DRC rules clean
-- **citygrid** — urban grid planning as code: 20 GB/DL clauses with article references (19 apply per case), 333 tests, four signable deliverables. Every verdict traces to the clause it came from, and the failures are handed over on purpose
-- **app-privacy-checker** — static privacy self-check for Android APK / iOS IPA: 119 rules, 7 report formats, 973 tests, every finding traceable to evidence, and "could not read" kept distinct from "not present" — [see a real report](https://1ouxilisi.github.io/samples/fdroid-report.html)
+
+Other engineering work (adjacent, supporting, or non-AI): [livestream-compliance-guard](https://github.com/1ouxilisi/livestream-compliance-guard) (274 tests) · [rag-retrieval-benchmark-demo](https://github.com/1ouxilisi/rag-retrieval-benchmark-demo) (retrieval ablation) · [app-privacy-checker](https://github.com/1ouxilisi/app-privacy-checker) (973 tests) · [citygrid](https://github.com/1ouxilisi/citygrid) (333 tests) · [sha256-openlane-tapeout](https://github.com/1ouxilisi/sha256-openlane-tapeout) (hardware/RTL-to-GDS, non-AI).
 
 Every number is traceable to logs and verification JSON in the repo. Issues welcome.
 
-## New runnable LLM projects (Dec 2026)
+## Featured: runnable AI application projects
 
-Four end-to-end projects with real-LLM evaluation, tests, GitHub Actions, and Streamlit UI screenshots.
+Four end-to-end projects with real-LLM evaluation, tests, GitHub Actions, Docker, and Streamlit UI screenshots.
 
 ### 1. Spruce RAG Q&A — document answers with citations
 
@@ -39,7 +38,7 @@ Give it a one-line task; it plans, calls tools (doc search, read-only SQL, email
 
 - **Guardrails:** LangGraph `interrupt()` approval gate, read-only SQL guard, step cap, retry + full tool trace; API token + per-thread resume token, in-process resume lock, strict decision enum
 - **Persistence:** SQLite checkpoints — a pending approval survives an API/UI process restart
-- **Measured:** 10/10 tasks on the real-LLM eval set; approval gate 10/10, expected facts 10/10; `pytest` 18 passed
+- **Measured:** 10/10 tasks on the real-LLM eval set; approval gate 10/10, expected facts 10/10; `pytest` 20 passed
 - **Stack:** Python · LangGraph · FastAPI · SQLite · Streamlit
 - [Code](https://github.com/1ouxilisi/taskpilot-langgraph-agent) · [Demo](https://modelscope.cn/studios/hongxin123/taskpilot-demo) · [Video](https://1ouxilisi.github.io/videos/taskpilot.html)
 
@@ -50,8 +49,8 @@ Give it a one-line task; it plans, calls tools (doc search, read-only SQL, email
 Inbound lead emails hit a webhook; an LLM extracts validated JSON, high-confidence leads sync automatically, low-confidence ones go to human review, failures go to a dead-letter queue with replay.
 
 - **Reliability:** Pydantic validation, confidence routing, SQLite idempotency (duplicate emails never create duplicate leads), atomic review decisions, dead-letter replay with atomic claim + retry count
-- **Security & integrations:** required-by-default webhook secret and API token (503 until configured), request bounds + rate limit, Lark/Slack/generic notification webhooks, importable n8n workflow with secret header
-- **Measured:** 10/10 routing accuracy on real-LLM eval; idempotency PASS; dead-letter replay PASS; `pytest` 18 passed (incl. concurrency races)
+- **Security & integrations:** required-by-default webhook secret and API token (503 until configured), request bounds + rate limit, Lark/Slack/generic webhooks, optional SMTP email + CRM webhook export, importable n8n workflow with secret header
+- **Measured:** 10/10 routing accuracy on real-LLM eval; idempotency PASS; dead-letter replay PASS; `pytest` 22 passed (incl. concurrency races)
 - **Stack:** Python · FastAPI · Pydantic · SQLite · Streamlit · n8n
 - [Code](https://github.com/1ouxilisi/leadflow-ai-automation) · [Demo](https://modelscope.cn/studios/hongxin123/leadflow-demo) · [Video](https://1ouxilisi.github.io/videos/leadflow.html)
 
@@ -75,13 +74,39 @@ Image Q&A and frame-stream understanding with grounding and refusal when the ima
 
 **AI 应用工程｜RAG / Agent 落地｜评测与效果量化**
 
-6 年经验，只做远程（UTC+8，可长期稳定投入）。一句话概括：**把大模型放进有规则的行业，再用可复跑的评测证明它真的有效。**
+只做远程（UTC+8，可长期稳定投入）。一句话概括：**把大模型放进有规则的行业，再用可复跑的评测证明它真的有效。**
 
 作品集 → https://1ouxilisi.github.io/ ｜ 作品集 PDF → https://1ouxilisi.github.io/portfolio-2026-12.pdf ｜ 简历 → https://1ouxilisi.github.io/resume.pdf ｜ 服务与报价 → https://1ouxilisi.github.io/services.html
 
 ---
 
-## 四个项目，30 秒能看完
+## 精选：四个 AI 应用项目（30 秒能看完）
+
+### 1. [spruce-rag-qa](https://github.com/1ouxilisi/spruce-rag-qa)
+**带引用与拒答的文档问答** — Qdrant 向量 + BM25 + RRF 融合检索；先判拒答再调 LLM；FastAPI 接口有必填 token、输入边界、限流与超时映射。
+
+`13` 项 pytest｜Recall@5 `25/25 = 100%`、MRR@5 `0.980`｜真实 LLM 评测答题 `25/25`、拒答 `5/5`
+[Demo](https://modelscope.cn/studios/hongxin123/spruce-rag-demo) · [Video](https://1ouxilisi.github.io/videos/spruce.html)
+
+### 2. [taskpilot-langgraph-agent](https://github.com/1ouxilisi/taskpilot-langgraph-agent)
+**带人工审批关卡的 LangGraph 多工具 Agent** — 只读 SQL 守卫、步数上限、重试与完整工具轨迹；审批中断可跨进程恢复，API 用逐线程 resume token 和锁防重复恢复；配置 SMTP 后可真实发信。
+
+`20` 项 pytest｜真实 LLM 评测任务 `10/10`、审批拦截 `10/10`｜覆盖率 `85%`
+[Demo](https://modelscope.cn/studios/hongxin123/taskpilot-demo) · [Video](https://1ouxilisi.github.io/videos/taskpilot.html)
+
+### 3. [leadflow-ai-automation](https://github.com/1ouxilisi/leadflow-ai-automation)
+**入站邮件 → 校验线索 → CRM 自动化** — 置信度路由、SQLite WAL 幂等、原子审批与死信重放；可选真实 SMTP 通知和外部 CRM webhook 导出，失败留审计事件。
+
+`22` 项 pytest（含并发竞争）｜路由评测 `10/10`｜幂等与重放 PASS
+[Demo](https://modelscope.cn/studios/hongxin123/leadflow-demo) · [Video](https://1ouxilisi.github.io/videos/leadflow.html)
+
+### 4. [framepilot-vision-agent](https://github.com/1ouxilisi/framepilot-vision-agent)
+**图文问答 + MP4 视频帧流 Agent** — OpenCV 真实抽帧，Qwen3-VL 观测写入 SQLite 时间线并按时间戳作答；附 Dify DSL 与扣子节点级工作流清单。
+
+`12` 项 pytest｜真实 VLM 评测图文 `5/5`、帧流 `4/4`
+
+<details>
+<summary><b>其他工程背景（非 AI 主线 / 补充材料）</b></summary>
 
 ### 1. [livestream-compliance-guard](https://github.com/1ouxilisi/livestream-compliance-guard)
 **直播电商实时合规引擎（MCP 服务）** — 广告法红线、虚假宣传、诱导性话术的实时拦截。
@@ -122,7 +147,7 @@ Image Q&A and frame-stream understanding with grounding and refusal when the ima
 
 ---
 
-## 最大的一个：[citygrid](https://github.com/1ouxilisi/citygrid)（不在 AI 线上，工程密度最高）
+### [citygrid](https://github.com/1ouxilisi/citygrid)（非 AI 主线，工程密度最高）
 
 **城市配电网规划的规范校核** — 20 条 GB/DL 条文写成代码（单算例适用 19 条），`333` 项测试，输出四份可签字的交付物。给一个新区参数：用地面积、分区负荷密度、主变配置 → 出 220/110kV 站数容量、10kV 回数、短路与容载比校核、投资估算与图纸。
 
@@ -133,6 +158,10 @@ Image Q&A and frame-stream understanding with grounding and refusal when the ima
 > 看这个能判断：一条规范从条文到可审计判定，中间那几步会不会走完；不合格的敢不敢主动列成一张表交给客户。
 
 一页说明：[中文](https://github.com/1ouxilisi/citygrid/blob/main/docs/one-pager-zh.md) · [English](https://github.com/1ouxilisi/citygrid/blob/main/docs/one-pager-en.md)
+
+---
+
+</details>
 
 ---
 
