@@ -28,7 +28,7 @@ Ask questions over a folder of documents; get answers with numbered source citat
 - **Retrieval:** Qdrant dense vectors + BM25 + RRF fusion, `bge-small-zh-v1.5` embeddings, similarity-based pre-LLM refusal
 - **Measured:** Recall@5 25/25 = 100%, MRR@5 0.980; real-LLM eval on 30 questions: answer accuracy 25/25, refusal 5/5; `pytest` 5 passed
 - **Stack:** Python · Qdrant · BM25 · FastAPI · Streamlit
-- [Code](https://github.com/1ouxilisi/spruce-rag-qa)
+- [Code](https://github.com/1ouxilisi/spruce-rag-qa) · [Demo](https://modelscope.cn/studios/hongxin123/spruce-rag-demo)
 
 ### 2. TaskPilot — LangGraph agent with human approval
 
@@ -40,7 +40,7 @@ Give it a one-line task; it plans, calls tools (doc search, read-only SQL, email
 - **Persistence:** SQLite checkpoints — a pending approval survives an API/UI process restart
 - **Measured:** 10/10 tasks on the real-LLM eval set; approval gate 10/10, expected facts 10/10; `pytest` 11 passed
 - **Stack:** Python · LangGraph · FastAPI · SQLite · Streamlit
-- [Code](https://github.com/1ouxilisi/taskpilot-langgraph-agent)
+- [Code](https://github.com/1ouxilisi/taskpilot-langgraph-agent) · [Demo](https://modelscope.cn/studios/hongxin123/taskpilot-demo)
 
 ### 3. LeadFlow — inbound email → validated lead → CRM
 
@@ -52,7 +52,7 @@ Inbound lead emails hit a webhook; an LLM extracts validated JSON, high-confiden
 - **Security & integrations:** optional webhook secret and API token, Lark/Slack/generic notification webhooks, importable n8n workflow
 - **Measured:** 10/10 routing accuracy on real-LLM eval; idempotency PASS; dead-letter replay PASS; `pytest` 10 passed
 - **Stack:** Python · FastAPI · Pydantic · SQLite · Streamlit · n8n
-- [Code](https://github.com/1ouxilisi/leadflow-ai-automation)
+- [Code](https://github.com/1ouxilisi/leadflow-ai-automation) · [Demo](https://modelscope.cn/studios/hongxin123/leadflow-demo)
 
 ---
 中文详细版见下。
