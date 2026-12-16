@@ -4,9 +4,9 @@ Portfolio (evidence, screenshots, and stated limits) → **https://1ouxilisi.git
 
 What I take on, how long, how much, how it gets accepted → **https://1ouxilisi.github.io/services.html**
 
-- **spruce-rag-qa** — document Q&A with hybrid retrieval, citations and pre-LLM refusal: Recall@5 25/25 = 100%, MRR@5 0.980; real-LLM eval: 25/25 answerable questions correct on two consecutive runs, 5/5 refusals; 5 tests passed
-- **taskpilot-langgraph-agent** — LangGraph agent with approval gate and SQLite checkpoints: 10/10 tasks and 10/10 approval gate on real-LLM eval; 11 tests passed
-- **leadflow-ai-automation** — inbound email → validated lead → CRM with confidence routing, idempotency and dead-letter replay: 10/10 routing accuracy, idempotency PASS, replay PASS; 10 tests passed
+- **spruce-rag-qa** — document Q&A with hybrid retrieval, citations and pre-LLM refusal: Recall@5 25/25 = 100%, MRR@5 0.980; real-LLM eval: 25/25 answerable questions correct on two consecutive runs, 5/5 refusals; 13 tests passed (incl. API auth/limits)
+- **taskpilot-langgraph-agent** — LangGraph agent with approval gate and SQLite checkpoints: 10/10 tasks and 10/10 approval gate on real-LLM eval; API token + per-thread resume token, atomic resume lock; 18 tests passed
+- **leadflow-ai-automation** — inbound email → validated lead → CRM with confidence routing, idempotency and dead-letter replay: 10/10 routing accuracy, idempotency PASS, replay PASS; required secrets, WAL + atomic claims; 18 tests passed
 - **framepilot-vision-agent** — image chat + MP4 video frame-stream agent: OpenCV samples an uploaded MP4, Qwen3-VL observations go into a SQLite timeline with timestamped grounded answers; real VLM eval 5/5 image QA, 4/4 stream QA; Dify DSL + Coze blueprint; 12 tests passed
 - **livestream-compliance-guard** — real-time compliance engine for China livestream commerce: 17 modules, 274 tests, 95-case eval, 100% high-risk detection, 0 false positives, P95 9.89 ms
 - **rag-retrieval-benchmark-demo** — vector vs BM25 vs hybrid on 30 questions: fusion lifts Recall@3 from 90% to 100% but dilutes paraphrase MRR to 0.833, reported as-is
@@ -27,7 +27,7 @@ Four end-to-end projects with real-LLM evaluation, tests, GitHub Actions, and St
 Ask questions over a folder of documents; get answers with numbered source citations, and a refusal when the documents don't contain the answer.
 
 - **Retrieval:** Qdrant dense vectors + BM25 + RRF fusion, `bge-small-zh-v1.5` embeddings, similarity-based pre-LLM refusal
-- **Measured:** Recall@5 25/25 = 100%, MRR@5 0.980; real-LLM eval on 30 questions: answer accuracy 25/25, refusal 5/5; `pytest` 5 passed
+- **Measured:** Recall@5 25/25 = 100%, MRR@5 0.980; real-LLM eval on 30 questions: answer accuracy 25/25, refusal 5/5; `pytest` 13 passed (API auth, bounds, rate limit, timeout mapping)
 - **Stack:** Python · Qdrant · BM25 · FastAPI · Streamlit
 - [Code](https://github.com/1ouxilisi/spruce-rag-qa) · [Demo](https://modelscope.cn/studios/hongxin123/spruce-rag-demo) · [Video](https://1ouxilisi.github.io/videos/spruce.html)
 
@@ -37,9 +37,9 @@ Ask questions over a folder of documents; get answers with numbered source citat
 
 Give it a one-line task; it plans, calls tools (doc search, read-only SQL, email), and **pauses for human approval before any write action**.
 
-- **Guardrails:** LangGraph `interrupt()` approval gate, read-only SQL guard, step cap, retry + full tool trace
+- **Guardrails:** LangGraph `interrupt()` approval gate, read-only SQL guard, step cap, retry + full tool trace; API token + per-thread resume token, in-process resume lock, strict decision enum
 - **Persistence:** SQLite checkpoints — a pending approval survives an API/UI process restart
-- **Measured:** 10/10 tasks on the real-LLM eval set; approval gate 10/10, expected facts 10/10; `pytest` 11 passed
+- **Measured:** 10/10 tasks on the real-LLM eval set; approval gate 10/10, expected facts 10/10; `pytest` 18 passed
 - **Stack:** Python · LangGraph · FastAPI · SQLite · Streamlit
 - [Code](https://github.com/1ouxilisi/taskpilot-langgraph-agent) · [Demo](https://modelscope.cn/studios/hongxin123/taskpilot-demo) · [Video](https://1ouxilisi.github.io/videos/taskpilot.html)
 
@@ -49,9 +49,9 @@ Give it a one-line task; it plans, calls tools (doc search, read-only SQL, email
 
 Inbound lead emails hit a webhook; an LLM extracts validated JSON, high-confidence leads sync automatically, low-confidence ones go to human review, failures go to a dead-letter queue with replay.
 
-- **Reliability:** Pydantic validation, confidence routing, SQLite idempotency (duplicate emails never create duplicate leads), dead-letter replay
-- **Security & integrations:** optional webhook secret and API token, Lark/Slack/generic notification webhooks, importable n8n workflow
-- **Measured:** 10/10 routing accuracy on real-LLM eval; idempotency PASS; dead-letter replay PASS; `pytest` 10 passed
+- **Reliability:** Pydantic validation, confidence routing, SQLite idempotency (duplicate emails never create duplicate leads), atomic review decisions, dead-letter replay with atomic claim + retry count
+- **Security & integrations:** required-by-default webhook secret and API token (503 until configured), request bounds + rate limit, Lark/Slack/generic notification webhooks, importable n8n workflow with secret header
+- **Measured:** 10/10 routing accuracy on real-LLM eval; idempotency PASS; dead-letter replay PASS; `pytest` 18 passed (incl. concurrency races)
 - **Stack:** Python · FastAPI · Pydantic · SQLite · Streamlit · n8n
 - [Code](https://github.com/1ouxilisi/leadflow-ai-automation) · [Demo](https://modelscope.cn/studios/hongxin123/leadflow-demo) · [Video](https://1ouxilisi.github.io/videos/leadflow.html)
 
