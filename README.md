@@ -9,7 +9,7 @@ What I take on, how long, how much, how it gets accepted → **https://1ouxilisi
 - **spruce-rag-qa** — document Q&A with hybrid retrieval, citations and pre-LLM refusal: Recall@5 25/25 = 100%, MRR@5 0.980; real-LLM eval: 25/25 answerable questions correct, 5/5 refusals; 13 tests passed (API auth/bounds/rate limit/timeout)
 - **taskpilot-langgraph-agent** — LangGraph agent with approval gate and SQLite checkpoints: 10/10 tasks and 10/10 approval gate; API token + per-thread resume token, atomic resume lock, real SMTP delivery when configured; 20 tests passed
 - **leadflow-ai-automation** — inbound email → validated lead → CRM with confidence routing, idempotency and dead-letter replay: 10/10 routing accuracy; required secrets, WAL + atomic claims, SMTP notifications and external CRM webhook export; 22 tests passed (incl. concurrency races)
-- **framepilot-vision-agent** — image chat + MP4 video frame-stream agent: OpenCV samples an uploaded MP4, Qwen3-VL observations go into a SQLite timeline with timestamped grounded answers; real VLM eval 5/5 image QA, 4/4 stream QA; Dify DSL + Coze blueprint; 12 tests passed
+- **framepilot-vision-agent** — image chat + MP4 video frame-stream agent: OpenCV samples an uploaded MP4, Qwen3-VL observations go into a SQLite timeline with timestamped grounded answers; real VLM eval 5/5 image QA, 4/4 stream QA; Dify DSL locally verified on Dify 1.16.1 + Ollama `qwen3-vl:4b` + Coze blueprint; 12 tests passed
 
 Other engineering work (adjacent, supporting, or non-AI): [livestream-compliance-guard](https://github.com/1ouxilisi/livestream-compliance-guard) (274 tests) · [rag-retrieval-benchmark-demo](https://github.com/1ouxilisi/rag-retrieval-benchmark-demo) (retrieval ablation) · [app-privacy-checker](https://github.com/1ouxilisi/app-privacy-checker) (973 tests) · [citygrid](https://github.com/1ouxilisi/citygrid) (333 tests) · [sha256-openlane-tapeout](https://github.com/1ouxilisi/sha256-openlane-tapeout) (hardware/RTL-to-GDS, non-AI).
 
@@ -62,7 +62,7 @@ Image Q&A and frame-stream understanding with grounding and refusal when the ima
 - **Video ingestion:** OpenCV decodes MP4/MOV/WebM and samples frames at a fixed interval into JPEG data URLs; API endpoint and Streamlit uploader included
 - **Stream timeline:** SQLite frame store keyed by `(timestamp_s, source)`, time-window queries, timestamped grounded answers (`grounded` flag)
 - **Measured:** real VLM eval `Qwen/Qwen3-VL-8B-Instruct` + `DeepSeek-V4.1-Flash`: 5/5 image QA, 3 frames decoded from a 25s MP4 + 4/4 stream QA; `pytest` 12 passed
-- **Low-code assets:** Dify 0.3.0 `advanced-chat` DSL using `sys.query` / `sys.files` (structure-tested in pytest) and a Coze node-level workflow blueprint — both documented as unverified on the hosted platforms
+- **Low-code assets:** Dify 0.3.0 `advanced-chat` DSL using `sys.query` / `sys.files` (structure-tested in pytest; locally imported and verified on Dify 1.16.1 + Ollama `qwen3-vl:4b`, 2/2 checks) and a Coze node-level workflow blueprint (unverified on hosted Coze)
 - **Stack:** Python · FastAPI · Streamlit · SQLite · Qwen3-VL
 - [Code](https://github.com/1ouxilisi/framepilot-vision-agent)
 
@@ -203,7 +203,7 @@ SkyWater sky130A 工艺、OpenLane 1.1.1，单 die 周期 18 ns。同一份 GDS�
 
 **内容风险审核引擎**：规则层 20 条规则 / 31 组替换，可组合、可扩展，词表以插件包接入，不改代码就能新增领域；评测层 274 项回归 + 95 条评测集（良性 40 判"不该误报"、对抗 55 判"必须抓到"），分层 rubric，两侧同时达标才放行；交付 6 个 MCP 工具，输出风险等级、命中词高亮、改写建议与复检结果。
 
-**LLM 应用四件套**：RAG 问答（spruce-rag-qa）/ LangGraph 审批 Agent（taskpilot-langgraph-agent）/ LeadFlow 线索自动化 / FramePilot 图文与视频帧流智能体（OpenCV 从 MP4 真实抽帧，真实 VLM 评测图文 5/5、帧流 4/4，12 项 pytest，附通过结构测试的 Dify DSL 与扣子节点级工作流清单）。
+**LLM 应用四件套**：RAG 问答（spruce-rag-qa）/ LangGraph 审批 Agent（taskpilot-langgraph-agent）/ LeadFlow 线索自动化 / FramePilot 图文与视频帧流智能体（OpenCV 从 MP4 真实抽帧，真实 VLM 评测图文 5/5、帧流 4/4，12 项 pytest，附在本地 Dify 1.16.1 自部署实测通过的 Dify DSL 与扣子节点级工作流清单）。
 
 **RAG 交付五件套**（切分 / 溯源 / 拒答阈值 / 验收用例 / 一页说明）：<https://github.com/1ouxilisi/private-rag-knowledge-base>
 **带 eval report 的问答助手**：<https://github.com/1ouxilisi/rag-knowledge-assistant-demo>
