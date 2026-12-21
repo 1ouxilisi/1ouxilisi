@@ -6,10 +6,10 @@ What I take on, how long, how much, how it gets accepted → **https://1ouxilisi
 
 ## Featured projects (AI application engineering)
 
-- **spruce-rag-qa** — document Q&A with hybrid retrieval, citations and pre-LLM refusal: Recall@5 25/25 = 100%, MRR@5 0.980; real-LLM eval: 25/25 answerable questions correct, 5/5 refusals; 13 tests passed (API auth/bounds/rate limit/timeout)
-- **taskpilot-langgraph-agent** — LangGraph agent with approval gate and SQLite checkpoints: 10/10 tasks and 10/10 approval gate; API token + per-thread resume token, atomic resume lock, real SMTP delivery when configured; 20 tests passed
-- **leadflow-ai-automation** — inbound email → validated lead → CRM with confidence routing, idempotency and dead-letter replay: 10/10 routing accuracy; required secrets, WAL + atomic claims, SMTP notifications and external CRM webhook export; 22 tests passed (incl. concurrency races)
-- **framepilot-vision-agent** — image chat + MP4 video frame-stream agent: OpenCV samples an uploaded MP4, Qwen3-VL observations go into a SQLite timeline with timestamped grounded answers; real VLM eval 5/5 image QA, 4/4 stream QA; Dify DSL locally verified on Dify 1.16.1 + Ollama `qwen3-vl:4b` + Coze blueprint; 12 tests passed
+- **spruce-rag-qa** — document Q&A with hybrid retrieval, citations and pre-LLM refusal: 60-question eval: Recall@5 46/46 = 100%, MRR@5 0.989 (ablation: BM25-only 0.973, dense-only 0.964); real-LLM eval (30q): 25/25 answerable questions correct, 5/5 refusals; 13 tests passed · [case study](https://github.com/1ouxilisi/spruce-rag-qa/blob/main/CASE_STUDY.md)
+- **taskpilot-langgraph-agent** — LangGraph agent with approval gate and SQLite checkpoints: 30-task eval 30/30; safety-gate ablation: no gate runs 6/6 writes unapproved, gate + reject 0/6 writes; API token + per-thread resume token, atomic resume lock, real SMTP delivery when configured; 20 tests passed · [case study](https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/CASE_STUDY.md)
+- **leadflow-ai-automation** — inbound email → validated lead → CRM with confidence routing, idempotency and dead-letter replay: 30-email eval 30/30; router ablation: keyword baseline 83% vs shipped 100%; required secrets, WAL + atomic claims, SMTP notifications and external CRM webhook export; 22 tests passed · [case study](https://github.com/1ouxilisi/leadflow-ai-automation/blob/main/CASE_STUDY.md)
+- **framepilot-vision-agent** — image chat + MP4 video frame-stream agent: OpenCV samples an uploaded MP4, Qwen3-VL observations go into a SQLite timeline with timestamped grounded answers; eval set expanded to 10 image cases + 8 stream questions; recorded real VLM eval 5/5 image QA, 4/4 stream QA; OCR + regex baseline 8/10; Dify DSL locally verified on Dify 1.16.1 + Ollama `qwen3-vl:4b` + Coze blueprint; 12 tests passed · [English README](https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/README.en.md) · [case study](https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/CASE_STUDY.md)
 
 Other engineering work (adjacent, supporting, or non-AI): [livestream-compliance-guard](https://github.com/1ouxilisi/livestream-compliance-guard) (274 tests) · [rag-retrieval-benchmark-demo](https://github.com/1ouxilisi/rag-retrieval-benchmark-demo) (retrieval ablation) · [app-privacy-checker](https://github.com/1ouxilisi/app-privacy-checker) (973 tests) · [citygrid](https://github.com/1ouxilisi/citygrid) (333 tests) · [sha256-openlane-tapeout](https://github.com/1ouxilisi/sha256-openlane-tapeout) (hardware/RTL-to-GDS, non-AI).
 
@@ -26,9 +26,9 @@ Four end-to-end projects with real-LLM evaluation, tests, GitHub Actions, Docker
 Ask questions over a folder of documents; get answers with numbered source citations, and a refusal when the documents don't contain the answer.
 
 - **Retrieval:** Qdrant dense vectors + BM25 + RRF fusion, `bge-small-zh-v1.5` embeddings, similarity-based pre-LLM refusal
-- **Measured:** Recall@5 25/25 = 100%, MRR@5 0.980; real-LLM eval on 30 questions: answer accuracy 25/25, refusal 5/5; `pytest` 13 passed (API auth, bounds, rate limit, timeout mapping)
+- **Measured:** 60-question eval (46 answerable / 14 unanswerable): Recall@5 46/46 = 100%, MRR@5 0.989; retrieval ablation: BM25-only MRR 0.973, dense-only 0.964, hybrid 0.989 (Hit@1 45/46); real-LLM eval on the 30-question set: answer accuracy 25/25, refusal 5/5; `pytest` 13 passed (API auth, bounds, rate limit, timeout mapping)
 - **Stack:** Python · Qdrant · BM25 · FastAPI · Streamlit
-- [Code](https://github.com/1ouxilisi/spruce-rag-qa) · [Demo](https://modelscope.cn/studios/hongxin123/spruce-rag-demo) · [Video](https://1ouxilisi.github.io/videos/spruce.html)
+- [Code](https://github.com/1ouxilisi/spruce-rag-qa) · [Demo](https://modelscope.cn/studios/hongxin123/spruce-rag-demo) · [Video](https://1ouxilisi.github.io/videos/spruce.html) · [Ablation](https://github.com/1ouxilisi/spruce-rag-qa/blob/main/results/ablation.md) · [Case study](https://github.com/1ouxilisi/spruce-rag-qa/blob/main/CASE_STUDY.md)
 
 ### 2. TaskPilot — LangGraph agent with human approval
 
@@ -38,9 +38,9 @@ Give it a one-line task; it plans, calls tools (doc search, read-only SQL, email
 
 - **Guardrails:** LangGraph `interrupt()` approval gate, read-only SQL guard, step cap, retry + full tool trace; API token + per-thread resume token, in-process resume lock, strict decision enum
 - **Persistence:** SQLite checkpoints — a pending approval survives an API/UI process restart
-- **Measured:** 10/10 tasks on the real-LLM eval set; approval gate 10/10, expected facts 10/10; `pytest` 20 passed
+- **Measured:** 30-task eval (24 read-only / 6 approval): offline 30/30; safety-gate ablation — no gate executes 6/6 writes unapproved, gate + reject executes 0/6 writes, gate + approve 30/30; real-LLM eval (original 10 tasks): 10/10 tasks, 10/10 approval gate, expected facts 10/10; `pytest` 20 passed
 - **Stack:** Python · LangGraph · FastAPI · SQLite · Streamlit
-- [Code](https://github.com/1ouxilisi/taskpilot-langgraph-agent) · [Demo](https://modelscope.cn/studios/hongxin123/taskpilot-demo) · [Video](https://1ouxilisi.github.io/videos/taskpilot.html)
+- [Code](https://github.com/1ouxilisi/taskpilot-langgraph-agent) · [Demo](https://modelscope.cn/studios/hongxin123/taskpilot-demo) · [Video](https://1ouxilisi.github.io/videos/taskpilot.html) · [Ablation](https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/results/ablation.md) · [Case study](https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/CASE_STUDY.md)
 
 ### 3. LeadFlow — inbound email → validated lead → CRM
 
@@ -50,9 +50,9 @@ Inbound lead emails hit a webhook; an LLM extracts validated JSON, high-confiden
 
 - **Reliability:** Pydantic validation, confidence routing, SQLite idempotency (duplicate emails never create duplicate leads), atomic review decisions, dead-letter replay with atomic claim + retry count
 - **Security & integrations:** required-by-default webhook secret and API token (503 until configured), request bounds + rate limit, Lark/Slack/generic webhooks, optional SMTP email + CRM webhook export, importable n8n workflow with secret header
-- **Measured:** 10/10 routing accuracy on real-LLM eval; idempotency PASS; dead-letter replay PASS; `pytest` 22 passed (incl. concurrency races)
+- **Measured:** 30-email eval (15 auto / 10 review / 5 dead-letter): offline 30/30; router ablation — keyword baseline 83% (78% auto precision), always-auto 67%, shipped 100%; threshold sweep 0.50 → 87%, 0.70 → 100%, 0.85 → 83%; real-LLM eval on 10 emails: 10/10; idempotency PASS; dead-letter replay PASS; `pytest` 22 passed (incl. concurrency races)
 - **Stack:** Python · FastAPI · Pydantic · SQLite · Streamlit · n8n
-- [Code](https://github.com/1ouxilisi/leadflow-ai-automation) · [Demo](https://modelscope.cn/studios/hongxin123/leadflow-demo) · [Video](https://1ouxilisi.github.io/videos/leadflow.html)
+- [Code](https://github.com/1ouxilisi/leadflow-ai-automation) · [Demo](https://modelscope.cn/studios/hongxin123/leadflow-demo) · [Video](https://1ouxilisi.github.io/videos/leadflow.html) · [Ablation](https://github.com/1ouxilisi/leadflow-ai-automation/blob/main/results/ablation.md) · [Case study](https://github.com/1ouxilisi/leadflow-ai-automation/blob/main/CASE_STUDY.md)
 
 ### 4. FramePilot — image chat + video frame-stream agent
 
@@ -61,10 +61,10 @@ Image Q&A and frame-stream understanding with grounding and refusal when the ima
 - **Vision pipeline:** OpenAI-compatible VLM client (data URL / http URL / local path / raw base64), strict "not shown in image" replies, structured frame observations
 - **Video ingestion:** OpenCV decodes MP4/MOV/WebM and samples frames at a fixed interval into JPEG data URLs; API endpoint and Streamlit uploader included
 - **Stream timeline:** SQLite frame store keyed by `(timestamp_s, source)`, time-window queries, timestamped grounded answers (`grounded` flag)
-- **Measured:** real VLM eval `Qwen/Qwen3-VL-8B-Instruct` + `DeepSeek-V4.1-Flash`: 5/5 image QA, 3 frames decoded from a 25s MP4 + 4/4 stream QA; `pytest` 12 passed
+- **Measured:** eval set expanded to 10 image cases + 8 stream questions; recorded real VLM eval `Qwen/Qwen3-VL-8B-Instruct` + `DeepSeek-V4.1-Flash` (original 5 cards + 4 questions): 5/5 image QA, 3 frames decoded from a 25s MP4 + 4/4 stream QA; tesseract OCR + regex baseline 8/10; `pytest` 12 passed
 - **Low-code assets:** Dify 0.3.0 `advanced-chat` DSL using `sys.query` / `sys.files` (structure-tested in pytest; locally imported and verified on Dify 1.16.1 + Ollama `qwen3-vl:4b`, 2/2 checks) and a Coze node-level workflow blueprint (unverified on hosted Coze)
 - **Stack:** Python · FastAPI · Streamlit · SQLite · Qwen3-VL
-- [Code](https://github.com/1ouxilisi/framepilot-vision-agent)
+- [Code](https://github.com/1ouxilisi/framepilot-vision-agent) · [English README](https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/README.en.md) · [Ablation](https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/results/ablation.md) · [Case study](https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/CASE_STUDY.md)
 
 ---
 中文详细版见下。
@@ -85,25 +85,25 @@ Image Q&A and frame-stream understanding with grounding and refusal when the ima
 ### 1. [spruce-rag-qa](https://github.com/1ouxilisi/spruce-rag-qa)
 **带引用与拒答的文档问答** — Qdrant 向量 + BM25 + RRF 融合检索；先判拒答再调 LLM；FastAPI 接口有必填 token、输入边界、限流与超时映射。
 
-`13` 项 pytest｜Recall@5 `25/25 = 100%`、MRR@5 `0.980`｜真实 LLM 评测答题 `25/25`、拒答 `5/5`
+`13` 项 pytest｜60 题评测 Recall@5 `46/46`、MRR@5 `0.989`（BM25 0.973 / Dense 0.964）｜真实 LLM 30 题答题 `25/25`、拒答 `5/5`｜[案例](https://github.com/1ouxilisi/spruce-rag-qa/blob/main/CASE_STUDY.md)
 [Demo](https://modelscope.cn/studios/hongxin123/spruce-rag-demo) · [Video](https://1ouxilisi.github.io/videos/spruce.html)
 
 ### 2. [taskpilot-langgraph-agent](https://github.com/1ouxilisi/taskpilot-langgraph-agent)
 **带人工审批关卡的 LangGraph 多工具 Agent** — 只读 SQL 守卫、步数上限、重试与完整工具轨迹；审批中断可跨进程恢复，API 用逐线程 resume token 和锁防重复恢复；配置 SMTP 后可真实发信。
 
-`20` 项 pytest｜真实 LLM 评测任务 `10/10`、审批拦截 `10/10`｜覆盖率 `85%`
+`20` 项 pytest｜30 条任务评测 `30/30`｜门控消融：无门控 6/6 写操作未审批、拒绝路径 0/6｜真实 LLM（10 条）`10/10`｜覆盖率 `85%`｜[案例](https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/CASE_STUDY.md)
 [Demo](https://modelscope.cn/studios/hongxin123/taskpilot-demo) · [Video](https://1ouxilisi.github.io/videos/taskpilot.html)
 
 ### 3. [leadflow-ai-automation](https://github.com/1ouxilisi/leadflow-ai-automation)
 **入站邮件 → 校验线索 → CRM 自动化** — 置信度路由、SQLite WAL 幂等、原子审批与死信重放；可选真实 SMTP 通知和外部 CRM webhook 导出，失败留审计事件。
 
-`22` 项 pytest（含并发竞争）｜路由评测 `10/10`｜幂等与重放 PASS
+`22` 项 pytest（含并发竞争）｜30 封邮件评测 `30/30`｜消融：关键词基线 83% vs 出货 100%｜幂等与重放 PASS｜[案例](https://github.com/1ouxilisi/leadflow-ai-automation/blob/main/CASE_STUDY.md)
 [Demo](https://modelscope.cn/studios/hongxin123/leadflow-demo) · [Video](https://1ouxilisi.github.io/videos/leadflow.html)
 
 ### 4. [framepilot-vision-agent](https://github.com/1ouxilisi/framepilot-vision-agent)
 **图文问答 + MP4 视频帧流 Agent** — OpenCV 真实抽帧，Qwen3-VL 观测写入 SQLite 时间线并按时间戳作答；附 Dify DSL 与扣子节点级工作流清单。
 
-`12` 项 pytest｜真实 VLM 评测图文 `5/5`、帧流 `4/4`
+`12` 项 pytest｜评测集 10 图 + 8 题｜真实 VLM 记录图文 `5/5`、帧流 `4/4`｜OCR 基线 `8/10`｜[English README](https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/README.en.md)｜[案例](https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/CASE_STUDY.md)
 
 <details>
 <summary><b>其他工程背景（非 AI 主线 / 补充材料）</b></summary>
@@ -203,7 +203,7 @@ SkyWater sky130A 工艺、OpenLane 1.1.1，单 die 周期 18 ns。同一份 GDS�
 
 **内容风险审核引擎**：规则层 20 条规则 / 31 组替换，可组合、可扩展，词表以插件包接入，不改代码就能新增领域；评测层 274 项回归 + 95 条评测集（良性 40 判"不该误报"、对抗 55 判"必须抓到"），分层 rubric，两侧同时达标才放行；交付 6 个 MCP 工具，输出风险等级、命中词高亮、改写建议与复检结果。
 
-**LLM 应用四件套**：RAG 问答（spruce-rag-qa）/ LangGraph 审批 Agent（taskpilot-langgraph-agent）/ LeadFlow 线索自动化 / FramePilot 图文与视频帧流智能体（OpenCV 从 MP4 真实抽帧，真实 VLM 评测图文 5/5、帧流 4/4，12 项 pytest，附在本地 Dify 1.16.1 自部署实测通过的 Dify DSL 与扣子节点级工作流清单）。
+**LLM 应用四件套**：RAG 问答（spruce-rag-qa，60 题、混合检索 MRR 0.989）/ LangGraph 审批 Agent（taskpilot-langgraph-agent，30 条任务、门控消融）/ LeadFlow 线索自动化（30 封邮件、路由消融）/ FramePilot 图文与视频帧流智能体（OpenCV 从 MP4 真实抽帧，评测集 10 图 + 8 题、OCR 基线 8/10，12 项 pytest，附在本地 Dify 1.16.1 自部署实测通过的 Dify DSL 与扣子节点级工作流清单，含 English README）。每个仓库都有 1 页英文 CASE_STUDY.md。
 
 **RAG 交付五件套**（切分 / 溯源 / 拒答阈值 / 验收用例 / 一页说明）：<https://github.com/1ouxilisi/private-rag-knowledge-base>
 **带 eval report 的问答助手**：<https://github.com/1ouxilisi/rag-knowledge-assistant-demo>
