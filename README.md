@@ -24,6 +24,10 @@ What I take on, how long, how much, how it gets accepted → **https://1ouxilisi
 - **[app-privacy-checker](https://github.com/1ouxilisi/app-privacy-checker)** — Android APK / iOS IPA privacy static checker: 119 rules, 7 report formats, 973 tests, evidence pointers for every finding.
 - **[citygrid](https://github.com/1ouxilisi/citygrid)** — parametric urban grid planning: IEC 60909 short-circuit, 20 code clauses, 333 tests, four deliverables with clause-level traceability.
 - **[livestream-compliance-guard](https://github.com/1ouxilisi/livestream-compliance-guard)** — deterministic e-commerce copy compliance engine: 24 rules / 314 terms, MCP + REST, 274 tests.
+- **[local-llm-case-studies](https://github.com/1ouxilisi/local-llm-case-studies)** — two reproducible local-LLM case studies on real public data: CLUENER2020 entity extraction with QLoRA (Qwen2.5-1.5B, base F1 0.079 → LoRA F1 0.660, 120 items, bootstrap 95% CI [0.596, 0.718]) and DuReader-robust grounded QA with citations and refusal, plus a FastAPI demo service and a cost note.
+- **[rag-demo-api](https://github.com/1ouxilisi/rag-demo-api)** — deployable multi-instance RAG kernel (FastAPI, pure Python, no weights in repo): BM25 + bge-m3 hybrid retrieval, two-stage refusal gate, citation support check, three answer tiers (generative / extractive / refuse), 32 unit tests + CI retrieval gate on 240 questions.
+- **[claude-code-read-lab](https://github.com/1ouxilisi/claude-code-read-lab)** — local prompt-injection lab for Claude Code: three injection carriers, local collector, fake canary file and report skeleton; run logs only, no real secrets.
+- **[demo-portfolio](https://github.com/1ouxilisi/demo-portfolio)** — three zero-dependency, double-click-to-run AI demo products (cited RAG, approval-gated agent, explainable inbox triage); no API key required.
 
 ## What I take on
 
