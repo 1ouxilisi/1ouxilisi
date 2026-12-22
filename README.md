@@ -1,8 +1,16 @@
-**Hongxin Zhang — AI Application Engineer · Digital IC Backend Portfolio (OpenROAD / ORFS)** · Yunnan, China (UTC+8) · remote-only
+**Hongxin Zhang — AI Application Engineer · Triton Operator Kernels · Digital IC Backend (OpenROAD / ORFS)** · Yunnan, China (UTC+8) · remote-only
 
 Portfolio (evidence, screenshots, and stated limits) → **https://1ouxilisi.github.io/**
 
 What I take on, how long, how much, how it gets accepted → **https://1ouxilisi.github.io/services.html**
+
+## Featured: Triton Operator Kernel Portfolio
+
+- **[triton-operator-portfolio](https://github.com/1ouxilisi/triton-operator-portfolio)** — 7 hand-written Triton kernels for LLM inference: **RMSNorm, Softmax, RoPE, SwiGLU, Fused Add+RMSNorm, INT8 per-token Dequant, FlashAttention-2 forward** (tiled online softmax, causal / non-causal).
+- **Correctness on real GPU:** **21/21 tests passed** on NVIDIA Rockchip-published laptop? `NVIDIA GeForce RTX 5060 Laptop GPU 8GB` (Triton 3.9.0, PyTorch 2.11.0+cu128, CUDA 12.8); max absolute error **≤ 9.54e-7** (fp32). Debugged FlashAttention TF32 precision drift (1.8e-3 → ≤ 9.54e-7 with `input_precision="ieee"`).
+- **Measured GPU performance (fp16, vs PyTorch eager):** **up to 9.51×** (Fused Add+RMSNorm), RoPE **6.27×**, INT8→FP16 Dequant **6.24×**, SwiGLU **5.46×**, Softmax **5.00× / 4.06×**, FlashAttention-2 **1.77× / 22.1 TFLOPS**; effective bandwidth **251.9–268.6 GB/s**. Honest result kept: RMSNorm 8192×4096 is **0.86×** on this hand-written kernel.
+- **Evidence:** [README](https://github.com/1ouxilisi/triton-operator-portfolio/blob/main/README.md), [4-page portfolio PDF (v3)](https://github.com/1ouxilisi/triton-operator-portfolio/blob/main/docs/张鸿鑫_算子作品集_Triton_7算子_GPU实测_2026-12.pdf), [gpu_bench.json](https://github.com/1ouxilisi/triton-operator-portfolio/blob/main/results/gpu_bench.json), [correctness.json](https://github.com/1ouxilisi/triton-operator-portfolio/blob/main/results/correctness.json). Every number is reproducible from the repo.
+- **Boundary:** self-initiated project, no enterprise GPU-kernel employment claimed; CPU reference results are also included from a 4-vCPU VM.
 
 ## Featured: Digital IC Backend Portfolio (OpenROAD / ORFS)
 
@@ -19,8 +27,11 @@ What I take on, how long, how much, how it gets accepted → **https://1ouxilisi
 
 ## Other engineering work
 
+- **[llm-security-bench](https://github.com/1ouxilisi/llm-security-bench)** — 60 OWASP LLM Top 10 (2025) security evaluation cases with a zero-dependency harness and before/after reports.
 - **[ai-security-agent-platform](https://github.com/1ouxilisi/ai-security-agent-platform)** — AI full-stack security testing platform: web pentest, mobile, cloud, blockchain and LLM security; FastAPI + AI agent + real toolchain.
 - **[sha256-openlane-tapeout](https://github.com/1ouxilisi/sha256-openlane-tapeout)** — SHA-256 accelerator on SkyWater sky130A via OpenLane 1.1.1: RTL→GDS, 218 DRC rule classes at 0 with positive controls, GDS XOR and LVS evidence; boundaries stated explicitly.
+- **[web-fps-demo](https://github.com/1ouxilisi/web-fps-demo)** — NEON RANGE browser 3D FPS range: Three.js + WebGL + Web Audio; scenes, weapons, enemies, effects and sound generated in code.
+- **[plc-robot-cell](https://github.com/1ouxilisi/plc-robot-cell)** — PLC × SCARA flexible sorting cell simulation: soft PLC + robot motion control + cycle/OEE acceptance + Industry 4.0 data layer (Python stdlib, 10 ms scan cycle).
 - **[app-privacy-checker](https://github.com/1ouxilisi/app-privacy-checker)** — Android APK / iOS IPA privacy static checker: 119 rules, 7 report formats, 973 tests, evidence pointers for every finding.
 - **[citygrid](https://github.com/1ouxilisi/citygrid)** — parametric urban grid planning: IEC 60909 short-circuit, 20 code clauses, 333 tests, four deliverables with clause-level traceability.
 - **[livestream-compliance-guard](https://github.com/1ouxilisi/livestream-compliance-guard)** — deterministic e-commerce copy compliance engine: 24 rules / 314 terms, MCP + REST, 274 tests.
@@ -31,6 +42,7 @@ What I take on, how long, how much, how it gets accepted → **https://1ouxilisi
 
 ## What I take on
 
+- **AI 算子 / 推理内核实现与基准**：Triton kernel 实现、数值对齐、真 GPU 性能分析与调优。
 - **评测集 / 题集构建**：真实场景出题、参考答案、评分维度（Rubric / GSB 分层）、对抗样本与回归基线。
 - **红队与边界测试**：拒答失败坏例单独成组，做正负对照，不只报通过率。
 - **Agent / MCP 链路复现与定位**：工具调用链逐步重放，错误定位到工具与参数。
@@ -39,11 +51,11 @@ What I take on, how long, how much, how it gets accepted → **https://1ouxilisi
 
 ## Stack and boundaries
 
-**会**：Python / FastAPI、规则与词表工程、评测体系、RAG、Agent / MCP、QLoRA 微调、Docker / Linux / CI、Node.js / MySQL。  
+**会**：Python / Triton / CUDA 基准 / PyTorch、FastAPI、规则与词表工程、评测体系、RAG、Agent / MCP、QLoRA 微调、Docker / Linux / CI、Node.js / MySQL。  
 **不做**：模型训练与算法研究（微调可做，训练不做）；不承诺“过审 / 合规 / 准确率 100%”，只交付风险提示、改写建议与可复核的分项结论。
 
 ## 怎么核实
 
-上面每个数字都能指到仓库里的文件、日志或 verification JSON；结论有口径的地方，我把口径写在结论旁边，**包括对我自己不利的那些**。发现对不上的地方，直接开 issue，我会改。
+上面每个数字都能指到仓库里的文件、日志或 verification JSON；结论有口径的地方，我把口径写在结论旁边，**包括对我自己不利的那些**（例如 Triton RMSNorm 8192×4096 只有 0.86×）。发现对不上的地方，直接开 issue，我会改。
 
 联系方式：GitHub Issues 优先，或 1401360873@qq.com
