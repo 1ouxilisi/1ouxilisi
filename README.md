@@ -1,8 +1,14 @@
-**Hongxin Zhang — AI Application Engineer (LLM · RAG · Agents)** · Yunnan, China (UTC+8) · remote-only
+**Hongxin Zhang — AI Application Engineer · Digital IC Backend Portfolio (OpenROAD / ORFS)** · Yunnan, China (UTC+8) · remote-only
 
 Portfolio (evidence, screenshots, and stated limits) → **https://1ouxilisi.github.io/**
 
 What I take on, how long, how much, how it gets accepted → **https://1ouxilisi.github.io/services.html**
+
+## Featured: Digital IC Backend Portfolio (OpenROAD / ORFS)
+
+- **[digital-backend-portfolio](https://github.com/1ouxilisi/digital-backend-portfolio)** — reproducible sky130hd block-level RTL→GDS work: original `stream_mac` RTL, two RTL versions, Icarus regression **2,007 checks / 0 errors**, **7 OpenROAD/ORFS runs** (utilization sweep, clock sweep, 6 ns timing ECO), full GDS/DEF/SPEF/netlist artifacts, raw logs, per-run evidence, CSV/JSON QoR, figures, scripts, and a 9-page Chinese report.
+- **Selected results:** baseline 20 ns worst setup slack **+12.91 ns**, **0 DRC / 0 antenna / 0 hold**, Kepler LEC PASS; 8 ns worst slack **+0.91 ns**; 6 ns ECO improves worst slack **−0.08 ns → +0.07 ns**, 0 setup violations, logic area **+7.2%**, latency **2→3 cycles**, II=1.
+- **Boundary stated in repo:** open-source sky130hd / ORFS only — not commercial tapeout, not a 3-year full-time replacement; the ECO is RTL-level pipeline retiming, not post-route metal-only ECO. [Full Chinese report (PDF)](https://github.com/1ouxilisi/digital-backend-portfolio/blob/main/reports/Portfolio_Report_zh.pdf)
 
 ## Featured projects (AI application engineering)
 
