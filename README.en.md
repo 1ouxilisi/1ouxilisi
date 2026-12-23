@@ -27,9 +27,10 @@ BSc, Electrical Engineering & Automation (Kunming Univ. of Science & Technology,
 
 ## Main lines after consolidation (2026-12-23)
 
-- **Line A · LLM security & evaluation (primary, outward-facing)**: rag-agent-redteam-lab · llm-security-bench · eval-kit · app-privacy-checker · ai-security-agent-platform
-- **Line B · Industrial / EDA backend (differentiator)**: sha256-openlane-tapeout · digital-backend-portfolio · triton-operator-portfolio · citygrid · plc-robot-cell · powerline-inspection
-- **Support (kept, no new output)**: RAG / Agent apps, multimodal, data & compliance
+- **Line A · AI application / Agent / RAG (primary, outward-facing)**: spruce-rag-qa · taskpilot-langgraph-agent · rag-demo-api · leadflow-ai-automation · framepilot-vision-agent
+- **Line B · LLM security & evaluation (differentiator)**: rag-agent-redteam-lab · llm-security-bench · eval-kit · app-privacy-checker · ai-security-agent-platform
+- **Line C · Industrial / EDA backend (long-term differentiator)**: sha256-openlane-tapeout · digital-backend-portfolio · triton-operator-portfolio · citygrid · plc-robot-cell · powerline-inspection
+- **Support (kept, no new output)**: multimodal, data & compliance
 - **Archived**: 7 early repositories, frozen
 - **Single goal right now**: ≥3 external issues and ≥20 external stars on one main-line repo (today: 0 external issues, 9 stars)
 
