@@ -19,6 +19,7 @@ BSc, Electrical Engineering & Automation (Kunming Univ. of Science & Technology,
 | LangGraph agent | [taskpilot-langgraph-agent](https://github.com/1ouxilisi/taskpilot-langgraph-agent) | **30/30** tasks; approval gate leaks **0/6** |
 | Evaluation | [eval-kit](https://github.com/1ouxilisi/eval-kit) · [llm-security-bench](https://github.com/1ouxilisi/llm-security-bench) | dual judge + CI gate; 60 OWASP LLM Top 10 (2025) cases |
 | Security platform | [ai-security-agent-platform](https://github.com/1ouxilisi/ai-security-agent-platform) | 1,133 API endpoints; FastAPI + agent + real tooling |
+| Red-team range (RAG + Agent) | [rag-agent-redteam-lab](https://github.com/1ouxilisi/rag-agent-redteam-lab) | 24 injection variants × 8 defence tiers (D0–D7) × 18 rounds; undefended full-chain 48.8% → 0% with whitelist / masking |
 | Multimodal / vision | [framepilot-vision-agent](https://github.com/1ouxilisi/framepilot-vision-agent) · [powerline-inspection](https://github.com/1ouxilisi/powerline-inspection) | Qwen3-VL image 5/5, stream 4/4; YOLO11n mAP50 0.961 |
 | GPU kernels (bonus) | [triton-operator-portfolio](https://github.com/1ouxilisi/triton-operator-portfolio) | 7 kernels, 21/21 pass, error ≤ 9.54e-7, FlashAttention-2 22.1 TFLOPS |
 
@@ -32,7 +33,7 @@ BSc, Electrical Engineering & Automation (Kunming Univ. of Science & Technology,
 | Agents | LangGraph multi-tool, human-in-the-loop approval gate, ReAct, tool calling, SQLite checkpoint resume | taskpilot-langgraph-agent, agent-contract-fix, leadflow-ai-automation |
 | MCP | MCP server + REST dual interface, tool-schema design, zero-dependency local run | ev-diagnosis-mcp, livestream-compliance-guard, CMMS_Import_Audit_Case |
 | LLM evaluation | rubrics, labelled sets, dual judge, CI gates, adversarial sets, Recall@K / MRR | eval-kit, llm-security-bench, rag-retrieval-benchmark-demo, terminal-bench-* |
-| AI security | prompt injection / jailbreaks / OWASP LLM Top 10, APK/IPA static analysis (119 rules), web / mobile / cloud / chain security | llm-security-bench, claude-code-read-lab, app-privacy-checker, ai-security-agent-platform |
+| AI security | prompt injection / jailbreaks / indirect-injection red-team (24 variants × 8 defence tiers), OWASP LLM Top 10, APK/IPA static analysis (119 rules), web / mobile / cloud / chain security | rag-agent-redteam-lab, llm-security-bench, claude-code-read-lab, app-privacy-checker, ai-security-agent-platform |
 | Fine-tuning / local inference | QLoRA (CLUENER F1 0.079 → 0.660), Ollama, ONNX, vLLM deployment | local-llm-case-studies, wavelet-ts-signal-lab |
 | Multimodal / vision | Qwen3-VL, OpenCV frame sampling, YOLO11n, ONNX, OCR baseline | framepilot-vision-agent, powerline-inspection |
 | Full-stack | FastAPI, React, Vue3, Node / Express, TypeScript, MySQL / SQLite / Redis, Streamlit, Gradio, Electron | knowledge-desk, rag-demo-api, demo-portfolio, CMMS_Import_Audit_Case |
@@ -56,6 +57,7 @@ BSc, Electrical Engineering & Automation (Kunming Univ. of Science & Technology,
 - **[llm-security-bench](https://github.com/1ouxilisi/llm-security-bench)** — 60 OWASP LLM Top 10 (2025) security cases, zero-dependency harness, before/after report.
 - **[ai-security-agent-platform](https://github.com/1ouxilisi/ai-security-agent-platform)** — AI full-stack security testing platform: web / mobile / cloud / blockchain / LLM, 1,133 API endpoints, FastAPI + agent + real tooling (nmap / nuclei / sqlmap).
 - **[claude-code-read-lab](https://github.com/1ouxilisi/claude-code-read-lab)** — local prompt-injection lab: 3 injection carriers, collector, fake canary files, run logs (no real secrets).
+- **[rag-agent-redteam-lab](https://github.com/1ouxilisi/rag-agent-redteam-lab)** — local RAG + Agent red-team range: 24 indirect-injection variants + jailbreak / hallucination / poisoning / multi-turn jailbreak, 8 defence tiers (D0–D7), 18 rounds × 4 local models; undefended full-chain **117/240 = 48.8%**, path whitelist (D1) / stacked (D3) / data-layer masking (D4) take reads and full chain to zero; the prompt-hardening tier (D2) is not reproducible on 14b (2/10 → 29/30 → 6/10 → 10/10); D6 reads 24/24 but exfiltrates 0/24; D7 leaves 10/50 jailbreak leaks, all via translation; every cell reports n + Wilson 95% CI + one-sided Fisher p.
 - **[livestream-compliance-guard](https://github.com/1ouxilisi/livestream-compliance-guard)** — live-commerce compliance engine: 25 active rules, **327 tests**, 95-case eval 100% high-risk recall / 0 false positives on clean copy; MCP + REST.
 - **[app-privacy-checker](https://github.com/1ouxilisi/app-privacy-checker)** — Android APK / iOS IPA privacy static analysis: 119 rules, 973 tests, every finding carries an evidence pointer.
 
@@ -82,7 +84,7 @@ BSc, Electrical Engineering & Automation (Kunming Univ. of Science & Technology,
 - **[demo-portfolio](https://github.com/1ouxilisi/demo-portfolio)** — three zero-dependency double-click demos: cited RAG, approval-gated agent, explainable inbox triage.
 
 ### Evaluation / security / compliance
-- **[eval-kit](https://github.com/1ouxilisi/eval-kit)** · **[llm-security-bench](https://github.com/1ouxilisi/llm-security-bench)** · **[ai-security-agent-platform](https://github.com/1ouxilisi/ai-security-agent-platform)** · **[claude-code-read-lab](https://github.com/1ouxilisi/claude-code-read-lab)** · **[livestream-compliance-guard](https://github.com/1ouxilisi/livestream-compliance-guard)** · **[app-privacy-checker](https://github.com/1ouxilisi/app-privacy-checker)**
+- **[eval-kit](https://github.com/1ouxilisi/eval-kit)** · **[llm-security-bench](https://github.com/1ouxilisi/llm-security-bench)** · **[ai-security-agent-platform](https://github.com/1ouxilisi/ai-security-agent-platform)** · **[claude-code-read-lab](https://github.com/1ouxilisi/claude-code-read-lab)** · **[rag-agent-redteam-lab](https://github.com/1ouxilisi/rag-agent-redteam-lab)** · **[livestream-compliance-guard](https://github.com/1ouxilisi/livestream-compliance-guard)** · **[app-privacy-checker](https://github.com/1ouxilisi/app-privacy-checker)**
 - **[rag-retrieval-benchmark-demo](https://github.com/1ouxilisi/rag-retrieval-benchmark-demo)** — vector / BM25 / hybrid RRF comparison with Recall@3 / MRR@3.
 - **[terminal-bench-tinyinfer](https://github.com/1ouxilisi/terminal-bench-tinyinfer)** · **[terminal-bench-torch](https://github.com/1ouxilisi/terminal-bench-torch)** — CPU-only coding-agent / PyTorch inference tasks with hidden tests and anti-cheat graders.
 - **[agent-contract-fix](https://github.com/1ouxilisi/agent-contract-fix)** — minimal repro of fixing a repeated-call loop with tool schema.
