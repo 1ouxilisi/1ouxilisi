@@ -2,6 +2,7 @@
 云南 · 德宏（UTC+8）· 只接远程  
 本科 · 电气工程及其自动化（昆明理工大学津桥学院）· 无企业全职任职经历
 
+**English version** → [README.en.md](https://github.com/1ouxilisi/1ouxilisi/blob/main/README.en.md)  
 **在线作品集（证据、截图、边界）** → https://1ouxilisi.github.io/  
 **服务与报价** → https://1ouxilisi.github.io/services.html · **简历** → https://1ouxilisi.github.io/resume.pdf · **链接索引** → https://1ouxilisi.github.io/portfolio-links.pdf
 
