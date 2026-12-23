@@ -24,6 +24,16 @@
 
 ---
 
+## 整合后的主线（2026-12-23）
+
+- **主线 A · LLM 安全与评测（对外主推）**：rag-agent-redteam-lab · llm-security-bench · eval-kit · app-privacy-checker · ai-security-agent-platform
+- **主线 B · 工业 / EDA（差异化，别人抄不走）**：sha256-openlane-tapeout · digital-backend-portfolio · triton-operator-portfolio · citygrid · plc-robot-cell · powerline-inspection
+- **支撑库（保留，不再扩产）**：RAG / Agent 应用、多模态、数据与合规
+- **归档**：7 个早期仓库已停更
+- **当前唯一目标**：主线任一仓库拿到 ≥3 条外部 issue、≥20 外部 star（现在：外部 issue 0，star 9）
+
+---
+
 ## 技能 × 证据 Skill → Evidence
 
 | 能力 | 用什么 | 证据仓库 |
