@@ -1,12 +1,12 @@
 **张鸿鑫 / Hongxin Zhang — AI Application Engineer｜LLM / RAG / Agent · 评测 · AI 安全**  
 云南 · 德宏（UTC+8）· 只接远程  
-本科 · 电气工程及其自动化（昆明理工大学津桥学院）· 无企业全职任职经历
+本科 · 电气工程及其自动化（昆明理工大学津桥学院）
 
 **English version** → [README.en.md](https://github.com/1ouxilisi/1ouxilisi/blob/main/README.en.md)  
 **在线作品集（证据、截图、边界）** → https://1ouxilisi.github.io/  
 **服务与报价** → https://1ouxilisi.github.io/services.html · **简历** → https://1ouxilisi.github.io/resume.pdf · **链接索引** → https://1ouxilisi.github.io/portfolio-links.pdf
 
-> 没有大厂履历就不假装有。每个数字都能在仓库里复跑：有验收命令、results JSON 或运行日志；不利结果也留在报告里。
+> 每个数字都能在仓库里复跑：有验收命令、results JSON 或运行日志；不利结果也留在报告里。
 
 ---
 
@@ -79,7 +79,7 @@
 - **[triton-operator-portfolio](https://github.com/1ouxilisi/triton-operator-portfolio)** — 7 个手写 Triton LLM 算子（RMSNorm、Softmax、RoPE、SwiGLU、Fused Add+RMSNorm、INT8 per-token Dequant、FlashAttention-2 forward）；RTX 5060 8GB 上 **21/21 通过**，fp32 最大误差 **≤ 9.54e-7**；最高 **9.51×**，FlashAttention-2 **22.1 TFLOPS**；如实保留 RMSNorm 8192×4096 只有 **0.86×**；[4 页作品集 PDF](https://github.com/1ouxilisi/triton-operator-portfolio/blob/main/docs/张鸿鑫_算子作品集_Triton_7算子_GPU实测_2026-12.pdf)。
 - **[digital-backend-portfolio](https://github.com/1ouxilisi/digital-backend-portfolio)** — sky130hd RTL→GDS：7 次 OpenROAD/ORFS run，baseline 20 ns worst slack **+12.91 ns**，**0 DRC / 0 antenna / 0 hold**；6 ns ECO 把 worst slack 从 **−0.08 ns 提到 +0.07 ns**；[9 页中文报告](https://github.com/1ouxilisi/digital-backend-portfolio/blob/main/reports/Portfolio_Report_zh.pdf)。
 - **[sha256-openlane-tapeout](https://github.com/1ouxilisi/sha256-openlane-tapeout)** — SHA-256 加速器 sky130A/OpenLane 流片：v1–v4、218 类 DRC 为 0、LVS 34,289 实例 / 94 端口一致。
-- 边界：以上均为自选项目，不冒充企业岗位经历；仅开源 sky130hd / sky130A，不是商业流片。
+- 边界：以上均为独立完成的工程项目；仅开源 sky130hd / sky130A，不是商业流片。
 
 ---
 
