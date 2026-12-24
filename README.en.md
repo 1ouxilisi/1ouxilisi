@@ -1,13 +1,13 @@
 **Hongxin Zhang — AI Application Engineer | LLM / RAG / Agent · Evaluation · AI Security**  
 Ruili, Yunnan, China (UTC+8) · remote only  
-BSc, Electrical Engineering & Automation (Kunming Univ. of Science & Technology, Jinqiao College) · no full-time employment history
+BSc, Electrical Engineering & Automation (Kunming Univ. of Science & Technology, Jinqiao College)
 
 **Online portfolio (evidence, screenshots, boundaries)** → https://1ouxilisi.github.io/  
 **Services & rates** → https://1ouxilisi.github.io/services-en.html · **Résumé** → https://1ouxilisi.github.io/resume-en.pdf · **Link index** → https://1ouxilisi.github.io/portfolio-links.pdf
 
 > 中文版 → [README.md](https://github.com/1ouxilisi/1ouxilisi/blob/main/README.md)
 
-> No big-tech resume, so I don't pretend to have one. Every number can be re-run from the repo: acceptance command, results JSON or run log included; unfavourable results stay in the report too.
+> Every number can be re-run from the repo: acceptance command, results JSON or run log included; unfavourable results stay in the report too.
 
 ---
 
@@ -80,7 +80,7 @@ BSc, Electrical Engineering & Automation (Kunming Univ. of Science & Technology,
 - **[triton-operator-portfolio](https://github.com/1ouxilisi/triton-operator-portfolio)** — 7 hand-written Triton LLM kernels (RMSNorm, Softmax, RoPE, SwiGLU, Fused Add+RMSNorm, INT8 per-token Dequant, FlashAttention-2 forward); on RTX 5060 8GB **21/21 pass**, fp32 max error **≤ 9.54e-7**; best **9.51×**, FlashAttention-2 **22.1 TFLOPS**; RMSNorm 8192×4096 at **0.86×** kept as-is; [4-page portfolio PDF](https://github.com/1ouxilisi/triton-operator-portfolio/blob/main/docs/张鸿鑫_算子作品集_Triton_7算子_GPU实测_2026-12.pdf).
 - **[digital-backend-portfolio](https://github.com/1ouxilisi/digital-backend-portfolio)** — sky130hd RTL→GDS: 7 OpenROAD/ORFS runs, baseline 20 ns worst slack **+12.91 ns**, **0 DRC / 0 antenna / 0 hold**; 6 ns ECO moves worst slack from **−0.08 ns to +0.07 ns**; [9-page Chinese report](https://github.com/1ouxilisi/digital-backend-portfolio/blob/main/reports/Portfolio_Report_zh.pdf).
 - **[sha256-openlane-tapeout](https://github.com/1ouxilisi/sha256-openlane-tapeout)** — SHA-256 accelerator sky130A/OpenLane tapeout: v1–v4, 0 of 218 DRC classes, LVS 34,289 instances / 94 ports matched.
-- Boundary: all self-initiated projects, not employment history; open-source sky130hd / sky130A only, not a commercial tapeout.
+- Boundary: all independently completed engineering projects; open-source sky130hd / sky130A only, not a commercial tapeout.
 
 ---
 
