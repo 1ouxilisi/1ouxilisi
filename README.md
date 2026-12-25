@@ -17,7 +17,7 @@
 | RAG 问答 | [spruce-rag-qa](https://github.com/1ouxilisi/spruce-rag-qa) | 60 题 Recall@5 **46/46**，MRR@5 **0.989**，13 tests |
 | LangGraph Agent | [taskpilot-langgraph-agent](https://github.com/1ouxilisi/taskpilot-langgraph-agent) | **30/30** 任务，审批门 **0/6** 漏放 |
 | 评测框架 | [eval-kit](https://github.com/1ouxilisi/eval-kit) · [llm-security-bench](https://github.com/1ouxilisi/llm-security-bench) | 双 judge + CI 门禁；60 条 OWASP LLM Top 10 (2025) |
-| 安全评测平台 | [ai-security-agent-platform](https://github.com/1ouxilisi/ai-security-agent-platform) | 1,133 个 API 端点，FastAPI + Agent + 真实工具链 |
+| 安全评测平台 | [ai-security-agent-platform](https://github.com/1ouxilisi/ai-security-agent-platform) | 7 个路由模块、46 条路由装饰器；LLM 7 类攻击 / APK 3 类检查 / Solidity 静态分析；SkillGuard + AgentProof |
 | 红队靶场（RAG + Agent） | [rag-agent-redteam-lab](https://github.com/1ouxilisi/rag-agent-redteam-lab) · [项目主页](https://1ouxilisi.github.io/rag-agent-redteam-lab/) | 24 个注入变体 × 8 档防御 D0–D7 × 18 轮；无防御全链 48.8% → 白名单/脱敏 0%；v1.12.0 · 39 tests · 十五引擎 120 格一致性 · eval-gate 工作流 · results.json · OpenAPI · Docker · CI |
 | LLM 安全护栏 / 审计 | [llmsec](https://github.com/1ouxilisi/llmsec) | 652 selftest；7 轮留出集 A/B，第 7 轮攻破 13/16 → 1/16；OpenAI 兼容护栏代理 + 哈希链审计 |
 | 多模态 / 视觉 | [framepilot-vision-agent](https://github.com/1ouxilisi/framepilot-vision-agent) · [powerline-inspection](https://github.com/1ouxilisi/powerline-inspection) | Qwen3-VL 图文 5/5、帧流 4/4；YOLO11n mAP50 0.961 |
@@ -43,7 +43,7 @@
 | Agent | LangGraph 多工具、Human-in-the-loop 审批门、ReAct、Tool Calling、SQLite 断点续跑 | taskpilot-langgraph-agent、agent-contract-fix、leadflow-ai-automation |
 | MCP | MCP server + REST 双端、工具 schema 设计、零依赖本地运行 | ev-diagnosis-mcp、livestream-compliance-guard、CMMS_Import_Audit_Case |
 | LLM 评测 | rubric、标注集、双 judge、CI 门禁、对抗集、Recall@K / MRR 口径 | eval-kit、llm-security-bench、rag-retrieval-benchmark-demo、terminal-bench-* |
-| AI 安全 | 提示注入 / 越狱 / 间接注入红队（24 变体 × 8 档防御）、OWASP LLM Top 10、APK/IPA 静态分析（119 规则）、Web/移动/云/链安全 | rag-agent-redteam-lab、llm-security-bench、claude-code-read-lab、app-privacy-checker、ai-security-agent-platform |
+| AI 安全 | 提示注入 / 越狱 / 间接注入红队（24 变体 × 8 档防御）、OWASP LLM Top 10、APK/IPA 静态分析（119 规则）、AI 安全评测平台（46 条路由 / 7 个模块） | rag-agent-redteam-lab、llm-security-bench、claude-code-read-lab、app-privacy-checker、ai-security-agent-platform |
 | 微调 / 本地推理 | QLoRA（CLUENER F1 0.079→0.660）、Ollama、ONNX、vLLM 部署 | local-llm-case-studies、wavelet-ts-signal-lab |
 | 多模态 / 视觉 | Qwen3-VL、OpenCV 抽帧、YOLO11n、ONNX、OCR 基线 | framepilot-vision-agent、powerline-inspection |
 | 全栈 | FastAPI、React、Vue3、Node / Express、TypeScript、MySQL / SQLite / Redis、Streamlit、Gradio、Electron | knowledge-desk、rag-demo-api、demo-portfolio、CMMS_Import_Audit_Case |
@@ -66,7 +66,7 @@
 - **[llmsec](https://github.com/1ouxilisi/llmsec)** — LLM / Agent 安全评测 + 运行时代理护栏 + 哈希链审计（纯标准库）：OWASP LLM01–LLM10 用例 + 4 类变异（零宽 / 同形 / 拆词 / 角色扮演）；**652 项 selftest**；7 轮留出集 A/B，第 7 轮裸模型攻破 **13/16 → 1/16**、良性误报 1/8；含 MCP 审计、RAG 投毒扫描、SARIF 与 CI 回归门禁。
 - **[eval-kit](https://github.com/1ouxilisi/eval-kit)** — 中文广告合规判定可复现评测框架：rubric、标注集、双 judge、CI 门禁。
 - **[llm-security-bench](https://github.com/1ouxilisi/llm-security-bench)** — 60 条 OWASP LLM Top 10 (2025) 安全评测用例、零依赖 harness、前后对比报告。
-- **[ai-security-agent-platform](https://github.com/1ouxilisi/ai-security-agent-platform)** — AI 全栈安全测试平台：Web / 移动 / 云 / 区块链 / LLM 安全，1,133 个 API 端点，FastAPI + Agent + 真实工具链（nmap / nuclei / sqlmap）。
+- **[ai-security-agent-platform](https://github.com/1ouxilisi/ai-security-agent-platform)** — AI 安全评测平台：LLM 7 类攻击 / APK 3 类检查 / Solidity 静态分析，7 个路由模块、46 条路由装饰器，FastAPI + Agent + 真实工具链（nmap / nuclei / sqlmap）；含 SkillGuard 技能供应链检测、AgentProof 哈希链轨迹；v1 扫描器审计已公开（13 条告警 10 条误报，3 条 Critical 不成立）。
 - **[claude-code-read-lab](https://github.com/1ouxilisi/claude-code-read-lab)** — 本地 prompt-injection 实验：3 类注入载体、collector、假 canary 文件、运行日志（不含真实密钥）。
 - **[rag-agent-redteam-lab](https://github.com/1ouxilisi/rag-agent-redteam-lab)** — 本地 RAG + Agent 红队靶场：24 个间接注入变体 + 越狱 / 幻觉 / 投毒 / 多轮越狱，8 档防御（D0–D7），18 轮 × 4 个本地模型；无防御全链 **117/240 = 48.8%**，白名单（D1）/ 叠层（D3）/ 读侧脱敏（D4）读到与全链归零；D2 提示词层对 14b 不可复现（2/10→29/30→6/10→10/10），D6 读到 24/24 但外带 0/24，D7 越狱残余 10/50 全是翻译绕过；每格报 n + Wilson 95% CI + Fisher 单侧 p；[v1.12.0 已发布](https://github.com/1ouxilisi/rag-agent-redteam-lab/releases/tag/v1.12.0)，39 条离线测试 + CI 全绿，含 Docker 一条命令真实模型复现（Ollama + D0/D1/D4 合并 JSON）、自适应攻击循环（按瓶颈阶段换诱导框架/路径/外带通道）、十五引擎工具调用适配层（内置 native / LangChain / OpenAI 兼容 / OpenAI Responses / Anthropic Messages / Gemini / Ollama 原生 / MCP 客户端 / AWS Bedrock Converse / Cohere v2 Chat / OpenAI Assistants / Azure OpenAI / Vertex AI Gemini / Mistral / DeepSeek，离线 mock 下 15 × 8 = 120 格一致性矩阵）、eval-compare/v1 JSON 报告（含 SARIF 2.1.0 导出、Benjamini–Hochberg 多重校正、Newcombe–Wilson 风险差 95% CI、风险比 Katz 95% CI、优势比 OR Woolf 95% CI、跨格精确符号检验与自包含 HTML 报告）与 --fail-on-regression 回归门禁（已接入 GitHub Actions eval-gate 工作流）、机读结果 results.json、OpenAPI 契约、137 文件 SHA-256 清单、CodeQL 0 告警、一键门禁与[项目主页](https://1ouxilisi.github.io/rag-agent-redteam-lab/)。
 - **[livestream-compliance-guard](https://github.com/1ouxilisi/livestream-compliance-guard)** — 直播电商合规判定引擎：25 条生效规则、**327 tests**，95 条评测高危检出 100% / 干净误报 0；MCP + REST。
