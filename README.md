@@ -25,7 +25,7 @@
 
 ---
 
-## 整合后的主线（2026-12-23）
+## 整合后的主线（2026-12-25）
 
 - **主线 A · AI 应用 / Agent / RAG（对外主推）**：spruce-rag-qa · taskpilot-langgraph-agent · rag-demo-api · leadflow-ai-automation · framepilot-vision-agent
 - **主线 B · LLM 安全与评测（差异化）**：rag-agent-redteam-lab · llm-security-bench · eval-kit · llmsec · app-privacy-checker · ai-security-agent-platform
