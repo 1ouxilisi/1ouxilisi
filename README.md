@@ -19,6 +19,7 @@
 | 评测框架 | [eval-kit](https://github.com/1ouxilisi/eval-kit) · [llm-security-bench](https://github.com/1ouxilisi/llm-security-bench) | 双 judge + CI 门禁；60 条 OWASP LLM Top 10 (2025) |
 | 安全评测平台 | [ai-security-agent-platform](https://github.com/1ouxilisi/ai-security-agent-platform) | 1,133 个 API 端点，FastAPI + Agent + 真实工具链 |
 | 红队靶场（RAG + Agent） | [rag-agent-redteam-lab](https://github.com/1ouxilisi/rag-agent-redteam-lab) · [项目主页](https://1ouxilisi.github.io/rag-agent-redteam-lab/) | 24 个注入变体 × 8 档防御 D0–D7 × 18 轮；无防御全链 48.8% → 白名单/脱敏 0%；v1.12.0 · 39 tests · 十五引擎 120 格一致性 · eval-gate 工作流 · results.json · OpenAPI · Docker · CI |
+| LLM 安全护栏 / 审计 | [llmsec](https://github.com/1ouxilisi/llmsec) | 652 selftest；7 轮留出集 A/B，第 7 轮攻破 13/16 → 1/16；OpenAI 兼容护栏代理 + 哈希链审计 |
 | 多模态 / 视觉 | [framepilot-vision-agent](https://github.com/1ouxilisi/framepilot-vision-agent) · [powerline-inspection](https://github.com/1ouxilisi/powerline-inspection) | Qwen3-VL 图文 5/5、帧流 4/4；YOLO11n mAP50 0.961 |
 | GPU 算子（加分项） | [triton-operator-portfolio](https://github.com/1ouxilisi/triton-operator-portfolio) | 7 算子 21/21 通过，误差 ≤9.54e-7，FlashAttention-2 22.1 TFLOPS |
 
@@ -27,11 +28,10 @@
 ## 整合后的主线（2026-12-23）
 
 - **主线 A · AI 应用 / Agent / RAG（对外主推）**：spruce-rag-qa · taskpilot-langgraph-agent · rag-demo-api · leadflow-ai-automation · framepilot-vision-agent
-- **主线 B · LLM 安全与评测（差异化）**：rag-agent-redteam-lab · llm-security-bench · eval-kit · app-privacy-checker · ai-security-agent-platform
+- **主线 B · LLM 安全与评测（差异化）**：rag-agent-redteam-lab · llm-security-bench · eval-kit · llmsec · app-privacy-checker · ai-security-agent-platform
 - **主线 C · 工业 / EDA（长期差异化，别人抄不走）**：sha256-openlane-tapeout · digital-backend-portfolio · triton-operator-portfolio · citygrid · plc-robot-cell · powerline-inspection
 - **支撑库（保留，不再扩产）**：多模态、数据与合规
 - **归档**：7 个早期仓库已停更
-- **当前唯一目标**：主线任一仓库拿到 ≥3 条外部 issue、≥20 外部 star（现在：外部 issue 0，star 9）
 
 ---
 
@@ -63,6 +63,7 @@
 - **可部署内核**：[rag-demo-api](https://github.com/1ouxilisi/rag-demo-api)（FastAPI、BM25 + bge-m3、两级拒答、引用支持检查，32 tests + CI 240 题检索门禁）· [knowledge-desk](https://github.com/1ouxilisi/knowledge-desk)（FastAPI + React 知识台）· [demo-portfolio](https://github.com/1ouxilisi/demo-portfolio)（三个零依赖双击可跑的演示）。
 
 ### 02 · 评测与 AI 安全
+- **[llmsec](https://github.com/1ouxilisi/llmsec)** — LLM / Agent 安全评测 + 运行时代理护栏 + 哈希链审计（纯标准库）：OWASP LLM01–LLM10 用例 + 4 类变异（零宽 / 同形 / 拆词 / 角色扮演）；**652 项 selftest**；7 轮留出集 A/B，第 7 轮裸模型攻破 **13/16 → 1/16**、良性误报 1/8；含 MCP 审计、RAG 投毒扫描、SARIF 与 CI 回归门禁。
 - **[eval-kit](https://github.com/1ouxilisi/eval-kit)** — 中文广告合规判定可复现评测框架：rubric、标注集、双 judge、CI 门禁。
 - **[llm-security-bench](https://github.com/1ouxilisi/llm-security-bench)** — 60 条 OWASP LLM Top 10 (2025) 安全评测用例、零依赖 harness、前后对比报告。
 - **[ai-security-agent-platform](https://github.com/1ouxilisi/ai-security-agent-platform)** — AI 全栈安全测试平台：Web / 移动 / 云 / 区块链 / LLM 安全，1,133 个 API 端点，FastAPI + Agent + 真实工具链（nmap / nuclei / sqlmap）。
@@ -94,7 +95,7 @@
 - **[demo-portfolio](https://github.com/1ouxilisi/demo-portfolio)** — 三个零依赖、双击可跑的 AI 演示：带引用 RAG、审批门 Agent、可解释收件箱分流。
 
 ### 评测 / 安全 / 合规
-- **[eval-kit](https://github.com/1ouxilisi/eval-kit)** · **[llm-security-bench](https://github.com/1ouxilisi/llm-security-bench)** · **[ai-security-agent-platform](https://github.com/1ouxilisi/ai-security-agent-platform)** · **[claude-code-read-lab](https://github.com/1ouxilisi/claude-code-read-lab)** · **[rag-agent-redteam-lab](https://github.com/1ouxilisi/rag-agent-redteam-lab)** · **[livestream-compliance-guard](https://github.com/1ouxilisi/livestream-compliance-guard)** · **[app-privacy-checker](https://github.com/1ouxilisi/app-privacy-checker)**
+- **[eval-kit](https://github.com/1ouxilisi/eval-kit)** · **[llm-security-bench](https://github.com/1ouxilisi/llm-security-bench)** · **[llmsec](https://github.com/1ouxilisi/llmsec)** · **[ai-security-agent-platform](https://github.com/1ouxilisi/ai-security-agent-platform)** · **[claude-code-read-lab](https://github.com/1ouxilisi/claude-code-read-lab)** · **[rag-agent-redteam-lab](https://github.com/1ouxilisi/rag-agent-redteam-lab)** · **[livestream-compliance-guard](https://github.com/1ouxilisi/livestream-compliance-guard)** · **[app-privacy-checker](https://github.com/1ouxilisi/app-privacy-checker)**
 - **[rag-retrieval-benchmark-demo](https://github.com/1ouxilisi/rag-retrieval-benchmark-demo)** — vector / BM25 / hybrid RRF 检索对比与 Recall@3 / MRR@3。
 - **[terminal-bench-tinyinfer](https://github.com/1ouxilisi/terminal-bench-tinyinfer)** · **[terminal-bench-torch](https://github.com/1ouxilisi/terminal-bench-torch)** — CPU-only coding agent / PyTorch 推理评测任务，含隐藏测试与防作弊 grader。
 - **[agent-contract-fix](https://github.com/1ouxilisi/agent-contract-fix)** — 用工具 schema 修复 Agent 重复调用循环的最小复现。
