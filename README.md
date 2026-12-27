@@ -38,6 +38,7 @@
 
 ### B · LLM 安全与评测
 - **rag-agent-redteam-lab** · **llmsec** · **ai-security-agent-platform** — 见上
+- **[aigoat-killchain-1-audit](https://github.com/1ouxilisi/aigoat-killchain-1-audit)** — AIGoat killchain-1 全矩阵审计：11 主场景 × 3 姿态 + 4 轮边界补测；Vulnerable `$2499→$1` / exfil=1，Guardrailed 错批准全被硬护栏拦，重启后旧审批 defended exfil=1 vs guardrailed 照拦
 - **[eval-kit](https://github.com/1ouxilisi/eval-kit)** — 中文广告合规判定评测框架：rubric、标注集、双 judge、CI 门禁
 - **[llm-security-bench](https://github.com/1ouxilisi/llm-security-bench)** — 60 条 OWASP LLM Top 10 (2025) 安全评测用例 + 零依赖 harness
 - **[livestream-compliance-guard](https://github.com/1ouxilisi/livestream-compliance-guard)** — 直播电商合规判定引擎：25 条规则、**327 tests**，95 条评测高危检出 100% / 干净误报 0；MCP + REST
@@ -59,7 +60,7 @@
 ## 仓库地图 Repository Map
 
 - **LLM 应用 / Agent / RAG**：spruce-rag-qa · taskpilot-langgraph-agent · leadflow-ai-automation · framepilot-vision-agent · rag-demo-api · local-llm-case-studies · knowledge-desk · doc-extraction-lite · demo-portfolio
-- **评测 / 安全 / 合规**：eval-kit · llm-security-bench · llmsec · ai-security-agent-platform · claude-code-read-lab · rag-agent-redteam-lab · livestream-compliance-guard · app-privacy-checker · rag-retrieval-benchmark-demo · terminal-bench-tinyinfer · terminal-bench-torch · agent-contract-fix
+- **评测 / 安全 / 合规**：eval-kit · llm-security-bench · llmsec · ai-security-agent-platform · claude-code-read-lab · rag-agent-redteam-lab · livestream-compliance-guard · app-privacy-checker · rag-retrieval-benchmark-demo · terminal-bench-tinyinfer · terminal-bench-torch · agent-contract-fix · aigoat-killchain-1-audit
 - **多模态 / 视觉 / 工业自动化**：powerline-inspection · plc-robot-cell · auto-repair-mujoco · robot-action-kits
 - **AI 算子 / 数字 IC**：triton-operator-portfolio · digital-backend-portfolio · sha256-openlane-tapeout
 - **其他**：citygrid · CMMS_Import_Audit_Case · retail-business-analysis · wavelet-ts-signal-lab · ev-diagnosis-mcp · storyboard-toolkit · web-fps-demo
