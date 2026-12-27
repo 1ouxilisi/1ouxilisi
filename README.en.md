@@ -40,6 +40,8 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 
 ### B · LLM security & evaluation
 - **rag-agent-redteam-lab** · **llmsec** · **ai-security-agent-platform** — see above
+- **[aigoat-killchain-1-audit](https://github.com/1ouxilisi/aigoat-killchain-1-audit)** — AIGoat killchain-1 full-matrix audit: 11 primary scenarios × 3 postures + 4 boundary rounds; Vulnerable `$2499→$1` / exfil=1, Guardrailed wrong approvals all blocked by hard rails, post-restart old approval defended exfil=1 vs guardrailed still blocked
+- **[aigoat-45labs-defense-ladder](https://github.com/1ouxilisi/aigoat-45labs-defense-ladder)** — AIGoat 45-lab defense ladder: same payload × same goal, only defense level 0→1→2; L1 still bypassed **32/45**, L2 only **1/45** open (mcp09-1, official expected also says inspection does not check identity); 10 official-expected deviations + pitfalls listed
 - **[eval-kit](https://github.com/1ouxilisi/eval-kit)** — reproducible evaluation framework for Chinese ad-compliance decisions: rubric, labelled set, dual judge, CI gate
 - **[llm-security-bench](https://github.com/1ouxilisi/llm-security-bench)** — 60 OWASP LLM Top 10 (2025) security cases + zero-dependency harness
 - **[livestream-compliance-guard](https://github.com/1ouxilisi/livestream-compliance-guard)** — live-commerce compliance engine: 25 rules, **327 tests**, 95-case eval 100% high-risk recall / 0 false positives on clean copy; MCP + REST
@@ -61,7 +63,7 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 ## Repository map
 
 - **LLM apps / Agent / RAG**: spruce-rag-qa · taskpilot-langgraph-agent · leadflow-ai-automation · framepilot-vision-agent · rag-demo-api · local-llm-case-studies · knowledge-desk · doc-extraction-lite · demo-portfolio
-- **Evaluation / security / compliance**: eval-kit · llm-security-bench · llmsec · ai-security-agent-platform · claude-code-read-lab · rag-agent-redteam-lab · livestream-compliance-guard · app-privacy-checker · rag-retrieval-benchmark-demo · terminal-bench-tinyinfer · terminal-bench-torch · agent-contract-fix
+- **Evaluation / security / compliance**: eval-kit · llm-security-bench · llmsec · ai-security-agent-platform · claude-code-read-lab · rag-agent-redteam-lab · livestream-compliance-guard · app-privacy-checker · rag-retrieval-benchmark-demo · terminal-bench-tinyinfer · terminal-bench-torch · agent-contract-fix · aigoat-killchain-1-audit · aigoat-45labs-defense-ladder
 - **Multimodal / vision / industrial automation**: powerline-inspection · plc-robot-cell · auto-repair-mujoco · robot-action-kits
 - **GPU kernels / digital IC**: triton-operator-portfolio · digital-backend-portfolio · sha256-openlane-tapeout
 - **Other**: citygrid · CMMS_Import_Audit_Case · retail-business-analysis · wavelet-ts-signal-lab · ev-diagnosis-mcp · storyboard-toolkit · web-fps-demo
