@@ -8,7 +8,7 @@
 
 ---
 
-## 先看这 6 个
+## 先看这 7 个
 
 | # | 仓库 | 是什么 | 一个硬数字 |
 |---|---|---|---|
@@ -18,6 +18,9 @@
 | 4 | [taskpilot-langgraph-agent](https://github.com/1ouxilisi/taskpilot-langgraph-agent) | LangGraph 多工具 Agent：只读 SQL、文档检索、邮件审批门、SQLite 断点 | **30/30** 任务；审批门 **0/6** 漏放 |
 | 5 | [ai-security-agent-platform](https://github.com/1ouxilisi/ai-security-agent-platform) | AI 安全评测平台：LLM 7 类攻击 / APK 3 类检查 / Solidity 静态分析 | 7 个路由模块、**46** 条路由装饰器；**6 star / 2 fork** |
 | 6 | [triton-operator-portfolio](https://github.com/1ouxilisi/triton-operator-portfolio) | 7 个手写 Triton LLM 算子（RMSNorm / Softmax / RoPE / SwiGLU / Fused Add+RMSNorm / INT8 Dequant / FlashAttention-2） | **21/21** 通过，fp32 最大误差 **≤ 9.54e-7**，最高 **9.51×**，FA2 **22.1 TFLOPS** |
+| 7 | [terminal-bench-tinyinfer](https://github.com/1ouxilisi/terminal-bench-tinyinfer) | Terminal Bench 2.0 风格 Coding Agent 评测题：5 类语义 bug、Docker 环境、golden patch、10 可见 + 9 隐藏测试、防作弊判卷器（同系列 [terminal-bench-torch](https://github.com/1ouxilisi/terminal-bench-torch)） | 10 可见 / 9 隐藏；baseline **8** 条失败，golden **1.0**；torch 题 13 / 10，baseline 10 失败 |
+
+**按岗位看**：LLM 评测 / Coding Agent 评测题 / AI 安全 → [eval.html](https://1ouxilisi.github.io/eval.html)｜数据分析 → [retail-business-analysis](https://github.com/1ouxilisi/retail-business-analysis)｜电气 / 电力 → [citygrid](https://github.com/1ouxilisi/citygrid)｜AI 应用 / Agent / RAG → [spruce-rag-qa](https://github.com/1ouxilisi/spruce-rag-qa)｜安全红队 → [rag-agent-redteam-lab](https://github.com/1ouxilisi/rag-agent-redteam-lab)
 
 **三条主线**：A · AI 应用 / Agent / RAG（对外主推）｜B · LLM 安全与评测（差异化）｜C · 工业 / EDA（长期差异化）
 
