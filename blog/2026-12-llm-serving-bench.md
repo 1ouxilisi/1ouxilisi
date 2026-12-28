@@ -1,6 +1,6 @@
 # 8GB 笔记本上的 LLM 服务压测：CUDA Graph 差 5 倍，prefix caching 只对共享前缀有效
 
-> 项目：[llm-serving-bench](https://github.com/1ouxilisi/llm-serving-bench) · v0.21.0 · 73 tests · MIT
+> 项目：[llm-serving-bench](https://github.com/1ouxilisi/llm-serving-bench) · v0.31.0 · 102 tests · MIT
 
 大多数人测 LLM 推理，只报一个「多少 tok/s」。但上线前真正要回答的是：**多卡值不值、缓存省多少、并发拐点在哪、目标 RPS 下能不能过 SLO、长时间跑会不会退化**。为了回答这些，我写了一个面向 OpenAI 兼容推理服务的流式压测工具：`llm-serving-bench`。
 
