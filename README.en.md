@@ -31,9 +31,9 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 
 **Verify one command**: `python llmsec_cli.py selftest` (652/652); more evaluation / security evidence in [eval.html](https://1ouxilisi.github.io/eval.html).
 
-**Other highlights**: `llm-serving-bench` (102 tests; CUDA Graph 254.9 vs eager 45.5 tok/s; shared-prefix TTFT p95 -29.1%) · `terminal-bench-tinyinfer` / `terminal-bench-torch` (Coding Agent evaluation tasks) · `triton-kernels` (7 hand-written Triton kernels, real GPU benchmarks) · `citygrid` (337 tests, IEC 60909).
+**Other highlights**: **`sim-evidence` (newly public)** — GB/T 47025 F.4.4 simulation-test compliance evidence-chain tool: **554 passed**; 18 cases, 306 fields recomputed field by field with **0 mismatches**; independent check **108/108**; every clause is tagged with its evidence tier (frame / sample / self-report / config) — [GitHub](https://github.com/1ouxilisi/sim-evidence) · [Gitee](https://gitee.com/beyond-invincibility/sim-evidence). · `llm-serving-bench` (102 tests; CUDA Graph 254.9 vs eager 45.5 tok/s; shared-prefix TTFT p95 -29.1%) · `terminal-bench-tinyinfer` / `terminal-bench-torch` (Coding Agent evaluation tasks) · `triton-kernels` (7 hand-written Triton kernels, real GPU benchmarks) · `citygrid` (337 tests, IEC 60909).
 
-**By role**: LLM evaluation / Coding Agent tasks / AI security → [eval.html](https://1ouxilisi.github.io/eval.html) | AI application / Agent / RAG → [spruce-rag-qa](https://github.com/1ouxilisi/spruce-rag-qa) | Compliance gateway → [ecommerce-compliance-mcp](https://github.com/1ouxilisi/ecommerce-compliance-mcp) | Electrical / power → [citygrid](https://github.com/1ouxilisi/citygrid)
+**By role**: LLM evaluation / Coding Agent tasks / AI security → [eval.html](https://1ouxilisi.github.io/eval.html) | AI application / Agent / RAG → [spruce-rag-qa](https://github.com/1ouxilisi/spruce-rag-qa) | Compliance gateway → [ecommerce-compliance-mcp](https://github.com/1ouxilisi/ecommerce-compliance-mcp) | Evidence chains / simulation verification → [sim-evidence](https://github.com/1ouxilisi/sim-evidence) | Electrical / power → [citygrid](https://github.com/1ouxilisi/citygrid)
 
 **Three lines**: A · AI application / Agent / RAG (primary)｜B · LLM security & evaluation (differentiator)｜C · compliance gateway / industrial & EDA (engineering depth, off the first screen)
 
@@ -50,7 +50,7 @@ Other repos (including archived early demos) are not listed one by one — see [
 - **Multimodal / vision**: Qwen3-VL image Q&A, OpenCV sampling, YOLO11n detection, ONNX deployment.
 - **Full-stack delivery**: FastAPI backend + React / Vue frontend, SQLite / MySQL / Redis, Docker deployment.
 - **GPU kernels / inference**: Triton kernel implementation, numerical alignment, GPU profiling and tuning.
-- **Digital backend / evidence chains**: open-source EDA flow reproduction, QoR summaries, regression scripts, reports and evidence indices.
+- **Digital backend / evidence chains**: open-source EDA flow reproduction, QoR summaries, regression scripts, reports and evidence indices; GB/T 47025 simulation-test evidence chains with field-level recomputation.
 
 ## Stack & boundaries
 
