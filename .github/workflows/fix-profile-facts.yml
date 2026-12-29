@@ -1,0 +1,46 @@
+name: Fix profile facts
+
+on:
+  push:
+    paths:
+      - .github/workflows/fix-profile-facts.yml
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update README facts
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          cn = {
+              '直播电商合规判定引擎：25 条规则、**327 tests**': '直播电商合规判定引擎：19 条核心规则 + 食品/化妆品插件、**327 tests**',
+              'SHA-256 加速器 sky130A / OpenLane 流片 v1–v4，218 类 DRC 为 0，LVS 34,289 实例一致': 'SHA-256 加速器 sky130A / OpenLane：七代迭代，v7 **55.56 MHz @ 18 ns**，七代 DRC 0，完整 flow GDS + LVS 同版通过',
+              '电力线路无人机巡检 MVP：YOLO11n mAP50 0.961，77 tests': '电力线路无人机巡检 MVP：走廊隐患分级（VisDrone 代理）+ CPLID 绝缘子缺陷 mAP50 0.961；100 tests，两轨指标分开',
+          }
+          en = {
+              'live-commerce compliance engine: 25 rules, **327 tests**': 'live-commerce compliance engine: 19 core rules + food/cosmetics plugins, **327 tests**',
+              'SHA-256 accelerator sky130A / OpenLane tapeout v1–v4, 0 of 218 DRC classes, LVS 34,289 instances consistent': 'SHA-256 accelerator sky130A / OpenLane: 7 generations, v7 **55.56 MHz @ 18 ns**, 0 DRC across all 7, GDS + LVS flow evidence',
+              'drone power-line inspection MVP: YOLO11n mAP50 0.961, 77 tests': 'drone power-line inspection MVP: corridor hazard grading (VisDrone proxy) + CPLID insulator defect mAP50 0.961; 100 tests, tracks reported separately',
+          }
+          for fn, reps in [('README.md', cn), ('README.en.md', en)]:
+              p = Path(fn)
+              s = p.read_text(encoding='utf-8')
+              for old, new in reps.items():
+                  if old not in s:
+                      raise SystemExit(f'missing in {fn}: {old}')
+                  s = s.replace(old, new)
+              p.write_text(s, encoding='utf-8')
+          Path('.github/workflows/fix-profile-facts.yml').unlink()
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "docs: sync profile figures with repo READMEs"
+          git push
