@@ -1,55 +1,87 @@
 **Hongxin Zhang — AI Application Engineer | LLM / RAG / Agent · Evaluation · AI Security**  
 Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Automation (Kunming Univ. of Science & Technology, Jinqiao College)
 
-**Online portfolio** → https://1ouxilisi.github.io/  
-**Services & rates** → https://1ouxilisi.github.io/services-en.html · **Résumé** → https://1ouxilisi.github.io/resume-en.pdf · **Link index** → https://1ouxilisi.github.io/portfolio-links.pdf
+**Online portfolio** → https://1ouxilisi.github.io/ · **Evaluation / security edition** → https://1ouxilisi.github.io/eval.html · **Services & rates** → https://1ouxilisi.github.io/services-en.html · **Résumé** → https://1ouxilisi.github.io/resume-en.pdf · **Link index** → https://1ouxilisi.github.io/portfolio-links.pdf
 
 > 中文版 → [README.md](https://github.com/1ouxilisi/1ouxilisi/blob/main/README.md)
 
-> Every number can be re-run from the repo: acceptance command, results JSON or run log included; unfavourable results stay in the report too.
+> Every number can be re-run from the repo: acceptance command, results JSON or run log included; unfavourable results stay in the report too. Last checked: 2026-12-29.
 
 ---
 
-## Look at these 5 first
+## Start by role (3 each)
 
-| # | Repo | What it is | One hard number |
-|---|---|---|---|
-| 1 | [rag-agent-redteam-lab](https://github.com/1ouxilisi/rag-agent-redteam-lab) | Local RAG + Agent indirect-injection red-team range + reusable `rag-guard` package (24 variants × 8 defence tiers × 18 rounds × 4 local models) | undefended **117/240 = 48.8%** → whitelist / stacked / data-layer masking **0%**; Wilson 95% CI + Fisher test per cell |
-| 2 | [llmsec](https://github.com/1ouxilisi/llmsec) | LLM / Agent security guardrail + runtime proxy + hash-chained audit (stdlib only) | **652** selftests; 13-round holdout A/B, round-13 attack success **14/16 → 0/16** |
-| 3 | [llm-serving-bench](https://github.com/1ouxilisi/llm-serving-bench) | Streaming load-test and regression gates for OpenAI-compatible LLM serving: TTFT / TPOT / ITL / throughput / SLO goodput / retries / truncation | **102** tests; CUDA Graph peak **254.9** vs eager **45.5 output tok/s** (RTX 5060 Laptop 8GB / Qwen2.5-0.5B) |
-| 4 | [spruce-rag-qa](https://github.com/1ouxilisi/spruce-rag-qa) | Document Q&A: Qdrant + BM25 + bge-small-zh + RRF, citations, pre-LLM refusal | 60 questions Recall@5 **46/46**, MRR@5 **0.989**, 13 tests |
-| 5 | [ai-security-agent-platform](https://github.com/1ouxilisi/ai-security-agent-platform) | AI security evaluation platform: LLM 7 attack categories / APK 3 checks / Solidity static analysis | 7 route modules, **46** route decorators; **6 stars / 2 forks** |
+### A · AI application / Agent / RAG
+
+| Repo | What it is | One hard number |
+|---|---|---|
+| [taskpilot-langgraph-agent](https://github.com/1ouxilisi/taskpilot-langgraph-agent) | LangGraph multi-tool agent: read-only SQL, doc search, email approval gate, SQLite checkpoint | **30/30** offline tasks; without the approval gate 6/6 write actions got through — after adding it, **0/6** leaks |
+| [spruce-rag-qa](https://github.com/1ouxilisi/spruce-rag-qa) | Document Q&A: Qdrant + BM25 + bge-small-zh + RRF, citations, pre-LLM refusal | 60-question retrieval Recall@5 **46/46**, MRR@5 **0.989**; full LLM run on the first 30: 25/25 answers + 5/5 refusals; 13 tests |
+| [rag-demo-api](https://github.com/1ouxilisi/rag-demo-api) | Deployable RAG core: FastAPI, BM25 + bge-m3, two-level refusal, citation check | 8,000 passages; top-5 90% gold hit; **82.5%** refusal on 40 out-of-domain questions; 32 tests |
+
+### B · LLM evaluation / AI security
+
+| Repo | What it is | One hard number |
+|---|---|---|
+| [rag-agent-redteam-lab](https://github.com/1ouxilisi/rag-agent-redteam-lab) | Local RAG + Agent indirect-injection red-team range + `rag-guard` production package | 24 variants × 8 defence tiers × 18 rounds × 4 local models: undefended **117/240 = 48.8%** → whitelist / stacked / data-layer masking **0%**; Wilson 95% CI + Fisher test; v1.12.0 |
+| [llmsec](https://github.com/1ouxilisi/llmsec) | LLM / Agent security guardrail + runtime proxy + hash-chained audit (stdlib only) | **652** selftests; **13-round** holdout, round 13 bare model **14/16 → 0/16**; 0/8 benign blocked; one attack slipped past the rule but the model refused |
+| [aigoat-45labs-defense-ladder](https://github.com/1ouxilisi/aigoat-45labs-defense-ladder) | AIGoat 45-lab defense ladder: same payload, same goal, only L0/L1/L2 | L1 still bypassed **32/45**; L2 bypassed **0/45** (12-28 correction: `mcp09-1` was a misjudgement); cross-model llama31: L1 29/45, L2 raw 3/45, 1 true bypass after review |
+
+**Verify one command**: `python llmsec_cli.py selftest` (652/652); more evaluation / security evidence in [eval.html](https://1ouxilisi.github.io/eval.html).
+
+**Other highlights**: `llm-serving-bench` (102 tests; CUDA Graph 254.9 vs eager 45.5 tok/s; shared-prefix TTFT p95 -29.1%) · `terminal-bench-tinyinfer` / `terminal-bench-torch` (Coding Agent evaluation tasks) · `triton-operator-portfolio` (7 Triton kernels, real GPU benchmarks) · `citygrid` (337 tests, IEC 60909).
+
+**Kept as a case study**: `ai-security-agent-platform` is presented as a “scanner manual-audit” case — 25 tests, 13 alerts, 3 partial, 10 false positives, 0/3 critical alerts hold; not a top-tier flagship, so calibration results are not mistaken for a model-risk verdict.
 
 **By role**: LLM evaluation / Coding Agent tasks / AI security → [eval.html](https://1ouxilisi.github.io/eval.html) | Data analysis → [retail-business-analysis](https://github.com/1ouxilisi/retail-business-analysis) | Electrical / power → [citygrid](https://github.com/1ouxilisi/citygrid) | AI application / Agent / RAG → [spruce-rag-qa](https://github.com/1ouxilisi/spruce-rag-qa) | Security red team → [rag-agent-redteam-lab](https://github.com/1ouxilisi/rag-agent-redteam-lab)
 
-**Three lines**: A · AI application / Agent / RAG (primary)｜B · LLM security & evaluation (differentiator)｜C · Industrial / EDA (long-term differentiator)
+**Three lines**: A · AI application / Agent / RAG (primary)｜B · LLM security & evaluation (differentiator)｜C · Industrial / EDA (long-term, not on the first screen)
+
+**40+ more repos** → see [Repository Map](#repository-map)
 
 ---
 
 ## Main repos
 
 ### A · AI application / Agent / RAG
-- **[spruce-rag-qa](https://github.com/1ouxilisi/spruce-rag-qa)** · **[taskpilot-langgraph-agent](https://github.com/1ouxilisi/taskpilot-langgraph-agent)** — document Q&A / multi-tool agent: citations, refusal, read-only SQL, email approval gate, SQLite checkpoints
-- **[leadflow-ai-automation](https://github.com/1ouxilisi/leadflow-ai-automation)** — email → structured lead → CRM: confidence routing, idempotency, dead-letter replay; 30/30
-- **[framepilot-vision-agent](https://github.com/1ouxilisi/framepilot-vision-agent)** — grounded image chat + MP4 frame-stream agent (OpenCV sampling + Qwen3-VL + SQLite timeline)
-- **[rag-demo-api](https://github.com/1ouxilisi/rag-demo-api)** — FastAPI RAG core: BM25 + bge-m3, two-level refusal, citation-support check, 32 tests + CI retrieval gate
+- **taskpilot-langgraph-agent** · **spruce-rag-qa** · **rag-demo-api** — see above
+- **[leadflow-ai-automation](https://github.com/1ouxilisi/leadflow-ai-automation)** — email → structured lead → CRM: confidence routing, idempotency, dead-letter replay; 30/30; real LLM 10/10
+- **[framepilot-vision-agent](https://github.com/1ouxilisi/framepilot-vision-agent)** — grounded image chat + MP4 frame-stream agent (OpenCV sampling + Qwen3-VL + SQLite timeline); 5/5 image, 4/4 frame-stream
 - **[knowledge-desk](https://github.com/1ouxilisi/knowledge-desk)** — FastAPI + React knowledge desk: hybrid retrieval, citations, agent tools, four-role verification
+- **[local-llm-case-studies](https://github.com/1ouxilisi/local-llm-case-studies)** — CLUENER2020 QLoRA (F1 0.079 → 0.660) + DuReader grounded QA citations and refusal
+- **[demo-portfolio](https://github.com/1ouxilisi/demo-portfolio)** — three zero-dependency, double-click AI demos
 
 ### B · LLM security & evaluation
-- **rag-agent-redteam-lab** · **llmsec** · **ai-security-agent-platform** — see above
+- **rag-agent-redteam-lab** · **llmsec** — see above
+- **[ai-security-agent-platform](https://github.com/1ouxilisi/ai-security-agent-platform)** — scanner manual-audit case (not a flagship): 25 tests, 13 alerts, 3 partial, 10 false positives, 0/3 critical alerts hold; false positives kept in the report as calibration evidence
+- **[llm-serving-bench](https://github.com/1ouxilisi/llm-serving-bench)** — OpenAI-compatible serving load test and SLO gate: 102 tests; RTX 5060 Laptop 8GB CUDA Graph 254.9 vs eager 45.5 tok/s; shared-prefix TTFT p95 -29.1%
+- **[aigoat-killchain-1-audit](https://github.com/1ouxilisi/aigoat-killchain-1-audit)** — AIGoat killchain-1 full-matrix audit: 11 primary scenarios × 3 postures + 4 boundary rounds; Vulnerable `$2499→$1` / exfil=1, Guardrailed wrong approvals all blocked by hard rails, post-restart old approval defended exfil=1 vs guardrailed still blocked
+- **[aigoat-45labs-defense-ladder](https://github.com/1ouxilisi/aigoat-45labs-defense-ladder)** — AIGoat 45-lab defense ladder: L1 still bypassed **32/45**, L2 bypassed **0/45** (12-28 correction); cross-model llama31 L1 29/45, L2 raw 3/45, 1 true bypass after review; 10 official-expected deviations + pitfalls listed
+- **[eval-kit](https://github.com/1ouxilisi/eval-kit)** — reproducible evaluation framework for Chinese ad-compliance decisions: rubric, labelled set, dual judge, CI gate
+- **[llm-security-bench](https://github.com/1ouxilisi/llm-security-bench)** — 60 OWASP LLM Top 10 (2025) security cases + zero-dependency harness
+- **[livestream-compliance-guard](https://github.com/1ouxilisi/livestream-compliance-guard)** — live-commerce compliance engine: 25 rules, **327 tests**, 95-case eval 100% high-risk recall / 0 false positives on clean copy; MCP + REST
+- **[app-privacy-checker](https://github.com/1ouxilisi/app-privacy-checker)** — Android APK / iOS IPA privacy static analysis: 119 rules, **973 tests**
+- **[claude-code-read-lab](https://github.com/1ouxilisi/claude-code-read-lab)** — local prompt-injection experiments (no real keys)
 - **[terminal-bench-tinyinfer](https://github.com/1ouxilisi/terminal-bench-tinyinfer)** · **[terminal-bench-torch](https://github.com/1ouxilisi/terminal-bench-torch)** — CPU-only tasks: visible / hidden tests, anti-cheat grader, baseline → golden
-- **[livestream-compliance-guard](https://github.com/1ouxilisi/livestream-compliance-guard)** — live-commerce compliance engine: 25 rules, 327 tests, 95-case eval 100% high-risk recall / 0 false positives on clean copy; MCP + REST
-- **[aigoat-45labs-defense-ladder](https://github.com/1ouxilisi/aigoat-45labs-defense-ladder)** — AIGoat 45-lab defense ladder: same payload, only L0/L1/L2; L2 only **1/45** open
-- **[app-privacy-checker](https://github.com/1ouxilisi/app-privacy-checker)** — Android APK / iOS IPA privacy static analysis: 119 rules, 973 tests
 
-### C · Industrial / EDA
-- **[triton-operator-portfolio](https://github.com/1ouxilisi/triton-operator-portfolio)** — 7 hand-written Triton LLM kernels; 21/21 pass, fp32 max error ≤ 9.54e-7
-- **[sha256-openlane-tapeout](https://github.com/1ouxilisi/sha256-openlane-tapeout)** — SHA-256 accelerator sky130A / OpenLane tapeout v1–v4; 0 of 218 DRC classes
-- **[citygrid](https://github.com/1ouxilisi/citygrid)** — parametric urban distribution grid planning: 337 tests, IEC 60909 short circuit
+### C · Industrial / EDA (differentiator)
+- **[triton-operator-portfolio](https://github.com/1ouxilisi/triton-operator-portfolio)** — 7 hand-written Triton LLM kernels (RMSNorm / Softmax / RoPE / SwiGLU / Fused Add+RMSNorm / INT8 Dequant / FlashAttention-2): 21/21 pass, fp32 max error ≤ 9.54e-7, up to 9.51×, FA2 22.1 TFLOPS (RMSNorm 8192×4096 at 0.86× also kept)
+- **[digital-backend-portfolio](https://github.com/1ouxilisi/digital-backend-portfolio)** — sky130hd RTL→GDS: 7 OpenROAD/ORFS runs, baseline worst slack **+12.91 ns**, 0 DRC / 0 antenna / 0 hold; 6 ns ECO moves −0.08 ns to +0.07 ns
+- **[sha256-openlane-tapeout](https://github.com/1ouxilisi/sha256-openlane-tapeout)** — SHA-256 accelerator sky130A / OpenLane tapeout v1–v4, 0 of 218 DRC classes, LVS 34,289 instances consistent
 - **[powerline-inspection](https://github.com/1ouxilisi/powerline-inspection)** — drone power-line inspection MVP: YOLO11n mAP50 0.961, 77 tests
+- **[citygrid](https://github.com/1ouxilisi/citygrid)** — parametric urban distribution grid planning: 337 tests, IEC 60909 short circuit
 - **[plc-robot-cell](https://github.com/1ouxilisi/plc-robot-cell)** — PLC × SCARA flexible sorting cell (10 ms scan)
+- **[auto-repair-mujoco](https://github.com/1ouxilisi/auto-repair-mujoco)** — MuJoCo battery-pack high-voltage inspection skill simulation
 
-> Full repository list is on GitHub Repositories; older demos and exploratory repos are not expanded on the profile.
+---
+
+## Repository Map
+
+- **LLM application / Agent / RAG**: taskpilot-langgraph-agent · spruce-rag-qa · rag-demo-api · leadflow-ai-automation · framepilot-vision-agent · local-llm-case-studies · knowledge-desk · doc-extraction-lite · demo-portfolio
+- **Evaluation / security / compliance**: rag-agent-redteam-lab · llmsec · aigoat-45labs-defense-ladder · llm-serving-bench · eval-kit · llm-security-bench · ai-security-agent-platform · claude-code-read-lab · livestream-compliance-guard · app-privacy-checker · rag-retrieval-benchmark-demo · terminal-bench-tinyinfer · terminal-bench-torch · agent-contract-fix · aigoat-killchain-1-audit
+- **Multimodal / vision / industrial automation**: powerline-inspection · plc-robot-cell · auto-repair-mujoco · robot-action-kits
+- **AI kernels / digital IC**: triton-operator-portfolio · digital-backend-portfolio · sha256-openlane-tapeout
+- **Other**: citygrid · CMMS_Import_Audit_Case · retail-business-analysis · wavelet-ts-signal-lab · ev-diagnosis-mcp · storyboard-toolkit · web-fps-demo
 
 ---
 
@@ -61,6 +93,7 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 - **Multimodal / vision**: Qwen3-VL image Q&A, OpenCV sampling, YOLO11n detection, ONNX deployment.
 - **Full-stack delivery**: FastAPI backend + React / Vue frontend, SQLite / MySQL / Redis, Docker deployment.
 - **GPU kernels / inference**: Triton kernel implementation, numerical alignment, GPU profiling and tuning.
+- **Digital backend / evidence chains**: open-source EDA flow reproduction, QoR summaries, regression scripts, reports and evidence indices.
 
 ## Stack & boundaries
 
