@@ -77,10 +77,10 @@
 ## 仓库地图 Repository Map
 
 - **LLM 应用 / Agent / RAG**：taskpilot-langgraph-agent · spruce-rag-qa · rag-demo-api · leadflow-ai-automation · framepilot-vision-agent · local-llm-case-studies · knowledge-desk · doc-extraction-lite · demo-portfolio
-- **评测 / 安全 / 合规**：rag-agent-redteam-lab · llmsec · aigoat-45labs-defense-ladder · llm-serving-bench · eval-kit · llm-security-bench · ai-security-agent-platform · claude-code-read-lab · livestream-compliance-guard · app-privacy-checker · rag-retrieval-benchmark-demo · terminal-bench-tinyinfer · terminal-bench-torch · agent-contract-fix · aigoat-killchain-1-audit
-- **多模态 / 视觉 / 工业自动化**：powerline-inspection · plc-robot-cell · auto-repair-mujoco · robot-action-kits
+- **评测 / 安全 / 合规**：rag-agent-redteam-lab · llmsec · aigoat-45labs-defense-ladder · llm-serving-bench · eval-kit · llm-security-bench · ai-security-agent-platform · claude-code-read-lab · livestream-compliance-guard · app-privacy-checker · terminal-bench-tinyinfer · terminal-bench-torch · agent-contract-fix · aigoat-killchain-1-audit
+- **多模态 / 视觉 / 工业自动化**：powerline-inspection · plc-robot-cell · auto-repair-mujoco
 - **AI 算子 / 数字 IC**：triton-operator-portfolio · digital-backend-portfolio · sha256-openlane-tapeout
-- **其他**：citygrid · CMMS_Import_Audit_Case · retail-business-analysis · wavelet-ts-signal-lab · ev-diagnosis-mcp · storyboard-toolkit · web-fps-demo
+- **其他**：citygrid · CMMS_Import_Audit_Case · retail-business-analysis · wavelet-ts-signal-lab · ev-diagnosis-mcp · storyboard-toolkit
 
 ---
 
