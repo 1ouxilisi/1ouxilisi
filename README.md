@@ -7,6 +7,7 @@
 > 每个数字都能在仓库里复跑：有验收命令、results JSON 或运行日志；不利结果也留在报告里。最近核对：2026-12-29。
 
 > **直接看证据**：[ecommerce 一页 Case Study](https://1ouxilisi.github.io/case-study-ecommerce.html) ｜ [TaskPilot 3 分钟演示](https://1ouxilisi.github.io/videos/taskpilot.html) ｜ [Spruce 3 分钟演示](https://1ouxilisi.github.io/videos/spruce.html)
+> **技术文章**：[8GB 单卡 LLM 服务压测](https://1ouxilisi.github.io/llm-serving-bench.html) ｜ [RAG 评测避坑](https://1ouxilisi.github.io/rag-eval-article.html) ｜ [RAG + Agent 红队靶场（48.8% → 0%）](https://github.com/1ouxilisi/1ouxilisi/blob/main/blog/2026-12-rag-agent-redteam.md)
 
 ---
 
