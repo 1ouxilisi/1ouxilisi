@@ -15,7 +15,7 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 | # | Repo | What it is | One hard number |
 |---|---|---|---|
 | 1 | [rag-agent-redteam-lab](https://github.com/1ouxilisi/rag-agent-redteam-lab) | Local RAG + Agent indirect-injection red-team range + reusable `rag-guard` package (24 variants × 8 defence tiers × 18 rounds × 4 local models) | undefended **117/240 = 48.8%** → whitelist / stacked / data-layer masking **0%**; Wilson 95% CI + Fisher test per cell |
-| 2 | [llmsec](https://github.com/1ouxilisi/llmsec) | LLM / Agent security guardrail + runtime proxy + hash-chained audit (stdlib only) | **652** selftests; 7-round holdout A/B, round-7 attack success **13/16 → 1/16** |
+| 2 | [llmsec](https://github.com/1ouxilisi/llmsec) | LLM / Agent security guardrail + runtime proxy + hash-chained audit (stdlib only) | **652** selftests; 13-round holdout A/B, round-13 attack success **14/16 → 0/16** |
 | 3 | [llm-serving-bench](https://github.com/1ouxilisi/llm-serving-bench) | Streaming load-test and regression gates for OpenAI-compatible LLM serving: TTFT / TPOT / ITL / throughput / SLO goodput / retries / truncation | **102** tests; CUDA Graph peak **254.9** vs eager **45.5 output tok/s** (RTX 5060 Laptop 8GB / Qwen2.5-0.5B) |
 | 4 | [spruce-rag-qa](https://github.com/1ouxilisi/spruce-rag-qa) | Document Q&A: Qdrant + BM25 + bge-small-zh + RRF, citations, pre-LLM refusal | 60 questions Recall@5 **46/46**, MRR@5 **0.989**, 13 tests |
 | 5 | [ai-security-agent-platform](https://github.com/1ouxilisi/ai-security-agent-platform) | AI security evaluation platform: LLM 7 attack categories / APK 3 checks / Solidity static analysis | 7 route modules, **46** route decorators; **6 stars / 2 forks** |
