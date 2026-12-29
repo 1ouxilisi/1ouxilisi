@@ -59,7 +59,7 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 - **[aigoat-45labs-defense-ladder](https://github.com/1ouxilisi/aigoat-45labs-defense-ladder)** — AIGoat 45-lab defense ladder: L1 still bypassed **32/45**, L2 bypassed **0/45** (12-28 correction); cross-model llama31 L1 29/45, L2 raw 3/45, 1 true bypass after review; 10 official-expected deviations + pitfalls listed
 - **[eval-kit](https://github.com/1ouxilisi/eval-kit)** — reproducible evaluation framework for Chinese ad-compliance decisions: rubric, labelled set, dual judge, CI gate
 - **[llm-security-bench](https://github.com/1ouxilisi/llm-security-bench)** — 60 OWASP LLM Top 10 (2025) security cases + zero-dependency harness
-- **[livestream-compliance-guard](https://github.com/1ouxilisi/livestream-compliance-guard)** — live-commerce compliance engine: 25 rules, **327 tests**, 95-case eval 100% high-risk recall / 0 false positives on clean copy; MCP + REST
+- **[livestream-compliance-guard](https://github.com/1ouxilisi/livestream-compliance-guard)** — live-commerce compliance engine: 19 core rules + food/cosmetics plugins, **327 tests**, 95-case eval 100% high-risk recall / 0 false positives on clean copy; MCP + REST
 - **[app-privacy-checker](https://github.com/1ouxilisi/app-privacy-checker)** — Android APK / iOS IPA privacy static analysis: 119 rules, **973 tests**
 - **[claude-code-read-lab](https://github.com/1ouxilisi/claude-code-read-lab)** — local prompt-injection experiments (no real keys)
 - **[terminal-bench-tinyinfer](https://github.com/1ouxilisi/terminal-bench-tinyinfer)** · **[terminal-bench-torch](https://github.com/1ouxilisi/terminal-bench-torch)** — CPU-only tasks: visible / hidden tests, anti-cheat grader, baseline → golden
@@ -67,8 +67,8 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 ### C · Industrial / EDA (differentiator)
 - **[triton-operator-portfolio](https://github.com/1ouxilisi/triton-operator-portfolio)** — 7 hand-written Triton LLM kernels (RMSNorm / Softmax / RoPE / SwiGLU / Fused Add+RMSNorm / INT8 Dequant / FlashAttention-2): 21/21 pass, fp32 max error ≤ 9.54e-7, up to 9.51×, FA2 22.1 TFLOPS (RMSNorm 8192×4096 at 0.86× also kept)
 - **[digital-backend-portfolio](https://github.com/1ouxilisi/digital-backend-portfolio)** — sky130hd RTL→GDS: 7 OpenROAD/ORFS runs, baseline worst slack **+12.91 ns**, 0 DRC / 0 antenna / 0 hold; 6 ns ECO moves −0.08 ns to +0.07 ns
-- **[sha256-openlane-tapeout](https://github.com/1ouxilisi/sha256-openlane-tapeout)** — SHA-256 accelerator sky130A / OpenLane tapeout v1–v4, 0 of 218 DRC classes, LVS 34,289 instances consistent
-- **[powerline-inspection](https://github.com/1ouxilisi/powerline-inspection)** — drone power-line inspection MVP: YOLO11n mAP50 0.961, 77 tests
+- **[sha256-openlane-tapeout](https://github.com/1ouxilisi/sha256-openlane-tapeout)** — SHA-256 accelerator sky130A / OpenLane: 7 generations, v7 **55.56 MHz @ 18 ns**, 0 DRC across all 7, GDS + LVS flow evidence
+- **[powerline-inspection](https://github.com/1ouxilisi/powerline-inspection)** — drone power-line inspection MVP: corridor hazard grading (VisDrone proxy) + CPLID insulator defect mAP50 0.961; 100 tests, tracks reported separately
 - **[citygrid](https://github.com/1ouxilisi/citygrid)** — parametric urban distribution grid planning: 337 tests, IEC 60909 short circuit
 - **[plc-robot-cell](https://github.com/1ouxilisi/plc-robot-cell)** — PLC × SCARA flexible sorting cell (10 ms scan)
 - **[auto-repair-mujoco](https://github.com/1ouxilisi/auto-repair-mujoco)** — MuJoCo battery-pack high-voltage inspection skill simulation

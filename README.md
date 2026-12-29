@@ -58,7 +58,7 @@
 - **[aigoat-45labs-defense-ladder](https://github.com/1ouxilisi/aigoat-45labs-defense-ladder)** — AIGoat 全靶场 45 lab 防守梯度矩阵：L1 仍穿透 **32/45**，L2 穿透 **0/45**（12-28 更正）；跨模型 llama31 L1 29/45，L2 原始 3/45、复核后 1 真穿透；另列 10 条与官方 expected 的偏差与方法坑
 - **[eval-kit](https://github.com/1ouxilisi/eval-kit)** — 中文广告合规判定评测框架：rubric、标注集、双 judge、CI 门禁
 - **[llm-security-bench](https://github.com/1ouxilisi/llm-security-bench)** — 60 条 OWASP LLM Top 10 (2025) 安全评测用例 + 零依赖 harness
-- **[livestream-compliance-guard](https://github.com/1ouxilisi/livestream-compliance-guard)** — 直播电商合规判定引擎：25 条规则、**327 tests**，95 条评测高危检出 100% / 干净误报 0；MCP + REST
+- **[livestream-compliance-guard](https://github.com/1ouxilisi/livestream-compliance-guard)** — 直播电商合规判定引擎：19 条核心规则 + 食品/化妆品插件、**327 tests**，95 条评测高危检出 100% / 干净误报 0；MCP + REST
 - **[app-privacy-checker](https://github.com/1ouxilisi/app-privacy-checker)** — Android APK / iOS IPA 隐私静态检查：119 条规则、**973 tests**
 - **[claude-code-read-lab](https://github.com/1ouxilisi/claude-code-read-lab)** — 本地 prompt-injection 实验（不含真实密钥）
 - **[terminal-bench-tinyinfer](https://github.com/1ouxilisi/terminal-bench-tinyinfer)** · **[terminal-bench-torch](https://github.com/1ouxilisi/terminal-bench-torch)** — CPU-only 评测任务，含隐藏测试与防作弊 grader
@@ -66,8 +66,8 @@
 ### C · 工业 / EDA（差异化）
 - **[triton-operator-portfolio](https://github.com/1ouxilisi/triton-operator-portfolio)** — 7 个手写 Triton LLM 算子（RMSNorm / Softmax / RoPE / SwiGLU / Fused Add+RMSNorm / INT8 Dequant / FlashAttention-2）：21/21 通过，fp32 最大误差 ≤ 9.54e-7，最高 9.51×，FA2 22.1 TFLOPS（RMSNorm 8192×4096 只有 0.86× 也如实保留）
 - **[digital-backend-portfolio](https://github.com/1ouxilisi/digital-backend-portfolio)** — sky130hd RTL→GDS：7 次 OpenROAD/ORFS run，baseline worst slack **+12.91 ns**，0 DRC / 0 antenna / 0 hold；6 ns ECO 把 −0.08 ns 提到 +0.07 ns
-- **[sha256-openlane-tapeout](https://github.com/1ouxilisi/sha256-openlane-tapeout)** — SHA-256 加速器 sky130A / OpenLane 流片 v1–v4，218 类 DRC 为 0，LVS 34,289 实例一致
-- **[powerline-inspection](https://github.com/1ouxilisi/powerline-inspection)** — 电力线路无人机巡检 MVP：YOLO11n mAP50 0.961，77 tests
+- **[sha256-openlane-tapeout](https://github.com/1ouxilisi/sha256-openlane-tapeout)** — SHA-256 加速器 sky130A / OpenLane：七代迭代，v7 **55.56 MHz @ 18 ns**，七代 DRC 0，完整 flow GDS + LVS 同版通过
+- **[powerline-inspection](https://github.com/1ouxilisi/powerline-inspection)** — 电力线路无人机巡检 MVP：走廊隐患分级（VisDrone 代理）+ CPLID 绝缘子缺陷 mAP50 0.961；100 tests，两轨指标分开
 - **[citygrid](https://github.com/1ouxilisi/citygrid)** — 城市配电网参数化规划：337 tests、IEC 60909 短路
 - **[plc-robot-cell](https://github.com/1ouxilisi/plc-robot-cell)** — PLC × SCARA 柔性分拣单元（10 ms 扫描周期）
 - **[auto-repair-mujoco](https://github.com/1ouxilisi/auto-repair-mujoco)** — MuJoCo 电池包高压检查技能仿真
