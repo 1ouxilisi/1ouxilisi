@@ -13,7 +13,7 @@
 | # | 仓库 | 是什么 | 一个硬数字 |
 |---|---|---|---|
 | 1 | [rag-agent-redteam-lab](https://github.com/1ouxilisi/rag-agent-redteam-lab) | RAG + Agent 间接注入红队靶场 + 可接入的 `rag-guard` 防护包（24 变体 × 8 档防御 × 18 轮 × 4 个本地模型） | 无防御 **117/240 = 48.8%** → 白名单 / 叠层 / 读侧脱敏 **0%**；每格 Wilson 95% CI + Fisher 检验 |
-| 2 | [llmsec](https://github.com/1ouxilisi/llmsec) | LLM / Agent 安全护栏 + 运行时代理 + 哈希链审计（纯标准库） | **652** 项 selftest；7 轮留出集 A/B，第 7 轮裸模型攻破 **13/16 → 1/16** |
+| 2 | [llmsec](https://github.com/1ouxilisi/llmsec) | LLM / Agent 安全护栏 + 运行时代理 + 哈希链审计（纯标准库） | **652** 项 selftest；13 轮留出集 A/B，第 13 轮裸模型攻破 **14/16 → 0/16** |
 | 3 | [llm-serving-bench](https://github.com/1ouxilisi/llm-serving-bench) | OpenAI 兼容 LLM 推理服务的流式压测与回归门禁：TTFT / TPOT / ITL / 吞吐 / SLO goodput / 重试 / 截断 | **102** tests；CUDA Graph 峰值 **254.9** vs eager **45.5 output tok/s**（RTX 5060 Laptop 8GB / Qwen2.5-0.5B） |
 | 4 | [spruce-rag-qa](https://github.com/1ouxilisi/spruce-rag-qa) | 文档问答：Qdrant + BM25 + bge-small-zh + RRF、引用、LLM 前拒答 | 60 题 Recall@5 **46/46**、MRR@5 **0.989**、13 tests |
 | 5 | [ai-security-agent-platform](https://github.com/1ouxilisi/ai-security-agent-platform) | AI 安全评测平台：LLM 7 类攻击 / APK 3 类检查 / Solidity 静态分析 | 7 个路由模块、**46** 条路由装饰器；**6 star / 2 fork** |
