@@ -30,9 +30,9 @@
 
 **先验证一条**：`python llmsec_cli.py selftest`（652/652）；更多评测 / 安全证据见 [eval.html](https://1ouxilisi.github.io/eval.html)。
 
-**其余主推**：`llm-serving-bench`（102 tests；CUDA Graph 254.9 vs eager 45.5 tok/s；共享前缀 TTFT p95 -29.1%）· `terminal-bench-tinyinfer` / `terminal-bench-torch`（Coding Agent 评测题）· `triton-kernels`（7 个手写 Triton 算子，真 GPU 实测）· `citygrid`（337 tests，IEC 60909）。
+**其余主推**：**`sim-evidence`（新公开）**——GB/T 47025 F.4.4 仿真试验合规证据链工具：**554 passed**；18 条用例 306 个字段逐字段复算 **0 不一致**；独立校验 **108/108**；每条条款标注证据层级（帧 / 采样 / 自报 / 配置）——[GitHub](https://github.com/1ouxilisi/sim-evidence) · [Gitee](https://gitee.com/beyond-invincibility/sim-evidence)。· `llm-serving-bench`（102 tests；CUDA Graph 254.9 vs eager 45.5 tok/s；共享前缀 TTFT p95 -29.1%）· `terminal-bench-tinyinfer` / `terminal-bench-torch`（Coding Agent 评测题）· `triton-kernels`（7 个手写 Triton 算子，真 GPU 实测）· `citygrid`（337 tests，IEC 60909）。
 
-**按岗位看**：LLM 评测 / Coding Agent 评测题 / AI 安全 → [eval.html](https://1ouxilisi.github.io/eval.html)｜AI 应用 / Agent / RAG → [spruce-rag-qa](https://github.com/1ouxilisi/spruce-rag-qa)｜合规网关 → [ecommerce-compliance-mcp](https://github.com/1ouxilisi/ecommerce-compliance-mcp)｜电气 / 电力 → [citygrid](https://github.com/1ouxilisi/citygrid)
+**按岗位看**：LLM 评测 / Coding Agent 评测题 / AI 安全 → [eval.html](https://1ouxilisi.github.io/eval.html)｜AI 应用 / Agent / RAG → [spruce-rag-qa](https://github.com/1ouxilisi/spruce-rag-qa)｜合规网关 → [ecommerce-compliance-mcp](https://github.com/1ouxilisi/ecommerce-compliance-mcp)｜证据链 / 仿真验证 → [sim-evidence](https://github.com/1ouxilisi/sim-evidence)｜电气 / 电力 → [citygrid](https://github.com/1ouxilisi/citygrid)
 
 **三条主线**：A · AI 应用 / Agent / RAG（对外主推）｜B · LLM 安全与评测（差异化）｜C · 合规网关 / 工业与 EDA（工程纵深，不占首屏）
 
@@ -49,7 +49,7 @@
 - **多模态 / 视觉**：Qwen3-VL 图文问答、OpenCV 抽帧、YOLO11n 目标检测、ONNX 部署。
 - **全栈落地**：FastAPI 后端 + React / Vue 前端、SQLite / MySQL / Redis、Docker 部署。
 - **AI 算子 / 推理内核**：Triton kernel 实现、数值对齐、真 GPU 性能分析与调优。
-- **数字后端 / 证据链**：开源 EDA 流程复现、QoR 汇总、回归脚本、报告与证据索引。
+- **数字后端 / 证据链**：开源 EDA 流程复现、QoR 汇总、回归脚本、报告与证据索引；GB/T 47025 仿真试验证据链与逐字段复算。
 
 ## 技术与边界 Stack & boundaries
 
