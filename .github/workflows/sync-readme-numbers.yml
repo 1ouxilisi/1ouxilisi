@@ -21,6 +21,7 @@ jobs:
 
           p = Path('README.md')
           s = p.read_text(encoding='utf-8')
+          s = s.replace('（v0.8.0）', '（v0.10.0）')
           s = s.replace('(v0.8.0)', '(v0.10.0)')
           s = s.replace('**345 passed**', '**385 passed**')
           s = s.replace('生产 TLS 冒烟 **14/14**', '生产 TLS 冒烟 **15/15**')
