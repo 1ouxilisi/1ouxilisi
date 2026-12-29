@@ -27,7 +27,7 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 
 ### C · One complete production system (engineering depth)
 
-| [ecommerce-compliance-mcp](https://github.com/1ouxilisi/ecommerce-compliance-mcp) | Live-commerce script compliance gateway: deterministic rules (24 groups / 385 terms / 34 regex) + REST/MCP + tamper-evident audit chain + witnesses / transparency log + shared SQLite rate limiting and fail-closed (v0.10.0) | Rules eval **95/95** (high-risk 51/51, clean false positives 0/35); **385 passed**; production TLS smoke **15/15**; 500 requests at concurrency 20: **0 failures**, p95 **107.8ms** |
+| [ecommerce-compliance-mcp](https://github.com/1ouxilisi/ecommerce-compliance-mcp) | Live-commerce script compliance gateway: deterministic rules (24 groups / 385 terms / 34 regex) + REST/MCP + tamper-evident audit chain + witnesses / transparency log + shared SQLite rate limiting and fail-closed (v0.11.0) | Rules eval **95/95** (high-risk 51/51, clean false positives 0/35); **400 passed**; production TLS smoke **16/16**; live startup verification **13/13**; 500 requests at concurrency 20: **0 failures**, p95 **133.9ms** |
 
 **How to read the numbers (three tiers — don't mix them)**
 
@@ -35,7 +35,7 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 |---|---|---|
 | ① Contrast / holdout (counts as evidence of ability) | A control group or holdout set: what changed, before vs after | Red-team 117/240 → 0% (Wilson 95% CI + Fisher); llmsec round 13 14/16 → 0/16; taskpilot approval gate 6/6 → 0/6 |
 | ② Rule / benchmark eval | Detection rate and false-positive rate on a fixed item set | Compliance rules 95/95 (high-risk 51/51, clean FP 0/35); spruce retrieval Recall@5 46/46, MRR 0.989 |
-| ③ Engineering health (proves it runs, not that it works) | Regression tests, load, smoke | 652 selftests, 385 passed, 500 requests p95 107.8ms, TLS smoke 15/15 |
+| ③ Engineering health (proves it runs, not that it works) | Regression tests, load, smoke | 652 selftests, 400 passed, 500 requests p95 133.9ms, TLS smoke 16/16 |
 
 Read ① first, then ②; ③ only says the code is taken seriously.
 
