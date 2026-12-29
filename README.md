@@ -26,7 +26,7 @@
 
 ### C · 一个完整生产系统（工程纵深）
 
-| [ecommerce-compliance-mcp](https://github.com/1ouxilisi/ecommerce-compliance-mcp) | 直播电商话术合规网关：确定性规则（24 组 / 385 词条 / 34 正则）+ REST/MCP + 防篡改审计链 + 见证 / 透明日志 + 失败关闭（v0.5.62 冻结） | 规则评测 **95/95**（高危 51/51、干净误报 0/35）；**317 passed**；dev/prod 四阶段 **470 探针**退出码全 0 |
+| [ecommerce-compliance-mcp](https://github.com/1ouxilisi/ecommerce-compliance-mcp) | 直播电商话术合规网关：确定性规则（24 组 / 385 词条 / 34 正则）+ REST/MCP + 防篡改审计链 + 见证 / 透明日志 + 共享 SQLite 限流与失败关闭（v0.8.0） | 规则评测 **95/95**（高危 51/51、干净误报 0/35）；**345 passed**；生产 TLS 冒烟 **14/14**；500 请求 / 并发 20 负载 **0 失败**，p95 **158.1ms** |
 
 **先验证一条**：`python llmsec_cli.py selftest`（652/652）；更多评测 / 安全证据见 [eval.html](https://1ouxilisi.github.io/eval.html)。
 
