@@ -29,6 +29,16 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 
 | [ecommerce-compliance-mcp](https://github.com/1ouxilisi/ecommerce-compliance-mcp) | Live-commerce script compliance gateway: deterministic rules (24 groups / 385 terms / 34 regex) + REST/MCP + tamper-evident audit chain + witnesses / transparency log + shared SQLite rate limiting and fail-closed (v0.10.0) | Rules eval **95/95** (high-risk 51/51, clean false positives 0/35); **385 passed**; production TLS smoke **15/15**; 500 requests at concurrency 20: **0 failures**, p95 **107.8ms** |
 
+**How to read the numbers (three tiers — don't mix them)**
+
+| Tier | What it is | Examples on this page |
+|---|---|---|
+| ① Contrast / holdout (counts as evidence of ability) | A control group or holdout set: what changed, before vs after | Red-team 117/240 → 0% (Wilson 95% CI + Fisher); llmsec round 13 14/16 → 0/16; taskpilot approval gate 6/6 → 0/6 |
+| ② Rule / benchmark eval | Detection rate and false-positive rate on a fixed item set | Compliance rules 95/95 (high-risk 51/51, clean FP 0/35); spruce retrieval Recall@5 46/46, MRR 0.989 |
+| ③ Engineering health (proves it runs, not that it works) | Regression tests, load, smoke | 652 selftests, 385 passed, 500 requests p95 107.8ms, TLS smoke 15/15 |
+
+Read ① first, then ②; ③ only says the code is taken seriously.
+
 **Verify one command**: `python llmsec_cli.py selftest` (652/652); more evaluation / security evidence in [eval.html](https://1ouxilisi.github.io/eval.html).
 
 **Other highlights**: **`sim-evidence` (newly public)** — GB/T 47025 F.4.4 simulation-test compliance evidence-chain tool: **554 passed**; 18 cases, 306 fields recomputed field by field with **0 mismatches**; independent check **108/108**; every clause is tagged with its evidence tier (frame / sample / self-report / config) — [GitHub](https://github.com/1ouxilisi/sim-evidence) · [Gitee](https://gitee.com/beyond-invincibility/sim-evidence). · `llm-serving-bench` (102 tests; CUDA Graph 254.9 vs eager 45.5 tok/s; shared-prefix TTFT p95 -29.1%) · `terminal-bench-tinyinfer` / `terminal-bench-torch` (Coding Agent evaluation tasks) · `triton-kernels` (7 hand-written Triton kernels, real GPU benchmarks) · `citygrid` (337 tests, IEC 60909).
