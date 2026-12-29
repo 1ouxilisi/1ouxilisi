@@ -78,10 +78,10 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 ## Repository Map
 
 - **LLM application / Agent / RAG**: taskpilot-langgraph-agent · spruce-rag-qa · rag-demo-api · leadflow-ai-automation · framepilot-vision-agent · local-llm-case-studies · knowledge-desk · doc-extraction-lite · demo-portfolio
-- **Evaluation / security / compliance**: rag-agent-redteam-lab · llmsec · aigoat-45labs-defense-ladder · llm-serving-bench · eval-kit · llm-security-bench · ai-security-agent-platform · claude-code-read-lab · livestream-compliance-guard · app-privacy-checker · rag-retrieval-benchmark-demo · terminal-bench-tinyinfer · terminal-bench-torch · agent-contract-fix · aigoat-killchain-1-audit
-- **Multimodal / vision / industrial automation**: powerline-inspection · plc-robot-cell · auto-repair-mujoco · robot-action-kits
+- **Evaluation / security / compliance**: rag-agent-redteam-lab · llmsec · aigoat-45labs-defense-ladder · llm-serving-bench · eval-kit · llm-security-bench · ai-security-agent-platform · claude-code-read-lab · livestream-compliance-guard · app-privacy-checker · terminal-bench-tinyinfer · terminal-bench-torch · agent-contract-fix · aigoat-killchain-1-audit
+- **Multimodal / vision / industrial automation**: powerline-inspection · plc-robot-cell · auto-repair-mujoco
 - **AI kernels / digital IC**: triton-operator-portfolio · digital-backend-portfolio · sha256-openlane-tapeout
-- **Other**: citygrid · CMMS_Import_Audit_Case · retail-business-analysis · wavelet-ts-signal-lab · ev-diagnosis-mcp · storyboard-toolkit · web-fps-demo
+- **Other**: citygrid · CMMS_Import_Audit_Case · retail-business-analysis · wavelet-ts-signal-lab · ev-diagnosis-mcp · storyboard-toolkit
 
 ---
 
