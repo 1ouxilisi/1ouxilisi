@@ -6,6 +6,8 @@
 
 > 每个数字都能在仓库里复跑：有验收命令、results JSON 或运行日志；不利结果也留在报告里。最近核对：2026-12-29。
 
+> **直接看证据**：[ecommerce 一页 Case Study](https://1ouxilisi.github.io/case-study-ecommerce.html) ｜ [TaskPilot 3 分钟演示](https://1ouxilisi.github.io/videos/taskpilot.html) ｜ [Spruce 3 分钟演示](https://1ouxilisi.github.io/videos/spruce.html)
+
 ---
 
 ## 先看什么（按岗位选 2 个，另加 1 个工程纵深）

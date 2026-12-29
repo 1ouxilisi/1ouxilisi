@@ -7,6 +7,8 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 
 > Every number can be re-run from the repo: acceptance command, results JSON or run log included; unfavourable results stay in the report too. Last checked: 2026-12-29.
 
+> **Start with the evidence**: [ecommerce one-page case study](https://1ouxilisi.github.io/case-study-ecommerce.html) · [TaskPilot 3-min walkthrough](https://1ouxilisi.github.io/videos/taskpilot.html) · [Spruce 3-min walkthrough](https://1ouxilisi.github.io/videos/spruce.html)
+
 ---
 
 ## Start by role (2 each, plus 1 production system)
