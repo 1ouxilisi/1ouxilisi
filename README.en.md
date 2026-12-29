@@ -27,7 +27,7 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 
 ### C · One complete production system (engineering depth)
 
-| [ecommerce-compliance-mcp](https://github.com/1ouxilisi/ecommerce-compliance-mcp) | Live-commerce script compliance gateway: deterministic rules (24 groups / 385 terms / 34 regex) + REST/MCP + tamper-evident audit chain + witnesses / transparency log + shared SQLite rate limiting and fail-closed (v0.8.0) | Rules eval **95/95** (high-risk 51/51, clean false positives 0/35); **345 passed**; production TLS smoke **14/14**; 500 requests at concurrency 20: **0 failures**, p95 **158.1ms** |
+| [ecommerce-compliance-mcp](https://github.com/1ouxilisi/ecommerce-compliance-mcp) | Live-commerce script compliance gateway: deterministic rules (24 groups / 385 terms / 34 regex) + REST/MCP + tamper-evident audit chain + witnesses / transparency log + shared SQLite rate limiting and fail-closed (v0.10.0) | Rules eval **95/95** (high-risk 51/51, clean false positives 0/35); **385 passed**; production TLS smoke **15/15**; 500 requests at concurrency 20: **0 failures**, p95 **107.8ms** |
 
 **Verify one command**: `python llmsec_cli.py selftest` (652/652); more evaluation / security evidence in [eval.html](https://1ouxilisi.github.io/eval.html).
 
