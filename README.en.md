@@ -27,6 +27,8 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 
 ### C · One complete production system (engineering depth)
 
+| Repo | What it is | One hard number |
+|---|---|---|
 | [ecommerce-compliance-mcp](https://github.com/1ouxilisi/ecommerce-compliance-mcp) | Live-commerce script compliance gateway: deterministic rules (24 groups / 385 terms / 34 regex) + REST/MCP + tamper-evident audit chain + witnesses / transparency log + shared SQLite rate limiting and fail-closed; v0.12.0 adds audit storage space protection (64 MiB default reserve; low-space writes fail closed) | Rules eval **95/95** (high-risk 51/51, clean false positives 0/35); **409 passed**; production TLS smoke **18/18**; live disk-guard acceptance **18/18**; 500 requests at concurrency 20: **0 failures**, p95 **283.59ms** |
 
 **How to read the numbers (three tiers — don't mix them)**
