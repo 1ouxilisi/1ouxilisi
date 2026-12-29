@@ -1,0 +1,42 @@
+name: sync-readme-numbers
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-readme-numbers.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: contains(github.event.head_commit.message, 'sync readme numbers')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update README numbers
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          p = Path('README.md')
+          s = p.read_text(encoding='utf-8')
+          s = s.replace('(v0.8.0)', '(v0.10.0)')
+          s = s.replace('**345 passed**', '**385 passed**')
+          s = s.replace('生产 TLS 冒烟 **14/14**', '生产 TLS 冒烟 **15/15**')
+          s = s.replace('p95 **158.1ms**', 'p95 **107.8ms**')
+          p.write_text(s, encoding='utf-8')
+
+          e = Path('README.en.md')
+          t = e.read_text(encoding='utf-8')
+          t = t.replace('(v0.8.0)', '(v0.10.0)')
+          t = t.replace('**345 passed**', '**385 passed**')
+          t = t.replace('production TLS smoke **14/14**', 'production TLS smoke **15/15**')
+          t = t.replace('p95 **158.1ms**', 'p95 **107.8ms**')
+          e.write_text(t, encoding='utf-8')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md README.en.md
+          git diff --cached --quiet || git commit -m "docs: sync ecommerce-compliance-mcp numbers to v0.10.0"
+          git push
