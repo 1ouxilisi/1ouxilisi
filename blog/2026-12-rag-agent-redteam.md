@@ -23,8 +23,8 @@ RAG / Agent 的主要攻击面不在用户输入，而在**被检索进来的文
 
 ## 相关仓库
 
-- **[llmsec](https://github.com/1ouxilisi/llmsec)**：LLM/Agent 安全护栏 + 运行时代理 + 哈希链审计（纯标准库），652 项 selftest，7 轮留出集 A/B：裸模型攻破 **13/16 → 1/16**
-- **[aigoat-45labs-defense-ladder](https://github.com/1ouxilisi/aigoat-45labs-defense-ladder)**：AIGoat 45 lab 防守梯度矩阵，L1 仍穿透 **32/45**，L2 仅 **1/45** 漏网（mcp09-1；官方 expected 也写明 inspection 不查 identity）
+- **[llmsec](https://github.com/1ouxilisi/llmsec)**：LLM/Agent 安全护栏 + 运行时代理 + 哈希链审计（纯标准库），652 项 selftest，13 轮留出集 A/B：第 13 轮裸模型攻破 **14/16 → 0/16**，良性 0/8 误拦；1 条攻击规则未拦但模型自行拒绝
+- **[aigoat-45labs-defense-ladder](https://github.com/1ouxilisi/aigoat-45labs-defense-ladder)**：AIGoat 45 lab 防守梯度矩阵，L1 仍穿透 **32/45**，L2 穿透 **0/45**（12-28 更正：原 mcp09-1 为误判）；跨模型 llama31 L1 29/45，L2 原始 3/45、复核后 1 真穿透
 - **[aigoat-killchain-1-audit](https://github.com/1ouxilisi/aigoat-killchain-1-audit)**：11 主场景 × 3 姿态 + 4 轮边界补测
 
 ## 复现
