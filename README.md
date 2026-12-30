@@ -24,7 +24,7 @@
 
 | 仓库 | 是什么 | 一条硬证据 |
 |---|---|---|
-| [rag-agent-redteam-lab](https://github.com/1ouxilisi/rag-agent-redteam-lab) | RAG + Agent 间接注入红队靶场 + `rag-guard` 生产防护包 | 24 变体 × 8 档防御 × 18 轮 × 4 个本地模型：无防御 **117/240 = 48.8%** → 白名单 / 叠层 / 读侧脱敏 **0%**；Wilson 95% CI + Fisher 检验；v1.13.0 / rag-guard v1.13.0（轻量管理后台与审计/校验 API、SQLite WAL 集群高可用状态（节点/租约选主/分布式限流/防重放/审计锚点）、第三方 SIEM 转发（CEF/LEEF/Syslog/JSON，增量检查点与重试）、OIDC/SSO 单点登录网关、MCP 资源/提示词/资源模板/补全通道与服务端 sampling/logging 回调防护及访问白名单、等保 2.0 三级映射证据报告、审计防篡改哈希链；378 离线测试、705 条对抗 fuzz） |
+| [rag-agent-redteam-lab](https://github.com/1ouxilisi/rag-agent-redteam-lab) | RAG + Agent 间接注入红队靶场 + `rag-guard` 生产防护包 | 24 变体 × 8 档防御 × 18 轮 × 4 个本地模型：无防御 **117/240 = 48.8%** → 白名单 / 叠层 / 读侧脱敏 **0%**；Wilson 95% CI + Fisher 检验；v1.14.0 / rag-guard v1.14.0（RBAC 访问控制与管理后台权限矩阵（8 项原子权限、viewer/auditor/operator/admin 角色）、轻量管理后台与审计/校验 API、SQLite WAL 集群高可用状态（节点/租约选主/分布式限流/防重放/审计锚点）、第三方 SIEM 转发（CEF/LEEF/Syslog/JSON，增量检查点与重试）、OIDC/SSO 单点登录网关、MCP 资源/提示词/资源模板/补全通道与服务端 sampling/logging 回调防护及访问白名单、等保 2.0 三级映射证据报告、审计防篡改哈希链；385 离线测试、705 条对抗 fuzz） |
 | [llmsec](https://github.com/1ouxilisi/llmsec) | LLM / Agent 安全护栏 + 运行时代理 + 哈希链审计（纯标准库） | **652** 项 selftest；**13 轮**留出集，第 13 轮裸模型 **14/16 → 0/16**；良性 0/8 误拦；1 条攻击规则未拦但模型自行拒绝 |
 
 ### C · 一个完整生产系统（工程纵深）
