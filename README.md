@@ -24,7 +24,7 @@
 
 | 仓库 | 是什么 | 一条硬证据 |
 |---|---|---|
-| [rag-agent-redteam-lab](https://github.com/1ouxilisi/rag-agent-redteam-lab) | RAG + Agent 间接注入红队靶场 + `rag-guard` 生产防护包 | 24 变体 × 8 档防御 × 18 轮 × 4 个本地模型：无防御 **117/240 = 48.8%** → 白名单 / 叠层 / 读侧脱敏 **0%**；Wilson 95% CI + Fisher 检验；v1.12.0 / rag-guard v1.5.0（审计防篡改哈希链与 CSV/JSON 导出/校验；MCP 工具清单投毒扫描与指纹固定；338 离线测试、705 条对抗 fuzz） |
+| [rag-agent-redteam-lab](https://github.com/1ouxilisi/rag-agent-redteam-lab) | RAG + Agent 间接注入红队靶场 + `rag-guard` 生产防护包 | 24 变体 × 8 档防御 × 18 轮 × 4 个本地模型：无防御 **117/240 = 48.8%** → 白名单 / 叠层 / 读侧脱敏 **0%**；Wilson 95% CI + Fisher 检验；v1.12.0 / rag-guard v1.6.0（check-manifest CLI 与审计防篡改哈希链；MCP 工具清单扫描与指纹固定；339 离线测试、705 条对抗 fuzz） |
 | [llmsec](https://github.com/1ouxilisi/llmsec) | LLM / Agent 安全护栏 + 运行时代理 + 哈希链审计（纯标准库） | **652** 项 selftest；**13 轮**留出集，第 13 轮裸模型 **14/16 → 0/16**；良性 0/8 误拦；1 条攻击规则未拦但模型自行拒绝 |
 
 ### C · 一个完整生产系统（工程纵深）
