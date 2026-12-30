@@ -24,14 +24,14 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 
 | Repo | What it is | One hard number |
 |---|---|---|
-| [rag-agent-redteam-lab](https://github.com/1ouxilisi/rag-agent-redteam-lab) | Local RAG + Agent indirect-injection red-team range + `rag-guard` production package | 24 variants × 8 defence tiers × 18 rounds × 4 local models: undefended **117/240 = 48.8%** → whitelist / stacked / data-layer masking **0%**; Wilson 95% CI + Fisher test; v1.12.0 |
+| [rag-agent-redteam-lab](https://github.com/1ouxilisi/rag-agent-redteam-lab) | Local RAG + Agent indirect-injection red-team range + `rag-guard` production package | 24 variants × 8 defence tiers × 18 rounds × 4 local models: undefended **117/240 = 48.8%** → whitelist / stacked / data-layer masking **0%**; Wilson 95% CI + Fisher test; v1.12.0 / rag-guard v1.4.0 (MCP tool-manifest poisoning scan and fingerprint pinning; 331 offline tests, 705 fuzz cases) |
 | [llmsec](https://github.com/1ouxilisi/llmsec) | LLM / Agent security guardrail + runtime proxy + hash-chained audit (stdlib only) | **652** selftests; **13-round** holdout, round 13 bare model **14/16 → 0/16**; 0/8 benign blocked; one attack slipped past the rule but the model refused |
 
 ### C · One complete production system (engineering depth)
 
 | Repo | What it is | One hard number |
 |---|---|---|
-| [ecommerce-compliance-mcp](https://github.com/1ouxilisi/ecommerce-compliance-mcp) | Live-commerce script compliance gateway: deterministic rules (24 groups / 385 terms / 34 regex) + REST/MCP + tamper-evident audit chain + witnesses / transparency log + shared SQLite rate limiting and fail-closed; v0.21.0 adds periodic auto-reconciliation and a scheduler health watchdog for audit retention (overdue degrades /readyz, auto-recovers, 8 status fields and 4 metrics) and keeps segment / byte / age retention, signed retention manifests and startup convergence | Rules eval **95/95** (high-risk 51/51, clean false positives 0/35); **488 passed**; production TLS smoke **30/30**; live watchdog acceptance **10/10**; 500 requests at concurrency 20: **0 failures**, p95 **256.247ms**, 77.53 req/s |
+| [ecommerce-compliance-mcp](https://github.com/1ouxilisi/ecommerce-compliance-mcp) | Live-commerce script compliance gateway: deterministic rules (24 groups / 385 terms / 34 regex) + REST/MCP + tamper-evident audit chain + witnesses / transparency log + shared SQLite rate limiting and fail-closed; v0.24.0 adds random jitter and exponential backoff on consecutive failures for auto-reconciliation scheduling (5 status fields and 5 metrics), continuing v0.23.0 unified lock-timeout budgeting and per-stage lock-wait observability, v0.22.0 bounded lock waiting, v0.21.0 scheduler health watchdog, plus segment / byte / age retention, signed retention manifests and startup convergence | Rules eval **95/95** (high-risk 51/51, clean false positives 0/35); **507 passed**; production TLS smoke **30/30**; live scheduler jitter/backoff acceptance **10/10**; 500 requests at concurrency 20: **0 failures**, p95 **317.795ms**, 69.15 req/s |
 
 **How to read the numbers (three tiers — don't mix them)**
 
@@ -39,7 +39,7 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 |---|---|---|
 | ① Contrast / holdout (counts as evidence of ability) | A control group or holdout set: what changed, before vs after | Red-team 117/240 → 0% (Wilson 95% CI + Fisher); llmsec round 13 14/16 → 0/16; taskpilot approval gate 6/6 → 0/6 |
 | ② Rule / benchmark eval | Detection rate and false-positive rate on a fixed item set | Compliance rules 95/95 (high-risk 51/51, clean FP 0/35); spruce retrieval Recall@5 46/46, MRR 0.989 |
-| ③ Engineering health (proves it runs, not that it works) | Regression tests, load, smoke | 652 selftests, 488 passed, 500 requests p95 256.247ms, TLS smoke 30/30 |
+| ③ Engineering health (proves it runs, not that it works) | Regression tests, load, smoke | 652 selftests, 507 passed, 500 requests p95 317.795ms, TLS smoke 30/30 |
 
 Read ① first, then ②; ③ only says the code is taken seriously.
 
