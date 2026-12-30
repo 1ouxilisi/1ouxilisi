@@ -31,7 +31,7 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 
 | Repo | What it is | One hard number |
 |---|---|---|
-| [ecommerce-compliance-mcp](https://github.com/1ouxilisi/ecommerce-compliance-mcp) | Live-commerce script compliance gateway: deterministic rules (24 groups / 385 terms / 34 regex) + REST/MCP + tamper-evident audit chain + witnesses / transparency log + shared SQLite rate limiting and fail-closed; v0.16.0 adds a total-byte budget for retained audit archives (`AUDIT_RETENTION_MAX_BYTES`, prune oldest archived segments over budget, signed manifest binds `policy_max_bytes` / `retained_bytes`, active-segment size mismatch fails closed) and keeps v0.15.0 segment retention, directory-entry fsync and per-record fsync | Rules eval **95/95** (high-risk 51/51, clean false positives 0/35); **442 passed**; production TLS smoke **24/24**; live byte-budget acceptance **16/16**; 500 requests at concurrency 20: **0 failures**, p95 **259.413ms**, 92.11 req/s |
+| [ecommerce-compliance-mcp](https://github.com/1ouxilisi/ecommerce-compliance-mcp) | Live-commerce script compliance gateway: deterministic rules (24 groups / 385 terms / 34 regex) + REST/MCP + tamper-evident audit chain + witnesses / transparency log + shared SQLite rate limiting and fail-closed; v0.21.0 adds periodic auto-reconciliation and a scheduler health watchdog for audit retention (overdue degrades /readyz, auto-recovers, 8 status fields and 4 metrics) and keeps segment / byte / age retention, signed retention manifests and startup convergence | Rules eval **95/95** (high-risk 51/51, clean false positives 0/35); **488 passed**; production TLS smoke **30/30**; live watchdog acceptance **10/10**; 500 requests at concurrency 20: **0 failures**, p95 **256.247ms**, 77.53 req/s |
 
 **How to read the numbers (three tiers — don't mix them)**
 
@@ -39,7 +39,7 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 |---|---|---|
 | ① Contrast / holdout (counts as evidence of ability) | A control group or holdout set: what changed, before vs after | Red-team 117/240 → 0% (Wilson 95% CI + Fisher); llmsec round 13 14/16 → 0/16; taskpilot approval gate 6/6 → 0/6 |
 | ② Rule / benchmark eval | Detection rate and false-positive rate on a fixed item set | Compliance rules 95/95 (high-risk 51/51, clean FP 0/35); spruce retrieval Recall@5 46/46, MRR 0.989 |
-| ③ Engineering health (proves it runs, not that it works) | Regression tests, load, smoke | 652 selftests, 442 passed, 500 requests p95 259.413ms, TLS smoke 24/24 |
+| ③ Engineering health (proves it runs, not that it works) | Regression tests, load, smoke | 652 selftests, 488 passed, 500 requests p95 256.247ms, TLS smoke 30/30 |
 
 Read ① first, then ②; ③ only says the code is taken seriously.
 
