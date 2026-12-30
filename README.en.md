@@ -24,7 +24,7 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 
 | Repo | What it is | One hard number |
 |---|---|---|
-| [rag-agent-redteam-lab](https://github.com/1ouxilisi/rag-agent-redteam-lab) | Local RAG + Agent indirect-injection red-team range + `rag-guard` production package | 24 variants × 8 defence tiers × 18 rounds × 4 local models: undefended **117/240 = 48.8%** → whitelist / stacked / data-layer masking **0%**; Wilson 95% CI + Fisher test; v1.12.0 / rag-guard v1.9.0 (MCP resource/prompt guards and access allowlists, Dengbao 2.0 Level 3 compliance mapping report, tamper-evident audit hash chain; 352 offline tests, 705 fuzz cases) |
+| [rag-agent-redteam-lab](https://github.com/1ouxilisi/rag-agent-redteam-lab) | Local RAG + Agent indirect-injection red-team range + `rag-guard` production package | 24 variants × 8 defence tiers × 18 rounds × 4 local models: undefended **117/240 = 48.8%** → whitelist / stacked / data-layer masking **0%**; Wilson 95% CI + Fisher test; v1.12.0 / rag-guard v1.11.0 (OIDC/SSO authentication gate, MCP resource/prompt/resource-template/completion guards and access allowlists, Dengbao 2.0 Level 3 compliance mapping report, tamper-evident audit hash chain; 365 offline tests, 705 fuzz cases) |
 | [llmsec](https://github.com/1ouxilisi/llmsec) | LLM / Agent security guardrail + runtime proxy + hash-chained audit (stdlib only) | **652** selftests; **13-round** holdout, round 13 bare model **14/16 → 0/16**; 0/8 benign blocked; one attack slipped past the rule but the model refused |
 
 ### C · One complete production system (engineering depth)
