@@ -11,7 +11,7 @@
 
 ---
 
-## 交付案例（「行业 / 痛点 / 我负责 / 结果」四件套）
+## 交付案例（「行业 / 痛点 / 我负责 / 结果」四件套，每个都带 DELIVERY.md）
 
 ### 案例 1 · 直播电商话术合规网关（`ecommerce-compliance-mcp`）
 
@@ -27,7 +27,15 @@
 - **痛点**：Agent 要调只读 SQL、查文档、发邮件，没人敢放开自动写操作
 - **我负责**：LangGraph 图设计 → 只读 SQL 护栏 → 邮件审批门 → SQLite checkpoint 断点 → 30 题离线评测
 - **结果**：离线任务 30/30；无门控 6/6 写操作可绕过，加审批门后 0/6
-- **交付物**：源码 + [3 分钟演示](https://1ouxilisi.github.io/videos/taskpilot.html)
+- **交付物**：[`DELIVERY.md` 交付实施包](https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/DELIVERY.md) + 源码 + [3 分钟演示](https://1ouxilisi.github.io/videos/taskpilot.html)
+
+### 案例 3 · 带引用与拒答的文档问答（`spruce-rag-qa`）
+
+- **行业**：企业知识库 / 制度问答（任何有文档的行业）
+- **痛点**：大模型答得流畅但瞎编、找不到出处；文档里没有的也硬答
+- **我负责**：切块 400/80 → BM25 + bge-small-zh + Qdrant → RRF → 阈值拒答 → 带 `[n]` 引用的答案 → 60 题评测集与检索消融
+- **结果**：60 题检索 Recall@5 46/46、MRR@5 0.989；30 题全量 LLM 跑回答 25/25、拒答 5/5，平均时延 1648 ms；13 tests
+- **交付物**：[`DELIVERY.md` 交付实施包](https://github.com/1ouxilisi/spruce-rag-qa/blob/main/DELIVERY.md) + 源码 + [3 分钟演示](https://1ouxilisi.github.io/videos/spruce.html)
 
 ---
 
