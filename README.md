@@ -7,7 +7,7 @@
 
 > 每个数字都能在仓库里复跑：有验收命令、results JSON 或运行日志；不利结果也留在报告里。最近核对：2027-01-01。
 
-## 先看这 4 个（按方向挑 1–2 个）
+## 先看这 5 个（按方向挑 1–2 个）
 
 | 方向 | 仓库 | 一条硬证据 | 入口 |
 |---|---|---|---|
@@ -15,6 +15,8 @@
 | RAG 文档问答 | `spruce-rag-qa` | 60 题检索 Recall@5 46/46、MRR@5 0.989；完整 LLM 跑前 30 题：25/25 回答 + 5/5 拒答 | [repo](https://github.com/1ouxilisi/spruce-rag-qa) · [3 分钟演示](https://1ouxilisi.github.io/videos/spruce.html) |
 | LLM 评测 / AI 安全 | `rag-agent-redteam-lab` | 24 变体 × 8 档防御 × 18 轮 × 4 个本地模型：无防御 117/240 = 48.8% → 0% | [repo](https://github.com/1ouxilisi/rag-agent-redteam-lab) · [技术文章](https://github.com/1ouxilisi/1ouxilisi/blob/main/blog/2026-12-rag-agent-redteam.md) |
 | 完整生产系统（工程纵深） | `ecommerce-compliance-mcp` | 规则评测 95/95（高危 51/51、干净误报 0/35）；534 passed | [repo](https://github.com/1ouxilisi/ecommerce-compliance-mcp) · [Case Study](https://1ouxilisi.github.io/case-study-ecommerce.html) |
+| 电力 / 工程软件 | `citygrid` | 20 条规则各带条文出处；IEC 60909 短路 K_T 校正 37.70 → 38.08 kA；337 tests | [repo](https://github.com/1ouxilisi/citygrid) |
+| AI 算子 / 推理内核 | `triton-kernels` | 7 个手写 Triton 算子，RTX 5060 实机 21/21 数值对齐，最高 9.51× | [repo](https://github.com/1ouxilisi/triton-kernels) |
 
 **先验证一条**：`python llmsec_cli.py selftest` → 652/652（[llmsec](https://github.com/1ouxilisi/llmsec)）
 
@@ -22,9 +24,11 @@
 
 - [`sim-evidence`](https://github.com/1ouxilisi/sim-evidence) — GB/T 47025 F.4.4 仿真试验合规证据链：554 passed；18 条用例 306 个字段逐字段复算 0 不一致；独立校验 108/108；每条条款标注证据层级（帧 / 采样 / 自报 / 配置）· [Gitee](https://gitee.com/beyond-invincibility/sim-evidence)
 - [`llm-serving-bench`](https://github.com/1ouxilisi/llm-serving-bench) — 102 tests；CUDA Graph 254.9 vs eager 45.5 tok/s；共享前缀 TTFT p95 -29.1%
+- [`rag-agent-redteam-lab`](https://github.com/1ouxilisi/rag-agent-redteam-lab) — 24 变体 × 8 档防御 × 18 轮 × 4 个本地模型：无防御 117/240 = 48.8% → 0%；403 tests + CI
+- [`leadflow-ai-automation`](https://github.com/1ouxilisi/leadflow-ai-automation) — 邮件线索自动化：30 封邮件评测 30/30；路由消融 关键词 83% vs 出货 100%；幂等与重放 PASS
+- [`framepilot-vision-agent`](https://github.com/1ouxilisi/framepilot-vision-agent) — Qwen3-VL + OpenCV 抽帧 + SQLite 时间线；已记录图文 5/5、帧流 4/4
+- [`powerline-inspection`](https://github.com/1ouxilisi/powerline-inspection) — YOLO11n 电力巡检（走廊隐患 + 绝缘子缺陷）：mAP50 0.961；100 tests
 - [`terminal-bench-tinyinfer`](https://github.com/1ouxilisi/terminal-bench-tinyinfer) / [`terminal-bench-torch`](https://github.com/1ouxilisi/terminal-bench-torch) — Coding Agent 评测题包
-- [`triton-kernels`](https://github.com/1ouxilisi/triton-kernels) — 7 个手写 Triton 算子，真 GPU 实测
-- [`citygrid`](https://github.com/1ouxilisi/citygrid) — 337 tests，IEC 60909 城市配网规划
 - [`aigoat-45labs-defense-ladder`](https://github.com/1ouxilisi/aigoat-45labs-defense-ladder) — 45 实验 × L0/L1/L2 防御梯度 × 2 个本地模型；90-task 扫描；JSON/MD/HTML/JUnit/SARIF 报告与回归门
 - [`ai-security-agent-platform`](https://github.com/1ouxilisi/ai-security-agent-platform) — AI 安全扫描平台案例（6★）
 
