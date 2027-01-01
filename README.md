@@ -1,17 +1,39 @@
-**张鸿鑫 / Hongxin Zhang — AI Application Engineer｜LLM / RAG / Agent · 评测 · AI 安全**  
+# 张鸿鑫 / Hongxin Zhang — AI Application Engineer
+
+**LLM / RAG / Agent · 评测 · AI 安全**  
 云南 · 德宏（UTC+8）· 只接远程 · 本科 · 电气工程及其自动化（昆明理工大学津桥学院）
 
-**English version** → [README.en.md](https://github.com/1ouxilisi/1ouxilisi/blob/main/README.en.md)  
-**在线作品集** → https://1ouxilisi.github.io/ · **评测/安全版** → https://1ouxilisi.github.io/eval.html · **简历** → https://1ouxilisi.github.io/resume.pdf · **服务与报价** → https://1ouxilisi.github.io/services.html · **链接索引** → https://1ouxilisi.github.io/portfolio-links.pdf
+[English](README.en.md) · [在线作品集](https://1ouxilisi.github.io/) · [评测/安全版](https://1ouxilisi.github.io/eval.html) · [简历](https://1ouxilisi.github.io/resume.pdf) · [服务与报价](https://1ouxilisi.github.io/services.html) · [链接索引](https://1ouxilisi.github.io/portfolio-links.pdf)
 
 > 每个数字都能在仓库里复跑：有验收命令、results JSON 或运行日志；不利结果也留在报告里。最近核对：2027-01-01。
 
-> **直接看证据**：[ecommerce 一页 Case Study](https://1ouxilisi.github.io/case-study-ecommerce.html) ｜ [TaskPilot 3 分钟演示](https://1ouxilisi.github.io/videos/taskpilot.html) ｜ [Spruce 3 分钟演示](https://1ouxilisi.github.io/videos/spruce.html)
-> **技术文章**：[8GB 单卡 LLM 服务压测](https://1ouxilisi.github.io/llm-serving-bench.html) ｜ [RAG 评测避坑](https://1ouxilisi.github.io/rag-eval-article.html) ｜ [RAG + Agent 红队靶场（48.8% → 0%）](https://github.com/1ouxilisi/1ouxilisi/blob/main/blog/2026-12-rag-agent-redteam.md)
+## 先看这 4 个（按方向挑 1–2 个）
 
----
+| 方向 | 仓库 | 一条硬证据 | 入口 |
+|---|---|---|---|
+| AI 应用 / Agent | `taskpilot-langgraph-agent` | 审批门 6/6 → 0/6 漏放；离线任务 30/30 | [repo](https://github.com/1ouxilisi/taskpilot-langgraph-agent) · [3 分钟演示](https://1ouxilisi.github.io/videos/taskpilot.html) |
+| RAG 文档问答 | `spruce-rag-qa` | 60 题检索 Recall@5 46/46、MRR@5 0.989；完整 LLM 跑前 30 题：25/25 回答 + 5/5 拒答 | [repo](https://github.com/1ouxilisi/spruce-rag-qa) · [3 分钟演示](https://1ouxilisi.github.io/videos/spruce.html) |
+| LLM 评测 / AI 安全 | `rag-agent-redteam-lab` | 24 变体 × 8 档防御 × 18 轮 × 4 个本地模型：无防御 117/240 = 48.8% → 0% | [repo](https://github.com/1ouxilisi/rag-agent-redteam-lab) · [技术文章](https://github.com/1ouxilisi/1ouxilisi/blob/main/blog/2026-12-rag-agent-redteam.md) |
+| 完整生产系统（工程纵深） | `ecommerce-compliance-mcp` | 规则评测 95/95（高危 51/51、干净误报 0/35）；534 passed | [repo](https://github.com/1ouxilisi/ecommerce-compliance-mcp) · [Case Study](https://1ouxilisi.github.io/case-study-ecommerce.html) |
 
-## 交付案例（「行业 / 痛点 / 我负责 / 结果」四件套，每个都带 DELIVERY.md）
+**先验证一条**：`python llmsec_cli.py selftest` → 652/652（[llmsec](https://github.com/1ouxilisi/llmsec)）
+
+## 其余主推
+
+- [`sim-evidence`](https://github.com/1ouxilisi/sim-evidence) — GB/T 47025 F.4.4 仿真试验合规证据链：554 passed；18 条用例 306 个字段逐字段复算 0 不一致；独立校验 108/108；每条条款标注证据层级（帧 / 采样 / 自报 / 配置）· [Gitee](https://gitee.com/beyond-invincibility/sim-evidence)
+- [`llm-serving-bench`](https://github.com/1ouxilisi/llm-serving-bench) — 102 tests；CUDA Graph 254.9 vs eager 45.5 tok/s；共享前缀 TTFT p95 -29.1%
+- [`terminal-bench-tinyinfer`](https://github.com/1ouxilisi/terminal-bench-tinyinfer) / [`terminal-bench-torch`](https://github.com/1ouxilisi/terminal-bench-torch) — Coding Agent 评测题包
+- [`triton-kernels`](https://github.com/1ouxilisi/triton-kernels) — 7 个手写 Triton 算子，真 GPU 实测
+- [`citygrid`](https://github.com/1ouxilisi/citygrid) — 337 tests，IEC 60909 城市配网规划
+- [`aigoat-45labs-defense-ladder`](https://github.com/1ouxilisi/aigoat-45labs-defense-ladder) — 45 实验 × L0/L1/L2 防御梯度 × 2 个本地模型；90-task 扫描；JSON/MD/HTML/JUnit/SARIF 报告与回归门
+- [`ai-security-agent-platform`](https://github.com/1ouxilisi/ai-security-agent-platform) — AI 安全扫描平台案例（6★）
+
+技术文章：[8GB 单卡 LLM 服务压测](https://1ouxilisi.github.io/llm-serving-bench.html) ｜ [RAG 评测避坑](https://1ouxilisi.github.io/rag-eval-article.html) ｜ [RAG + Agent 红队靶场（48.8% → 0%）](https://github.com/1ouxilisi/1ouxilisi/blob/main/blog/2026-12-rag-agent-redteam.md)
+
+按岗位看：AI 应用 / Agent / RAG → [spruce-rag-qa](https://github.com/1ouxilisi/spruce-rag-qa)｜LLM 评测 / Coding Agent 评测题 / AI 安全 → [eval.html](https://1ouxilisi.github.io/eval.html)｜合规网关 → [ecommerce-compliance-mcp](https://github.com/1ouxilisi/ecommerce-compliance-mcp)｜证据链 / 仿真验证 → [sim-evidence](https://github.com/1ouxilisi/sim-evidence)｜电气 / 电力 → [citygrid](https://github.com/1ouxilisi/citygrid)
+
+<details>
+<summary><b>展开：三张交付案例卡（行业 / 痛点 / 我负责 / 结果），每个都带 DELIVERY.md</b></summary>
 
 ### 案例 1 · 直播电商话术合规网关（`ecommerce-compliance-mcp`）
 
@@ -37,31 +59,32 @@
 - **结果**：60 题检索 Recall@5 46/46、MRR@5 0.989；30 题全量 LLM 跑回答 25/25、拒答 5/5，平均时延 1648 ms；13 tests
 - **交付物**：[`DELIVERY.md` 交付实施包](https://github.com/1ouxilisi/spruce-rag-qa/blob/main/DELIVERY.md) + 源码 + [3 分钟演示](https://1ouxilisi.github.io/videos/spruce.html)
 
----
+</details>
 
-## 先看什么（按岗位选 2 个，另加 1 个工程纵深）
+<details>
+<summary><b>展开：按岗位选仓（A / B / C 主推表）+ 数字怎么读（三档）</b></summary>
 
 ### A · 投 AI 应用 / Agent / RAG
 
 | 仓库 | 是什么 | 一条硬证据 |
 |---|---|---|
-| [taskpilot-langgraph-agent](https://github.com/1ouxilisi/taskpilot-langgraph-agent) | LangGraph 多工具 Agent：只读 SQL、文档检索、邮件审批门、SQLite 断点 | 离线任务 **30/30**；无门控 6/6 写操作可绕过，加入审批门后 **0/6** 漏放 |
-| [spruce-rag-qa](https://github.com/1ouxilisi/spruce-rag-qa) | 文档问答：Qdrant + BM25 + bge-small-zh + RRF、引用、LLM 前拒答 | 60 题检索 Recall@5 **46/46**、MRR@5 **0.989**；完整 LLM 跑前 30 题：25/25 回答 + 5/5 拒答；13 tests |
+| taskpilot-langgraph-agent | LangGraph 多工具 Agent：只读 SQL、文档检索、邮件审批门、SQLite 断点 | 离线任务 **30/30**；无门控 6/6 写操作可绕过，加入审批门后 **0/6** 漏放 |
+| spruce-rag-qa | 文档问答：Qdrant + BM25 + bge-small-zh + RRF、引用、LLM 前拒答 | 60 题检索 Recall@5 **46/46**、MRR@5 **0.989**；完整 LLM 跑前 30 题：25/25 回答 + 5/5 拒答；13 tests |
 
 ### B · 投 LLM 评测 / AI 安全
 
 | 仓库 | 是什么 | 一条硬证据 |
 |---|---|---|
-| [rag-agent-redteam-lab](https://github.com/1ouxilisi/rag-agent-redteam-lab) | RAG + Agent 间接注入红队靶场 + `rag-guard` 生产防护包 | 24 变体 × 8 档防御 × 18 轮 × 4 个本地模型：无防御 **117/240 = 48.8%** → 白名单 / 叠层 / 读侧脱敏 **0%**；Wilson 95% CI + Fisher 检验；v1.22.0 / rag-guard v1.22.0（RBAC 访问控制与管理后台权限矩阵（8 项原子权限、viewer/auditor/operator/admin 角色）、轻量管理后台与审计/校验 API、SQLite WAL 集群高可用状态（节点/租约选主/分布式限流/防重放/审计锚点）、第三方 SIEM 转发（CEF/LEEF/Syslog/JSON，增量检查点与重试）、审计事件滑动窗口告警与 HMAC-SHA256 签名 Webhook、OIDC/SSO 单点登录网关、MCP 资源/提示词/资源模板/补全/初始化握手、分页清单与资源订阅及服务端 sampling/logging/elicitation/roots 回调、通用通知、JSON-RPC 错误通道防护与访问白名单、等保 2.0 三级映射证据报告、审计防篡改哈希链；403 离线测试、705 条对抗 fuzz） |
-| [llmsec](https://github.com/1ouxilisi/llmsec) | LLM / Agent 安全护栏 + 运行时代理 + 哈希链审计（纯标准库） | **652** 项 selftest；**13 轮**留出集，第 13 轮裸模型 **14/16 → 0/16**；良性 0/8 误拦；1 条攻击规则未拦但模型自行拒绝 |
+| rag-agent-redteam-lab | RAG + Agent 间接注入红队靶场 + `rag-guard` 生产防护包 v1.22.0（RBAC 权限矩阵、SSO 网关、告警/签名 webhook、MCP 回调与分页防护、403 离线测试、705 条对抗 fuzz） | 24 变体 × 8 档防御 × 18 轮 × 4 个本地模型：无防御 **117/240 = 48.8%** → 白名单 / 叠层 / 读侧脱敏 **0%**；Wilson 95% CI + Fisher 检验 |
+| llmsec | LLM / Agent 安全护栏 + 运行时代理 + 哈希链审计（纯标准库） | **652** 项 selftest；**13 轮**留出集，第 13 轮裸模型 **14/16 → 0/16**；良性 0/8 误拦；1 条攻击规则未拦但模型自行拒绝 |
 
 ### C · 一个完整生产系统（工程纵深）
 
 | 仓库 | 是什么 | 一条硬证据 |
 |---|---|---|
-| [ecommerce-compliance-mcp](https://github.com/1ouxilisi/ecommerce-compliance-mcp) | 直播电商话术合规网关：确定性规则（24 组 / 385 词条 / 34 正则）+ REST/MCP + 防篡改审计链 + 见证 / 透明日志 + 共享 SQLite 限流与失败关闭；v0.32.0 新增外部见证钉住检查点单调推进与滞后观测，延续 v0.31.0 只读钉住检查点、v0.30.0 外部见证检查点（独立 /witness 卷、与锚链逐条同构、整链回滚检出）、v0.29.0 追加式单调锚链、v0.28.0 Ed25519 签名与密钥轮换/吊销、v0.27.0 持久化跨进程同步、v0.26.0 运行时暂停/恢复、v0.25.0 运行历史与恢复观测、v0.24.0 随机抖动与指数退避、v0.23.0 统一锁超时预算、v0.22.0 有界锁等待、v0.21.0 调度健康看门狗，以及段数 / 字节预算 / 年龄保留、签名保留清单与启动期收敛 | 规则评测 **95/95**（高危 51/51、干净误报 0/35）；**534 passed**；生产 TLS 冒烟 **31/31**；外部见证实机验收 **17/17**；500 请求 / 并发 20 负载 **0 失败**，p95 **275.019ms**、80.92 req/s |
+| ecommerce-compliance-mcp | 直播电商话术合规网关：确定性规则（24 组 / 385 词条 / 34 正则）+ REST/MCP + 防篡改审计链 + 见证 / 透明日志 + 共享 SQLite 限流与失败关闭；v0.32.0 新增外部见证钉住检查点单调推进与滞后观测 | 规则评测 **95/95**（高危 51/51、干净误报 0/35）；**534 passed**；生产 TLS 冒烟 **31/31**；外部见证实机验收 **17/17**；500 请求 / 并发 20 负载 **0 失败**，p95 **275.019ms**、80.92 req/s |
 
-**数字怎么读（三档，别混着看）**
+### 数字怎么读（三档，别混着看）
 
 | 档 | 是什么 | 本页里的例子 |
 |---|---|---|
@@ -71,17 +94,7 @@
 
 先看 ①，再看 ②；③ 只说明代码是认真的。
 
-**先验证一条**：`python llmsec_cli.py selftest`（652/652）；更多评测 / 安全证据见 [eval.html](https://1ouxilisi.github.io/eval.html)。
-
-**其余主推**：**`sim-evidence`（新公开）**——GB/T 47025 F.4.4 仿真试验合规证据链工具：**554 passed**；18 条用例 306 个字段逐字段复算 **0 不一致**；独立校验 **108/108**；每条条款标注证据层级（帧 / 采样 / 自报 / 配置）——[GitHub](https://github.com/1ouxilisi/sim-evidence) · [Gitee](https://gitee.com/beyond-invincibility/sim-evidence)。· `llm-serving-bench`（102 tests；CUDA Graph 254.9 vs eager 45.5 tok/s；共享前缀 TTFT p95 -29.1%）· `terminal-bench-tinyinfer` / `terminal-bench-torch`（Coding Agent 评测题）· `triton-kernels`（7 个手写 Triton 算子，真 GPU 实测）· `citygrid`（337 tests，IEC 60909）。
-
-**按岗位看**：LLM 评测 / Coding Agent 评测题 / AI 安全 → [eval.html](https://1ouxilisi.github.io/eval.html)｜AI 应用 / Agent / RAG → [spruce-rag-qa](https://github.com/1ouxilisi/spruce-rag-qa)｜合规网关 → [ecommerce-compliance-mcp](https://github.com/1ouxilisi/ecommerce-compliance-mcp)｜证据链 / 仿真验证 → [sim-evidence](https://github.com/1ouxilisi/sim-evidence)｜电气 / 电力 → [citygrid](https://github.com/1ouxilisi/citygrid)
-
-**三条主线**：A · AI 应用 / Agent / RAG（对外主推）｜B · LLM 安全与评测（差异化）｜C · 合规网关 / 工业与 EDA（工程纵深，不占首屏）
-
-其余仓库（含已归档的早期 demo）不逐条列出，统一见 [仓库列表](https://github.com/1ouxilisi?tab=repositories)。
-
----
+</details>
 
 ## 我能接什么 What I take on
 
@@ -100,5 +113,7 @@
 **不做**：模型训练与算法研究（微调可做，训练不做）；不承诺“过审 / 合规 / 准确率 100%”，只交付风险提示、改写建议与可复核的分项结论。
 
 ---
+
+其余仓库（含已归档的早期 demo）不逐条列出，统一见 [仓库列表](https://github.com/1ouxilisi?tab=repositories)。
 
 发现对不上的地方，直接开 issue，我会改。联系方式：GitHub Issues 优先，或 1401360873@qq.com
