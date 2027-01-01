@@ -4,10 +4,30 @@
 **English version** → [README.en.md](https://github.com/1ouxilisi/1ouxilisi/blob/main/README.en.md)  
 **在线作品集** → https://1ouxilisi.github.io/ · **评测/安全版** → https://1ouxilisi.github.io/eval.html · **简历** → https://1ouxilisi.github.io/resume.pdf · **服务与报价** → https://1ouxilisi.github.io/services.html · **链接索引** → https://1ouxilisi.github.io/portfolio-links.pdf
 
-> 每个数字都能在仓库里复跑：有验收命令、results JSON 或运行日志；不利结果也留在报告里。最近核对：2026-12-29。
+> 每个数字都能在仓库里复跑：有验收命令、results JSON 或运行日志；不利结果也留在报告里。最近核对：2027-01-01。
 
 > **直接看证据**：[ecommerce 一页 Case Study](https://1ouxilisi.github.io/case-study-ecommerce.html) ｜ [TaskPilot 3 分钟演示](https://1ouxilisi.github.io/videos/taskpilot.html) ｜ [Spruce 3 分钟演示](https://1ouxilisi.github.io/videos/spruce.html)
 > **技术文章**：[8GB 单卡 LLM 服务压测](https://1ouxilisi.github.io/llm-serving-bench.html) ｜ [RAG 评测避坑](https://1ouxilisi.github.io/rag-eval-article.html) ｜ [RAG + Agent 红队靶场（48.8% → 0%）](https://github.com/1ouxilisi/1ouxilisi/blob/main/blog/2026-12-rag-agent-redteam.md)
+
+---
+
+## 交付案例（「行业 / 痛点 / 我负责 / 结果」四件套）
+
+### 案例 1 · 直播电商话术合规网关（`ecommerce-compliance-mcp`）
+
+- **行业**：直播电商 —— 抖音 / 快手 / 视频号 / 淘宝，含翡翠、化妆品、食品三个行业专项
+- **痛点**：口播脚本、短视频文案、商品详情、客服回复里的违规话术靠人工逐条审，漏检就被平台处罚
+- **我负责**：需求拆解 → 规则库 v1.7（24 组 / 385 词条 / 34 正则，对应《广告法》与四平台公开规则）→ REST + MCP 双入口 → 多租户鉴权限流 → 哈希链 / Ed25519 审计 → Docker 生产栈 → 95 条评测集
+- **结果**：规则评测 95/95（高危 51/51、干净样本误报 0/35）；534 passed；生产 TLS 冒烟 31/31；500 请求 / 并发 20 负载 0 失败（p95 275 ms）
+- **交付物**：[`DELIVERY.md` 交付实施包](https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/DELIVERY.md)（30 分钟部署 / 交付物清单 / 验收标准 / 培训手册）
+
+### 案例 2 · 带审批门的 LangGraph 多工具 Agent（`taskpilot-langgraph-agent`）
+
+- **行业**：企业内部工单 / 销售运营
+- **痛点**：Agent 要调只读 SQL、查文档、发邮件，没人敢放开自动写操作
+- **我负责**：LangGraph 图设计 → 只读 SQL 护栏 → 邮件审批门 → SQLite checkpoint 断点 → 30 题离线评测
+- **结果**：离线任务 30/30；无门控 6/6 写操作可绕过，加审批门后 0/6
+- **交付物**：源码 + [3 分钟演示](https://1ouxilisi.github.io/videos/taskpilot.html)
 
 ---
 
@@ -31,7 +51,7 @@
 
 | 仓库 | 是什么 | 一条硬证据 |
 |---|---|---|
-| [ecommerce-compliance-mcp](https://github.com/1ouxilisi/ecommerce-compliance-mcp) | 直播电商话术合规网关：确定性规则（24 组 / 385 词条 / 34 正则）+ REST/MCP + 防篡改审计链 + 见证 / 透明日志 + 共享 SQLite 限流与失败关闭；v0.30.0 为共享暂停/恢复控制状态增加外部见证检查点（独立 /witness 卷、与锚链逐条同构、整链回滚检出），并延续 v0.29.0 追加式单调锚链、v0.28.0 Ed25519 签名与密钥轮换/吊销、v0.27.0 持久化跨进程同步、v0.26.0 运行时暂停/恢复、v0.25.0 运行历史与恢复观测、v0.24.0 随机抖动与指数退避、v0.23.0 统一锁超时预算、v0.22.0 有界锁等待、v0.21.0 调度健康看门狗，以及段数 / 字节预算 / 年龄保留、签名保留清单与启动期收敛 | 规则评测 **95/95**（高危 51/51、干净误报 0/35）；**531 passed**；生产 TLS 冒烟 **31/31**；外部见证实机验收 **17/17**；500 请求 / 并发 20 负载 **0 失败**，p95 **275.019ms**、80.92 req/s |
+| [ecommerce-compliance-mcp](https://github.com/1ouxilisi/ecommerce-compliance-mcp) | 直播电商话术合规网关：确定性规则（24 组 / 385 词条 / 34 正则）+ REST/MCP + 防篡改审计链 + 见证 / 透明日志 + 共享 SQLite 限流与失败关闭；v0.32.0 新增外部见证钉住检查点单调推进与滞后观测，延续 v0.31.0 只读钉住检查点、v0.30.0 外部见证检查点（独立 /witness 卷、与锚链逐条同构、整链回滚检出）、v0.29.0 追加式单调锚链、v0.28.0 Ed25519 签名与密钥轮换/吊销、v0.27.0 持久化跨进程同步、v0.26.0 运行时暂停/恢复、v0.25.0 运行历史与恢复观测、v0.24.0 随机抖动与指数退避、v0.23.0 统一锁超时预算、v0.22.0 有界锁等待、v0.21.0 调度健康看门狗，以及段数 / 字节预算 / 年龄保留、签名保留清单与启动期收敛 | 规则评测 **95/95**（高危 51/51、干净误报 0/35）；**534 passed**；生产 TLS 冒烟 **31/31**；外部见证实机验收 **17/17**；500 请求 / 并发 20 负载 **0 失败**，p95 **275.019ms**、80.92 req/s |
 
 **数字怎么读（三档，别混着看）**
 
@@ -39,7 +59,7 @@
 |---|---|---|
 | ① 对照 / 留出（可当资质） | 有对照组或留出集：改了什么，前后差多少 | 红队 117/240 → 0%（Wilson 95% CI + Fisher）；llmsec 第 13 轮 14/16 → 0/16；taskpilot 审批门 6/6 → 0/6 |
 | ② 规则 / 基准评测 | 固定题目集上的检出率与误报率 | 合规规则 95/95（高危 51/51、干净误报 0/35）；spruce 检索 Recall@5 46/46、MRR 0.989 |
-| ③ 工程体检（证明能跑，不是效果） | 回归测试、负载、冒烟 | 652 selftest、531 passed、500 请求 p95 275.019ms、TLS 冒烟 31/31 |
+| ③ 工程体检（证明能跑，不是效果） | 回归测试、负载、冒烟 | 652 selftest、534 passed、500 请求 p95 275.019ms、TLS 冒烟 31/31 |
 
 先看 ①，再看 ②；③ 只说明代码是认真的。
 
