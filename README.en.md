@@ -5,7 +5,7 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 
 > 中文版 → [README.md](https://github.com/1ouxilisi/1ouxilisi/blob/main/README.md)
 
-> Every number can be re-run from the repo: acceptance command, results JSON or run log included; unfavourable results stay in the report too. Last checked: 2026-12-29.
+> Every number can be re-run from the repo: acceptance command, results JSON or run log included; unfavourable results stay in the report too. Last checked: 2027-01-01.
 
 > **Start with the evidence**: [ecommerce one-page case study](https://1ouxilisi.github.io/case-study-ecommerce.html) · [TaskPilot 3-min walkthrough](https://1ouxilisi.github.io/videos/taskpilot.html) · [Spruce 3-min walkthrough](https://1ouxilisi.github.io/videos/spruce.html)
 
@@ -31,7 +31,15 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 
 | Repo | What it is | One hard number |
 |---|---|---|
-| [ecommerce-compliance-mcp](https://github.com/1ouxilisi/ecommerce-compliance-mcp) | Live-commerce script compliance gateway: deterministic rules (24 groups / 385 terms / 34 regex) + REST/MCP + tamper-evident audit chain + witnesses / transparency log + shared SQLite rate limiting and fail-closed; v0.30.0 adds an external witness checkpoint for the shared pause/resume control state (dedicated /witness volume, line-for-line isomorphic with the anchor chain, whole-chain rollback detection), continuing v0.29.0 monotonic anchor chain, v0.28.0 Ed25519 signing and key rotation/revocation, v0.27.0 persisted cross-process sync, v0.26.0 runtime pause/resume, v0.25.0 run history and recovery observability, v0.24.0 jitter and exponential backoff, v0.23.0 unified lock-timeout budgeting, v0.22.0 bounded lock waiting, v0.21.0 scheduler health watchdog, plus segment / byte / age retention, signed retention manifests and startup convergence | Rules eval **95/95** (high-risk 51/51, clean false positives 0/35); **531 passed**; production TLS smoke **31/31**; external-witness acceptance **17/17**; 500 requests at concurrency 20: **0 failures**, p95 **275.019ms**, 80.92 req/s |
+| [ecommerce-compliance-mcp](https://github.com/1ouxilisi/ecommerce-compliance-mcp) | Live-commerce script compliance gateway: deterministic rules (24 groups / 385 terms / 34 regex) + REST/MCP + tamper-evident audit chain + witnesses / transparency log + shared SQLite rate limiting and fail-closed; v0.32.0 adds monotonic witness pin advancement and lag observability; v0.31.0 adds a read-only witness pin checkpoint (three-file rollback detection); v0.30.0 added an external witness checkpoint for the shared pause/resume control state (dedicated /witness volume, line-for-line isomorphic with the anchor chain, whole-chain rollback detection), continuing v0.29.0 monotonic anchor chain, v0.28.0 Ed25519 signing and key rotation/revocation, v0.27.0 persisted cross-process sync, v0.26.0 runtime pause/resume, v0.25.0 run history and recovery observability, v0.24.0 jitter and exponential backoff, v0.23.0 unified lock-timeout budgeting, v0.22.0 bounded lock waiting, v0.21.0 scheduler health watchdog, plus segment / byte / age retention, signed retention manifests and startup convergence | Rules eval **95/95** (high-risk 51/51, clean false positives 0/35); **534 passed**; production TLS smoke **31/31**; external-witness acceptance **17/17**; 500 requests at concurrency 20: **0 failures**, p95 **275.019ms**, 80.92 req/s |
+
+### D · Electrical engineering software / AI kernels
+
+| Repo | What it is | One hard number |
+|---|---|---|
+| [citygrid](https://github.com/1ouxilisi/citygrid) | Urban distribution-grid planning software: 20 rules each with clause references, 7 cross-checks, IEC 60909 short-circuit with transformer impedance correction K_T | **337 tests**; K_T correction 37.70 → 38.08 kA; 6 A2 drawings + investment estimate per run |
+| [triton-kernels](https://github.com/1ouxilisi/triton-kernels) | 7 hand-written Triton LLM kernels (RMSNorm / Softmax / RoPE / SwiGLU / Fused Add+RMSNorm / INT8 Dequant / FlashAttention-2) | RTX 5060 real-GPU **21/21** numeric alignment; up to **9.51×** |
+| [powerline-inspection](https://github.com/1ouxilisi/powerline-inspection) | YOLO11n power-line inspection (corridor hazards + insulator defects) | mAP50 **0.961**; **100 tests** |
 
 **How to read the numbers (three tiers — don't mix them)**
 
@@ -39,7 +47,7 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 |---|---|---|
 | ① Contrast / holdout (counts as evidence of ability) | A control group or holdout set: what changed, before vs after | Red-team 117/240 → 0% (Wilson 95% CI + Fisher); llmsec round 13 14/16 → 0/16; taskpilot approval gate 6/6 → 0/6 |
 | ② Rule / benchmark eval | Detection rate and false-positive rate on a fixed item set | Compliance rules 95/95 (high-risk 51/51, clean FP 0/35); spruce retrieval Recall@5 46/46, MRR 0.989 |
-| ③ Engineering health (proves it runs, not that it works) | Regression tests, load, smoke | 652 selftests, 531 passed, 500 requests p95 275.019ms, TLS smoke 31/31 |
+| ③ Engineering health (proves it runs, not that it works) | Regression tests, load, smoke | 652 selftests, 534 passed, 500 requests p95 275.019ms, TLS smoke 31/31 |
 
 Read ① first, then ②; ③ only says the code is taken seriously.
 
