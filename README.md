@@ -11,7 +11,7 @@
 
 - **只看 6 个核心项目**：按方向挑 1–2 个，先看下面的表。
 - **需要更深的工程证据**：看「支撑仓」，按 AI 安全 / 评测、RAG / Agent / 多模态 / 工程两条主线归并。
-- **早期 Demo 和各轮实验记录已归档**，不再占主页入口；新项目必须并入主推入口，否则归档。
+- **早期 Demo 和各轮实验记录不再占主页入口**（部分已在 GitHub 归档）；新项目必须并入主推入口，否则归档。
 
 ## 核心 6 个（按方向挑 1–2 个）
 
@@ -43,7 +43,7 @@
 - [`leadflow-ai-automation`](https://github.com/1ouxilisi/leadflow-ai-automation) — 邮件线索自动化：30 封邮件评测 30/30；路由消融 关键词 83% vs 出货 100%；幂等与重放 PASS。
 - [`framepilot-vision-agent`](https://github.com/1ouxilisi/framepilot-vision-agent) — Qwen3-VL + OpenCV 抽帧 + SQLite 时间线；已记录图文 5/5、帧流 4/4。
 - [`powerline-inspection`](https://github.com/1ouxilisi/powerline-inspection) — YOLO11n 电力巡检（走廊隐患 + 绝缘子缺陷）：mAP50 0.961；100 tests。
-- [`terminal-bench-eval-suite`](https://github.com/1ouxilisi/terminal-bench-eval-suite) / [`terminal-bench-tinyinfer`](https://github.com/1ouxilisi/terminal-bench-tinyinfer) / [`terminal-bench-torch`](https://github.com/1ouxilisi/terminal-bench-torch) — Coding Agent 评测题包。
+- [`terminal-bench-eval-suite`](https://github.com/1ouxilisi/terminal-bench-eval-suite) — Coding Agent 评测题包统一入口（原 `terminal-bench-tinyinfer` / `terminal-bench-torch` 单题旧仓已并入并保留说明）。
 - [`app-privacy-checker`](https://github.com/1ouxilisi/app-privacy-checker) — Android APK / iOS IPA 静态隐私合规检查器：119 条规则、973 tests。
 - [`plc-robot-cell`](https://github.com/1ouxilisi/plc-robot-cell) — PLC × SCARA 柔性分拣单元仿真案例：软 PLC + 机器人运动控制 + 节拍/OEE 验收。
 - [`sha256-openlane-tapeout`](https://github.com/1ouxilisi/sha256-openlane-tapeout) — SkyWater sky130A SHA-256 加速器：7 代 OpenLane 流程、GDS + LVS 证据。
@@ -119,4 +119,4 @@
 
 ---
 
-早期 Demo 和各轮实验记录已归档，不占主页入口；完整仓库见 [仓库列表](https://github.com/1ouxilisi?tab=repositories)。发现对不上的地方，直接开 issue，我会改。联系方式：GitHub Issues 优先，或 1401360873@qq.com。
+早期 Demo 和各轮实验记录不再占主页入口（部分已在 GitHub 归档），完整仓库见 [仓库列表](https://github.com/1ouxilisi?tab=repositories)。发现对不上的地方，直接开 issue，我会改。联系方式：GitHub Issues 优先，或 1401360873@qq.com。
