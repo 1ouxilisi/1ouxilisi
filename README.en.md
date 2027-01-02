@@ -11,20 +11,19 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 
 ## Entry rules
 
-- **Start with the 6 core projects** below: pick 1–2 by direction.
+- **Start with the 5 core projects** below: pick 1–2 by direction.
 - **Need deeper engineering evidence**: see "Supporting repos", grouped into AI security / evaluation and RAG / Agent / multimodal / engineering.
 - **Early demos and round-by-round experiment logs are archived or frozen** and no longer take homepage slots. New work joins the main entry or gets archived/frozen.
 
-## Core 6 (pick 1–2 by direction)
+## Core 5 (pick 1–2 by direction)
 
 | Direction | Repo | One hard number | Entry |
 |---|---|---|---|
 | AI application / Agent | `taskpilot-langgraph-agent` | Approval gate 6/6 → 0/6 leaks; 30/30 offline tasks | [repo](https://github.com/1ouxilisi/taskpilot-langgraph-agent) · [3-min demo](https://1ouxilisi.github.io/videos/taskpilot.html) |
 | RAG document Q&A | `spruce-rag-qa` | 60-question retrieval Recall@5 46/46, MRR@5 0.989; full LLM run on first 30: 25/25 answers + 5/5 refusals | [repo](https://github.com/1ouxilisi/spruce-rag-qa) · [3-min demo](https://1ouxilisi.github.io/videos/spruce.html) |
 | LLM evaluation / AI security | `rag-agent-redteam-lab` | 24 variants × 8 defence tiers × 18 rounds × 4 local models: undefended 117/240 = 48.8% → 0% | [repo](https://github.com/1ouxilisi/rag-agent-redteam-lab) · [technical article](https://github.com/1ouxilisi/1ouxilisi/blob/main/blog/2026-12-rag-agent-redteam.md) |
+| LLM security guardrails / audit | `llmsec` | 652 selftests; 13-round holdout: round 13 bare model 14/16 → 0/16, benign 0/8 false blocks | [repo](https://github.com/1ouxilisi/llmsec) |
 | Complete production system | `ecommerce-compliance-mcp` | Rules eval 95/95 (high-risk 51/51, clean false positives 0/35); 534 passed | [repo](https://github.com/1ouxilisi/ecommerce-compliance-mcp) · [case study](https://1ouxilisi.github.io/case-study-ecommerce.html) |
-| Power / engineering software | `citygrid` | 20 rules with clause references; IEC 60909 short-circuit K_T correction 37.70 → 38.08 kA; 337 tests | [repo](https://github.com/1ouxilisi/citygrid) |
-| AI kernels / inference | `triton-kernels` | 7 hand-written Triton kernels; 21/21 real-GPU numerical alignment on RTX 5060; up to 9.51× | [repo](https://github.com/1ouxilisi/triton-kernels) |
 
 **Verify one command**: `python llmsec_cli.py selftest` → 652/652 ([llmsec](https://github.com/1ouxilisi/llmsec))
 
@@ -50,11 +49,13 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 - [`app-privacy-checker`](https://github.com/1ouxilisi/app-privacy-checker) — static privacy-compliance checker for Android APK / iOS IPA: 119 rules, 973 tests.
 - [`plc-robot-cell`](https://github.com/1ouxilisi/plc-robot-cell) — PLC × SCARA flexible sorting cell simulation: soft PLC + robot motion control + cycle-time / OEE acceptance.
 - [`sha256-openlane-tapeout`](https://github.com/1ouxilisi/sha256-openlane-tapeout) — SkyWater sky130A SHA-256 accelerator: 7 OpenLane generations, GDS + LVS evidence.
+- [`citygrid`](https://github.com/1ouxilisi/citygrid) — parametric urban distribution-grid planner: 20 rules with clause references; IEC 60909 short-circuit K_T correction 37.70 → 38.08 kA; 337 tests.
+- [`triton-kernels`](https://github.com/1ouxilisi/triton-kernels) — 7 hand-written Triton kernels, RTX 5060 real-GPU 21/21 numerical alignment, up to 9.51×; FlashAttention-2 22.1 TFLOPS.
 
 ## By role
 
 - **AI application / Agent / RAG**: `taskpilot-langgraph-agent`, `spruce-rag-qa`
-- **LLM evaluation / Coding Agent tasks / AI security**: [eval.html](https://1ouxilisi.github.io/eval.html), `ai-redteam-regression`, `ai-security-eval`
+- **LLM evaluation / Coding Agent tasks / AI security**: [eval.html](https://1ouxilisi.github.io/eval.html), `llmsec`, `rag-agent-redteam-lab`, `ai-redteam-regression`, `ai-security-eval`
 - **Compliance gateway / complete production system**: `ecommerce-compliance-mcp`
 - **Evidence chains / simulation verification**: `sim-evidence`
 - **Electrical / power engineering**: `citygrid`, `plc-robot-cell`

@@ -9,20 +9,19 @@
 
 ## 入口规则
 
-- **只看 6 个核心项目**：按方向挑 1–2 个，先看下面的表。
+- **只看 5 个核心项目**：按方向挑 1–2 个，先看下面的表。
 - **需要更深的工程证据**：看「支撑仓」，按 AI 安全 / 评测、RAG / Agent / 多模态 / 工程两条主线归并。
 - **早期 Demo 和各轮实验记录不再占主页入口**（已在 GitHub 归档或冻结展示）；新项目必须并入主推入口，否则归档或冻结。
 
-## 核心 6 个（按方向挑 1–2 个）
+## 核心 5 个（按方向挑 1–2 个）
 
 | 方向 | 仓库 | 一条硬证据 | 入口 |
 |---|---|---|---|
 | AI 应用 / Agent | `taskpilot-langgraph-agent` | 审批门 6/6 → 0/6 漏放；离线任务 30/30 | [repo](https://github.com/1ouxilisi/taskpilot-langgraph-agent) · [3 分钟演示](https://1ouxilisi.github.io/videos/taskpilot.html) |
 | RAG 文档问答 | `spruce-rag-qa` | 60 题检索 Recall@5 46/46、MRR@5 0.989；完整 LLM 跑前 30 题：25/25 回答 + 5/5 拒答 | [repo](https://github.com/1ouxilisi/spruce-rag-qa) · [3 分钟演示](https://1ouxilisi.github.io/videos/spruce.html) |
 | LLM 评测 / AI 安全 | `rag-agent-redteam-lab` | 24 变体 × 8 档防御 × 18 轮 × 4 个本地模型：无防御 117/240 = 48.8% → 0% | [repo](https://github.com/1ouxilisi/rag-agent-redteam-lab) · [技术文章](https://github.com/1ouxilisi/1ouxilisi/blob/main/blog/2026-12-rag-agent-redteam.md) |
+| LLM 安全护栏 / 审计 | `llmsec` | 652 项 selftest；13 轮留出集：第 13 轮裸模型 14/16 → 0/16、良性 0/8 误拦 | [repo](https://github.com/1ouxilisi/llmsec) |
 | 完整生产系统（工程纵深） | `ecommerce-compliance-mcp` | 规则评测 95/95（高危 51/51、干净误报 0/35）；534 passed | [repo](https://github.com/1ouxilisi/ecommerce-compliance-mcp) · [Case Study](https://1ouxilisi.github.io/case-study-ecommerce.html) |
-| 电力 / 工程软件 | `citygrid` | 20 条规则各带条文出处；IEC 60909 短路 K_T 校正 37.70 → 38.08 kA；337 tests | [repo](https://github.com/1ouxilisi/citygrid) |
-| AI 算子 / 推理内核 | `triton-kernels` | 7 个手写 Triton 算子，RTX 5060 实机 21/21 数值对齐，最高 9.51× | [repo](https://github.com/1ouxilisi/triton-kernels) |
 
 **先验证一条**：`python llmsec_cli.py selftest` → 652/652（[llmsec](https://github.com/1ouxilisi/llmsec)）
 
@@ -48,11 +47,13 @@
 - [`app-privacy-checker`](https://github.com/1ouxilisi/app-privacy-checker) — Android APK / iOS IPA 静态隐私合规检查器：119 条规则、973 tests。
 - [`plc-robot-cell`](https://github.com/1ouxilisi/plc-robot-cell) — PLC × SCARA 柔性分拣单元仿真案例：软 PLC + 机器人运动控制 + 节拍/OEE 验收。
 - [`sha256-openlane-tapeout`](https://github.com/1ouxilisi/sha256-openlane-tapeout) — SkyWater sky130A SHA-256 加速器：7 代 OpenLane 流程、GDS + LVS 证据。
+- [`citygrid`](https://github.com/1ouxilisi/citygrid) — 城市配电网规划参数化生成器：20 条规则各带条文出处；IEC 60909 短路 K_T 校正 37.70 → 38.08 kA；337 tests。
+- [`triton-kernels`](https://github.com/1ouxilisi/triton-kernels) — 7 个手写 Triton 算子，RTX 5060 实机 21/21 数值对齐，最高 9.51×；FlashAttention-2 22.1 TFLOPS。
 
 ## 按岗位看
 
 - **AI 应用 / Agent / RAG**：`taskpilot-langgraph-agent`、`spruce-rag-qa`
-- **LLM 评测 / Coding Agent 评测 / AI 安全**：[eval.html](https://1ouxilisi.github.io/eval.html)、`ai-redteam-regression`、`ai-security-eval`
+- **LLM 评测 / Coding Agent 评测 / AI 安全**：[eval.html](https://1ouxilisi.github.io/eval.html)、`llmsec`、`rag-agent-redteam-lab`、`ai-redteam-regression`、`ai-security-eval`
 - **合规网关 / 完整生产系统**：`ecommerce-compliance-mcp`
 - **证据链 / 仿真验证**：`sim-evidence`
 - **电气 / 电力工程**：`citygrid`、`plc-robot-cell`
