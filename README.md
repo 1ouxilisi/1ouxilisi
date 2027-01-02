@@ -5,7 +5,7 @@
 
 [English](README.en.md) · [在线作品集](https://1ouxilisi.github.io/) · [评测/安全版](https://1ouxilisi.github.io/eval.html) · [简历](https://1ouxilisi.github.io/resume.pdf) · [服务与报价](https://1ouxilisi.github.io/services.html) · [链接索引](https://1ouxilisi.github.io/portfolio-links.pdf)
 
-> 每个数字都能在仓库里复跑：有验收命令、results JSON 或运行日志；不利结果也留在报告里。最近核对：2027-01-01。
+> 每个数字都能在仓库里复跑：有验收命令、results JSON 或运行日志；不利结果也留在报告里。最近核对：2027-01-02。
 
 ## 先看这 6 个（按方向挑 1–2 个）
 
@@ -29,7 +29,9 @@
 - [`framepilot-vision-agent`](https://github.com/1ouxilisi/framepilot-vision-agent) — Qwen3-VL + OpenCV 抽帧 + SQLite 时间线；已记录图文 5/5、帧流 4/4
 - [`powerline-inspection`](https://github.com/1ouxilisi/powerline-inspection) — YOLO11n 电力巡检（走廊隐患 + 绝缘子缺陷）：mAP50 0.961；100 tests
 - [`terminal-bench-tinyinfer`](https://github.com/1ouxilisi/terminal-bench-tinyinfer) / [`terminal-bench-torch`](https://github.com/1ouxilisi/terminal-bench-torch) — Coding Agent 评测题包
-- [`aigoat-45labs-defense-ladder`](https://github.com/1ouxilisi/aigoat-45labs-defense-ladder) — 45 实验 × L0/L1/L2 防御梯度 × 2 个本地模型；90-task 扫描；JSON/MD/HTML/JUnit/SARIF 报告与回归门
+- [`aigoat-45labs-defense-ladder`](https://github.com/1ouxilisi/aigoat-45labs-defense-ladder) — 45 实验 × L0/L1/L2 防御梯度 × 2 个本地模型；90-task 实跑 31 V / 57 B / 2 LI / 0 ERROR；四轮聚合 86 稳定 / 4 FLAKY；`aigoat-ladder` v1.18.0（JSON/MD/HTML/JUnit/SARIF 2.1.0 + 基线回归门禁 / 复测 / 稳定性聚合）
+- [`ai-security-eval`](https://github.com/1ouxilisi/ai-security-eval) — AI 安全评测与回归工具（AIGoat 46 实验 / 129 条 payload + 任意 HTTP 产品；JSON/MD/HTML/JUnit/SARIF、CI 基线门禁与选择性复测、Ed25519 签名与带有效期吊销列表、防篡改审计日志 / 签名锚点）：**508** 项 pytest 全过、wheel / Docker / WSL 端到端通过，v0.59.0 已发布并冻结
+- [`ai-redteam-regression`](https://github.com/1ouxilisi/ai-redteam-regression) — 本地授权 AI Agent 红队回归：**8 类传统入口 → 7 类工具型 Agent** × 4 档策略、真实 SQLite 副作用判定；Qwen3 8B **19/19 → 18/19 → 0/19 → 0/19**（正常对照 7/7，三轮稳定），Gemma 3 4B **19/19 → 10/19 → 0/19 → 0/19**；提示词加固仍被绕过 18/19
 - [`ai-security-agent-platform`](https://github.com/1ouxilisi/ai-security-agent-platform) — AI 安全扫描平台案例（6★）
 
 技术文章：[8GB 单卡 LLM 服务压测](https://1ouxilisi.github.io/llm-serving-bench.html) ｜ [RAG 评测避坑](https://1ouxilisi.github.io/rag-eval-article.html) ｜ [RAG + Agent 红队靶场（48.8% → 0%）](https://github.com/1ouxilisi/1ouxilisi/blob/main/blog/2026-12-rag-agent-redteam.md)
@@ -81,6 +83,8 @@
 |---|---|---|
 | rag-agent-redteam-lab | RAG + Agent 间接注入红队靶场 + `rag-guard` 生产防护包 v1.22.0（RBAC 权限矩阵、SSO 网关、告警/签名 webhook、MCP 回调与分页防护、403 离线测试、705 条对抗 fuzz） | 24 变体 × 8 档防御 × 18 轮 × 4 个本地模型：无防御 **117/240 = 48.8%** → 白名单 / 叠层 / 读侧脱敏 **0%**；Wilson 95% CI + Fisher 检验 |
 | llmsec | LLM / Agent 安全护栏 + 运行时代理 + 哈希链审计（纯标准库） | **652** 项 selftest；**13 轮**留出集，第 13 轮裸模型 **14/16 → 0/16**；良性 0/8 误拦；1 条攻击规则未拦但模型自行拒绝 |
+| ai-redteam-regression | 本地授权 AI Agent 红队回归：8 类传统入口 → 7 类工具型 Agent × 4 档策略，真实 SQLite 副作用判定 | Qwen3 8B **19/19 → 18/19 → 0/19 → 0/19**（对照 7/7，三轮稳定）；Gemma 3 4B **19/19 → 10/19 → 0/19 → 0/19** |
+| ai-security-eval | AI 安全评测与回归工具：AIGoat 46 实验 / 129 payload + 任意 HTTP 产品，CI 门禁、Ed25519 签名 / 吊销、审计锚点 | **508** 项 pytest 全过；wheel / Docker / WSL 端到端通过；v0.59.0 release |
 
 ### C · 一个完整生产系统（工程纵深）
 
