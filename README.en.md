@@ -13,7 +13,7 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 
 - **Start with the 6 core projects** below: pick 1–2 by direction.
 - **Need deeper engineering evidence**: see "Supporting repos", grouped into AI security / evaluation and RAG / Agent / multimodal / engineering.
-- **Early demos and round-by-round experiment logs are archived** and no longer take homepage slots. New work joins the main entry or gets archived.
+- **Early demos and round-by-round experiment logs are archived or frozen** and no longer take homepage slots. New work joins the main entry or gets archived/frozen.
 
 ## Core 6 (pick 1–2 by direction)
 
@@ -89,4 +89,4 @@ Read ① first, then ②; ③ only says the code is taken seriously.
 
 ---
 
-Early demos and round-by-round experiment logs are archived and no longer take homepage slots; full list: [Repositories](https://github.com/1ouxilisi?tab=repositories). If something doesn't add up, open an issue and I'll fix it. Contact: GitHub Issues first, or 1401360873@qq.com.
+Early demos and round-by-round experiment logs are archived or frozen and no longer take homepage slots; full list: [Repositories](https://github.com/1ouxilisi?tab=repositories). If something doesn't add up, open an issue and I'll fix it. Contact: GitHub Issues first, or 1401360873@qq.com.
