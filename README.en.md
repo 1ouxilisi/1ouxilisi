@@ -13,7 +13,7 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 
 - **Start with the 5 core projects** below: pick 1–2 by direction.
 - **Need deeper engineering evidence**: see "Supporting repos", grouped into AI security / evaluation and RAG / Agent / multimodal / engineering.
-- **Early demos and round-by-round experiment logs are archived or frozen** and no longer take homepage slots. New work joins the main entry or gets archived/frozen.
+- **Early demos and round-by-round experiment logs are archived or frozen** and no longer take homepage slots (the remaining 6 experiment repos are listed under "Other active repos" below and are not entry points either). New work joins the main entry or gets archived/frozen.
 
 ## Core 5 (pick 1–2 by direction)
 
@@ -51,6 +51,15 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 - [`sha256-openlane-tapeout`](https://github.com/1ouxilisi/sha256-openlane-tapeout) — SkyWater sky130A SHA-256 accelerator: 7 OpenLane generations, GDS + LVS evidence.
 - [`citygrid`](https://github.com/1ouxilisi/citygrid) — parametric urban distribution-grid planner: 20 rules with clause references; IEC 60909 short-circuit K_T correction 37.70 → 38.08 kA; 337 tests.
 - [`triton-kernels`](https://github.com/1ouxilisi/triton-kernels) — 7 hand-written Triton kernels, RTX 5060 real-GPU 21/21 numerical alignment, up to 9.51×; FlashAttention-2 22.1 TFLOPS.
+
+## Other active repos (6 — experiments / extras, not entry points)
+
+- [`comfyui-storyboard`](https://github.com/1ouxilisi/comfyui-storyboard) — ComfyUI storyboard nodes: script → shot list → CSV, ready for Seedance / Jimeng; pure stdlib.
+- [`ev-diagnosis-mcp`](https://github.com/1ouxilisi/ev-diagnosis-mcp) — EV fault-diagnosis MCP server: 190 field repair notes, 896 fault codes, 146 Chinese repair entries, 44 model-specific issues; zero-dependency, local.
+- [`sky130-backend`](https://github.com/1ouxilisi/sky130-backend) — Sky130HD RTL-to-GDS backend portfolio: OpenROAD / ORFS / OpenSTA / Kepler Formal, 0 DRC.
+- [`agent-contract-fix`](https://github.com/1ouxilisi/agent-contract-fix) — small tool-contract fix case: stop the retry loop with schema fields, not prompt wording (marked frozen).
+- [`auto-repair-mujoco`](https://github.com/1ouxilisi/auto-repair-mujoco) — MuJoCo auto-repair robotics simulation, V0–V3 (marked frozen).
+- [`eval-kit`](https://github.com/1ouxilisi/eval-kit) — reproducible livestream-compliance evaluation harness (marked frozen).
 
 ## By role
 

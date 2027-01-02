@@ -11,7 +11,7 @@
 
 - **只看 5 个核心项目**：按方向挑 1–2 个，先看下面的表。
 - **需要更深的工程证据**：看「支撑仓」，按 AI 安全 / 评测、RAG / Agent / 多模态 / 工程两条主线归并。
-- **早期 Demo 和各轮实验记录不再占主页入口**（已在 GitHub 归档或冻结展示）；新项目必须并入主推入口，否则归档或冻结。
+- **早期 Demo 和各轮实验记录不再占主页入口**（已在 GitHub 归档或冻结展示；剩下 6 个实验仓见下方「其它活跃仓」，同样不进入口）；新项目必须并入主推入口，否则归档或冻结。
 
 ## 核心 5 个（按方向挑 1–2 个）
 
@@ -49,6 +49,15 @@
 - [`sha256-openlane-tapeout`](https://github.com/1ouxilisi/sha256-openlane-tapeout) — SkyWater sky130A SHA-256 加速器：7 代 OpenLane 流程、GDS + LVS 证据。
 - [`citygrid`](https://github.com/1ouxilisi/citygrid) — 城市配电网规划参数化生成器：20 条规则各带条文出处；IEC 60909 短路 K_T 校正 37.70 → 38.08 kA；337 tests。
 - [`triton-kernels`](https://github.com/1ouxilisi/triton-kernels) — 7 个手写 Triton 算子，RTX 5060 实机 21/21 数值对齐，最高 9.51×；FlashAttention-2 22.1 TFLOPS。
+
+## 其它活跃仓（6 个，实验 / 补充，不进入口）
+
+- [`comfyui-storyboard`](https://github.com/1ouxilisi/comfyui-storyboard) — ComfyUI 分镜节点：剧本一键切分镜并导出 CSV，适配 Seedance / 即梦；纯标准库。
+- [`ev-diagnosis-mcp`](https://github.com/1ouxilisi/ev-diagnosis-mcp) — 新能源汽车故障诊断 MCP server：190 条维修经验、896 条故障码、146 条中文维修条目、44 条车型通病；零依赖本地运行。
+- [`sky130-backend`](https://github.com/1ouxilisi/sky130-backend) — Sky130HD RTL→GDS 后端作品集：OpenROAD / ORFS / OpenSTA / Kepler Formal，DRC 0。
+- [`agent-contract-fix`](https://github.com/1ouxilisi/agent-contract-fix) — 工具契约修复小案例：循环调用要在 schema 里加终止字段（仓内标注已冻结展示）。
+- [`auto-repair-mujoco`](https://github.com/1ouxilisi/auto-repair-mujoco) — MuJoCo 汽车维修机器人仿真（V0–V3，仓内标注已冻结展示）。
+- [`eval-kit`](https://github.com/1ouxilisi/eval-kit) — 直播合规评审可复现评测框架（仓内标注已冻结展示）。
 
 ## 按岗位看
 
