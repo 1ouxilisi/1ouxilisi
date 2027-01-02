@@ -1,0 +1,45 @@
+name: Add arena repo to profile
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/add-arena.yml
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update profile READMEs
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          zh = Path('README.md')
+          s = zh.read_bytes().decode('utf-8')
+          if 'ai-redteam-arena' not in s:
+              anchor = '- [`aigoat-45labs-defense-ladder`]'
+              new = '- [`ai-redteam-arena`](https://github.com/1ouxilisi/ai-redteam-arena) — 本地 AI 红队评测记分板（ARENA v1）：AIGoat / DVMCP / HackAgent / ai-security-eval 同页对照，15 passed / 0 failed，附限制说明。'
+              assert anchor in s
+              s = s.replace(anchor, new + '\n' + anchor, 1)
+              zh.write_bytes(s.encode('utf-8'))
+          en = Path('README.en.md')
+          s = en.read_bytes().decode('utf-8')
+          if 'ai-redteam-arena' not in s:
+              anchor = '- [`aigoat-45labs-defense-ladder`]'
+              new = '- [`ai-redteam-arena`](https://github.com/1ouxilisi/ai-redteam-arena) — one-page reproducible local AI red-team scoreboard (ARENA v1): AIGoat / DVMCP / HackAgent / ai-security-eval in one view, 15 passed / 0 failed, with stated limits.'
+              assert anchor in s
+              s = s.replace(anchor, new + '\n' + anchor, 1)
+              en.write_bytes(s.encode('utf-8'))
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md README.en.md
+          git diff --cached --quiet && exit 0
+          git commit -m "docs(profile): add ai-redteam-arena to supporting repos"
+          git push
