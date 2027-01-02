@@ -50,7 +50,7 @@
 - [`citygrid`](https://github.com/1ouxilisi/citygrid) — 城市配电网规划参数化生成器：20 条规则各带条文出处；IEC 60909 短路 K_T 校正 37.70 → 38.08 kA；337 tests。
 - [`triton-kernels`](https://github.com/1ouxilisi/triton-kernels) — 7 个手写 Triton 算子，RTX 5060 实机 21/21 数值对齐，最高 9.51×；FlashAttention-2 22.1 TFLOPS。
 
-## 其它活跃仓（6 个，实验 / 补充，不进入口）
+## 其它活跃仓（6 个，实验 / 补充，不进主入口）
 
 - [`comfyui-storyboard`](https://github.com/1ouxilisi/comfyui-storyboard) — ComfyUI 分镜节点：剧本一键切分镜并导出 CSV，适配 Seedance / 即梦；纯标准库。
 - [`ev-diagnosis-mcp`](https://github.com/1ouxilisi/ev-diagnosis-mcp) — 新能源汽车故障诊断 MCP server：190 条维修经验、896 条故障码、146 条中文维修条目、44 条车型通病；零依赖本地运行。
