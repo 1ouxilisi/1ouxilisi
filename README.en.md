@@ -34,6 +34,7 @@ Ruili, Yunnan, China (UTC+8) · remote only · BSc, Electrical Engineering & Aut
 
 - [`ai-redteam-regression`](https://github.com/1ouxilisi/ai-redteam-regression) — local authorised AI-agent red-team regression: 8 classic entry points → 7 tool-using agents × 4 defence policies, real SQLite side-effect checks; Qwen3 8B 19/19 → 18/19 → 0/19 → 0/19, Gemma 3 4B 19/19 → 10/19 → 0/19 → 0/19.
 - [`ai-security-eval`](https://github.com/1ouxilisi/ai-security-eval) — AIGoat 46 labs / 129 payloads + any HTTP target; CI baseline gate, Ed25519 signed revocation, audit anchors; 508 pytest passed, v0.59.0 frozen.
+- [`ai-redteam-arena`](https://github.com/1ouxilisi/ai-redteam-arena) — one-page reproducible local AI red-team scoreboard (ARENA v1): AIGoat / DVMCP / HackAgent / ai-security-eval in one view, 15 passed / 0 failed, with stated limits.
 - [`aigoat-45labs-defense-ladder`](https://github.com/1ouxilisi/aigoat-45labs-defense-ladder) — 45 labs × L0/L1/L2 defence ladder × 2 local models; 90-task scan 31 V / 57 B / 2 LI / 0 ERROR; `aigoat-ladder` v1.18.0.
 - [`llmsec`](https://github.com/1ouxilisi/llmsec) — LLM / Agent security guardrails + runtime proxy + hash-chained audit (stdlib only); 652 selftests; 13-round holdout.
 - [`ai-security-agent-platform`](https://github.com/1ouxilisi/ai-security-agent-platform) — AI security scanning platform case study (6★).

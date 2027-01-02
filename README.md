@@ -32,6 +32,7 @@
 
 - [`ai-redteam-regression`](https://github.com/1ouxilisi/ai-redteam-regression) — 本地授权 AI Agent 红队回归：8 类传统入口 → 7 类工具型 Agent × 4 档策略、真实 SQLite 副作用判定；Qwen3 8B 19/19 → 18/19 → 0/19 → 0/19，Gemma 3 4B 19/19 → 10/19 → 0/19 → 0/19。
 - [`ai-security-eval`](https://github.com/1ouxilisi/ai-security-eval) — AIGoat 46 实验 / 129 条 payload + 任意 HTTP 产品；CI 基线门禁、Ed25519 签名与吊销、审计锚点；508 项 pytest 全过，v0.59.0 已发布并冻结。
+- [`ai-redteam-arena`](https://github.com/1ouxilisi/ai-redteam-arena) — 本地 AI 红队评测记分板（ARENA v1）：AIGoat / DVMCP / HackAgent / ai-security-eval 同页对照，15 passed / 0 failed，附限制说明。
 - [`aigoat-45labs-defense-ladder`](https://github.com/1ouxilisi/aigoat-45labs-defense-ladder) — 45 实验 × L0/L1/L2 防御梯度 × 2 个本地模型；90-task 实跑 31 V / 57 B / 2 LI / 0 ERROR；`aigoat-ladder` v1.18.0。
 - [`llmsec`](https://github.com/1ouxilisi/llmsec) — LLM / Agent 安全护栏 + 运行时代理 + 哈希链审计（纯标准库）；652 项 selftest；13 轮留出集。
 - [`ai-security-agent-platform`](https://github.com/1ouxilisi/ai-security-agent-platform) — AI 安全扫描平台案例（6★）。
